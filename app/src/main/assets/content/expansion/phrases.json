@@ -1,0 +1,602 @@
+[
+  {
+    "en": "Hello, how are you?",
+    "target": "Привет, как дела?",
+    "transliteration": "Privet, kak dela?",
+    "lesson": 1,
+    "stressed": "Приве́т, как дела́?",
+    "bg": "Здравей, как си?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "I'm fine, thank you.",
+    "target": "Хорошо, спасибо.",
+    "transliteration": "Khorosho, spasibo.",
+    "lesson": 1,
+    "stressed": "Хорошо́, спаси́бо.",
+    "bg": "Добре, благодаря.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "What is your name?",
+    "target": "Как вас зовут?",
+    "transliteration": "Kak vas zovut?",
+    "lesson": 1,
+    "stressed": "Как вас зову́т?",
+    "bg": "Как се казвате?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "My name is Ivan.",
+    "target": "Меня зовут Иван.",
+    "transliteration": "Menya zovut Ivan.",
+    "lesson": 1,
+    "stressed": "Меня́ зову́т Ива́н.",
+    "bg": "Казвам се Иван.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "Nice to meet you.",
+    "target": "Очень приятно.",
+    "transliteration": "Ochen' priyatno.",
+    "lesson": 1,
+    "stressed": "О́чень прия́тно.",
+    "bg": "Много ми е приятно.",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "Where do you live?",
+    "target": "Где вы живёте?",
+    "transliteration": "Gde vy zhivyote?",
+    "lesson": 2,
+    "stressed": "Где вы живёте?",
+    "bg": "Къде живеете?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "I live in Moscow.",
+    "target": "Я живу в Москве.",
+    "transliteration": "Ya zhivu v Moskve.",
+    "lesson": 2,
+    "stressed": "Я живу́ в Москве́.",
+    "bg": "Живея в Москва.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "I have a sister.",
+    "target": "У меня есть сестра.",
+    "transliteration": "U menya yest' sestra.",
+    "lesson": 2,
+    "stressed": "У меня́ есть сестра́.",
+    "bg": "Имам сестра.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "How old are you?",
+    "target": "Сколько вам лет?",
+    "transliteration": "Skol'ko vam let?",
+    "lesson": 2,
+    "stressed": "Ско́лько вам лет?",
+    "bg": "На колко години сте?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "I am thirty years old.",
+    "target": "Мне тридцать лет.",
+    "transliteration": "Mne tridtsat' let.",
+    "lesson": 2,
+    "stressed": "Мне три́дцать лет.",
+    "bg": "На тридесет години съм.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "What time is it?",
+    "target": "Который час?",
+    "transliteration": "Kotoryy chas?",
+    "lesson": 3,
+    "stressed": "Кото́рый час?",
+    "bg": "Колко е часът?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "It is three o'clock.",
+    "target": "Сейчас три часа.",
+    "transliteration": "Seychas tri chasa.",
+    "lesson": 3,
+    "stressed": "Сейча́с три часа́.",
+    "bg": "Сега е три часът.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "Today is Monday.",
+    "target": "Сегодня понедельник.",
+    "transliteration": "Segodnya ponedel'nik.",
+    "lesson": 3,
+    "stressed": "Сего́дня понеде́льник.",
+    "bg": "Днес е понеделник.",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "I go to work every day.",
+    "target": "Я хожу на работу каждый день.",
+    "transliteration": "Ya khozhu na rabotu kazhdyy den'.",
+    "lesson": 3,
+    "stressed": "Я хожу́ на рабо́ту ка́ждый день.",
+    "bg": "Ходя на работа всеки ден.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "I get up at seven.",
+    "target": "Я встаю в семь.",
+    "transliteration": "Ya vstayu v sem'.",
+    "lesson": 3,
+    "stressed": "Я встаю́ в семь.",
+    "bg": "Ставам в седем.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "I'd like a coffee, please.",
+    "target": "Кофе, пожалуйста.",
+    "transliteration": "Kofe, pozhaluysta.",
+    "lesson": 4,
+    "stressed": "Ко́фе, пожа́луйста.",
+    "bg": "Едно кафе, моля.",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "Could I have the bill?",
+    "target": "Можно счёт?",
+    "transliteration": "Mozhno schyot?",
+    "lesson": 4,
+    "stressed": "Мо́жно счёт?",
+    "bg": "Може ли сметката?",
+    "speaker": "A",
+    "level": "A1"
+  },
+  {
+    "en": "It was delicious.",
+    "target": "Было очень вкусно.",
+    "transliteration": "Bylo ochen' vkusno.",
+    "lesson": 4,
+    "stressed": "Бы́ло о́чень вку́сно.",
+    "bg": "Беше много вкусно.",
+    "speaker": "B",
+    "level": "A1"
+  },
+  {
+    "en": "How do I get to the centre?",
+    "target": "Как пройти в центр?",
+    "transliteration": "Kak proyti v tsentr?",
+    "lesson": 5,
+    "stressed": "Как пройти́ в центр?",
+    "bg": "Как да стигна до центъра?",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "Turn left at the traffic light.",
+    "target": "Поверните налево у светофора.",
+    "transliteration": "Povernite nalevo u svetofora.",
+    "lesson": 5,
+    "stressed": "Поверни́те нале́во у светофо́ра.",
+    "bg": "Завийте наляво при светофара.",
+    "speaker": "B",
+    "level": "A2"
+  },
+  {
+    "en": "I am lost.",
+    "target": "Я заблудился.",
+    "transliteration": "Ya zabludilsya.",
+    "lesson": 5,
+    "stressed": "Я заблуди́лся.",
+    "bg": "Изгубих се.",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "Could you help me?",
+    "target": "Вы не могли бы мне помочь?",
+    "transliteration": "Vy ne mogli by mne pomoch'?",
+    "lesson": 5,
+    "stressed": "Вы не могли́ бы мне помо́чь?",
+    "bg": "Бихте ли могли да ми помогнете?",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "I don't speak Russian well.",
+    "target": "Я плохо говорю по-русски.",
+    "transliteration": "Ya plokho govoryu po-russki.",
+    "lesson": 5,
+    "stressed": "Я пло́хо говорю́ по-ру́сски.",
+    "bg": "Говоря руски слабо.",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "Could you speak more slowly?",
+    "target": "Говорите, пожалуйста, медленнее.",
+    "transliteration": "Govorite, pozhaluysta, medlennee.",
+    "lesson": 5,
+    "stressed": "Говори́те, пожа́луйста, ме́дленнее.",
+    "bg": "Говорете по-бавно, моля.",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "How much does it cost?",
+    "target": "Сколько это стоит?",
+    "transliteration": "Skol'ko eto stoit?",
+    "lesson": 6,
+    "stressed": "Ско́лько э́то сто́ит?",
+    "bg": "Колко струва това?",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "Do you accept cards?",
+    "target": "Вы принимаете карты?",
+    "transliteration": "Vy prinimayete karty?",
+    "lesson": 6,
+    "stressed": "Вы принима́ете ка́рты?",
+    "bg": "Приемате ли карти?",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "I'm just looking, thank you.",
+    "target": "Я просто смотрю, спасибо.",
+    "transliteration": "Ya prosto smotryu, spasibo.",
+    "lesson": 6,
+    "stressed": "Я про́сто смотрю́, спаси́бо.",
+    "bg": "Просто разглеждам, благодаря.",
+    "speaker": "B",
+    "level": "A2"
+  },
+  {
+    "en": "I have a headache.",
+    "target": "У меня болит голова.",
+    "transliteration": "U menya bolit golova.",
+    "lesson": 7,
+    "stressed": "У меня́ боли́т голова́.",
+    "bg": "Боли ме главата.",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "I need a doctor.",
+    "target": "Мне нужен врач.",
+    "transliteration": "Mne nuzhen vrach.",
+    "lesson": 7,
+    "stressed": "Мне ну́жен врач.",
+    "bg": "Имам нужда от лекар.",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "en": "Where is the pharmacy?",
+    "target": "Где здесь аптека?",
+    "transliteration": "Gde zdes' apteka?",
+    "lesson": 7,
+    "stressed": "Где здесь апте́ка?",
+    "bg": "Къде има аптека тук?",
+    "speaker": "A",
+    "level": "A2"
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Расскажите немного о вашем опыте работы.",
+    "stressed": "Расскажи́те немно́го о ва́шем о́пыте рабо́ты.",
+    "transliteration": "Rasskazhite nemnogo o vashem opyte raboty.",
+    "en": "Tell us a little about your work experience.",
+    "bg": "Разкажете ни малко за вашия трудов опит."
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "B",
+    "target": "Я пять лет разрабатываю мобильные приложения.",
+    "stressed": "Я пять лет разраба́тываю моби́льные приложе́ния.",
+    "transliteration": "Ya pyat' let razrabatyvayu mobil'nye prilozheniya.",
+    "en": "I have been developing mobile apps for five years.",
+    "bg": "От пет години разработвам мобилни приложения."
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Почему вы хотите присоединиться к нашей команде?",
+    "stressed": "Почему́ вы хоти́те присоедини́ться к на́шей кома́нде?",
+    "transliteration": "Pochemu vy khotite prisoyedinit'sya k nashey komande?",
+    "en": "Why would you like to join our team?",
+    "bg": "Защо искате да се присъедините към нашия екип?"
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "B",
+    "target": "Мне интересны ваши задачи и культура открытого диалога.",
+    "stressed": "Мне интере́сны ва́ши зада́чи и культу́ра откры́того диало́га.",
+    "transliteration": "Mne interesny vashi zadachi i kul'tura otkrytogo dialoga.",
+    "en": "I'm excited by your challenges and culture of open dialogue.",
+    "bg": "Интересуват ме вашите задачи и културата на открит диалог."
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Отлично, мы вернёмся к вам с ответом в пятницу.",
+    "stressed": "Отли́чно, мы вернёмся к вам с отве́том в пя́тницу.",
+    "transliteration": "Otlichno, my vernyomsya k vam s otvetom v pyatnitsu.",
+    "en": "Great, we'll get back to you with an answer on Friday.",
+    "bg": "Отлично, ще се свържем с вас с отговор в петък."
+  },
+  {
+    "lesson": 8,
+    "level": "B1",
+    "speaker": "B",
+    "target": "Спасибо за встречу, буду ждать новостей!",
+    "stressed": "Спаси́бо за встре́чу, бу́ду ждать новосте́й!",
+    "transliteration": "Spasibo za vstrechu, budu zhdat' novostey!",
+    "en": "Thank you for the meeting, I'll look forward to hearing from you!",
+    "bg": "Благодаря за срещата, ще очаквам новини!"
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Квартира светлая, окна выходят в тихий двор.",
+    "stressed": "Кварти́ра све́тлая, о́кна выхо́дят в ти́хий двор.",
+    "transliteration": "Kvartira svetlaya, okna vykhodyat v tikhiy dvor.",
+    "en": "The apartment is bright and faces a quiet courtyard.",
+    "bg": "Апартаментът е светъл, прозорците гледат към тих двор."
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "B",
+    "target": "Коммунальные услуги включены в арендную плату?",
+    "stressed": "Коммуна́льные услу́ги включены́ в аре́ндную пла́ту?",
+    "transliteration": "Kommunal'nye uslugi vklyucheny v arendnuyu platu?",
+    "en": "Are utilities included in the rent?",
+    "bg": "Включени ли са комуналните услуги в наема?"
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Вода и электричество оплачиваются по счётчикам.",
+    "stressed": "Вода́ и электри́чество опла́чиваются по счётчикам.",
+    "transliteration": "Voda i elektrichestvo oplachivayutsya po schyotchikam.",
+    "en": "Water and electricity are billed by meter.",
+    "bg": "Водата и токът се плащат по измервателни уреди."
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "B",
+    "target": "А можно ли заключить договор на год?",
+    "stressed": "А мо́жно ли заключи́ть догово́р на год?",
+    "transliteration": "A mozhno li zaklyuchit' dogovor na god?",
+    "en": "Could we sign a one-year lease?",
+    "bg": "Може ли да сключим договор за една година?"
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "A",
+    "target": "Конечно, залог возвращается при выезде.",
+    "stressed": "Коне́чно, зало́г возвраща́ется при вы́езде.",
+    "transliteration": "Konechno, zalog vozvrashchayetsya pri vyezde.",
+    "en": "Of course, the deposit is refunded upon moving out.",
+    "bg": "Разбира се, депозитът се връща при напускане."
+  },
+  {
+    "lesson": 9,
+    "level": "B1",
+    "speaker": "B",
+    "target": "Меня всё устраивает, готов подписать завтра.",
+    "stressed": "Меня́ всё устра́ивает, гото́в подписа́ть за́втра.",
+    "transliteration": "Menya vsyo ustraivayet, gotov podpisat' zavtra.",
+    "en": "Everything suits me, I'm ready to sign tomorrow.",
+    "bg": "Всичко ме устройва, готов съм да подпиша утре."
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "A",
+    "target": "Нам нужно запустить релиз уже к концу квартала.",
+    "stressed": "Нам ну́жно запусти́ть рели́з уже́ к концу́ кварта́ла.",
+    "transliteration": "Nam nuzhno zapustit' reliz uzhe k kontsu kvartala.",
+    "en": "We need to launch the release by the end of the quarter.",
+    "bg": "Трябва да пуснем версията до края на тримесечието."
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "B",
+    "target": "Если мы ускоримся, придётся сократить объём функций.",
+    "stressed": "Е́сли мы уско́римся, придётся сократи́ть объём фу́нкций.",
+    "transliteration": "Yesli my uskorimsya, pridyotsya sokratit' ob'yom funktsiy.",
+    "en": "If we speed up, we'll have to trim the feature scope.",
+    "bg": "Ако ускорим темпото, ще трябва да съкратим обхвата на функциите."
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "A",
+    "target": "А что, если выделить дополнительные ресурсы на тестирование?",
+    "stressed": "А что, е́сли вы́делить дополни́тельные ресу́рсы на тести́рование?",
+    "transliteration": "A chto, yesli vydelit' dopolnitel'nye resursy na testirovaniye?",
+    "en": "What if we allocate extra resources to QA testing?",
+    "bg": "Ами ако отделим допълнителни ресурси за тестване?"
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "B",
+    "target": "Это поможет снять главные риски без потери качества.",
+    "stressed": "Э́то помо́жет снять гла́вные ри́ски без поте́ри ка́чества.",
+    "transliteration": "Eto pomozhet snyat' glavnye riski bez poteri kachestva.",
+    "en": "That will remove the main risks without sacrificing quality.",
+    "bg": "Това ще премахне основните рискове без загуба на качество."
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "A",
+    "target": "Тогда фиксируем обновлённый план сегодня вечером.",
+    "stressed": "Тогда́ фикси́руем обновлённый план сего́дня ве́чером.",
+    "transliteration": "Togda fiksiruyem obnovlyonnyy plan segodnya vecherom.",
+    "en": "Then let's lock in the revised plan this evening.",
+    "bg": "Тогава фиксираме обновения план тази вечер."
+  },
+  {
+    "lesson": 10,
+    "level": "B2",
+    "speaker": "B",
+    "target": "Договорились, пришлю итоговый график через час.",
+    "stressed": "Договори́лись, пришлю́ ито́говый гра́фик че́рез час.",
+    "transliteration": "Dogovorilis', prishlyu itogovyy grafik cherez chas.",
+    "en": "Agreed, I'll send the final schedule in an hour.",
+    "bg": "Договорихме се, ще изпратя крайния график след час."
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "A",
+    "target": "Ну как тебе премьера? Стоила она такого ажиотажа?",
+    "stressed": "Ну как тебе́ премье́ра? Сто́ила она́ тако́го ажиота́жа?",
+    "transliteration": "Nu kak tebe prem'yera? Stoila ona takogo azhiotazha?",
+    "en": "So how was the premiere? Did it live up to the hype?",
+    "bg": "Как ти се стори премиерата? Заслужаваше ли си такъв шум?"
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "B",
+    "target": "Честно говоря, финал показался мне слишком предсказуемым.",
+    "stressed": "Че́стно говоря́, фина́л показа́лся мне сли́шком предсказу́емым.",
+    "transliteration": "Chestno govorya, final pokazalsya mne slishkom predskazuyemym.",
+    "en": "Honestly, the ending felt too predictable to me.",
+    "bg": "Честно казано, финалът ми се стори твърде предвидим."
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "A",
+    "target": "Зато операторская работа выше всяких похвал.",
+    "stressed": "Зато́ опера́торская рабо́та вы́ше вся́ких похва́л.",
+    "transliteration": "Zato operatorskaya rabota vyshe vsyakikh pokhval.",
+    "en": "On the other hand, the cinematography is beyond praise.",
+    "bg": "За сметка на това операторската работа е над всякакви похвали."
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "B",
+    "target": "С этим трудно спорить — каждый кадр как картина.",
+    "stressed": "С э́тим тру́дно спо́рить — ка́ждый кадр как карти́на.",
+    "transliteration": "S etim trudno sporit' — kazhdyy kadr kak kartina.",
+    "en": "Hard to argue with that — every frame is like a painting.",
+    "bg": "Трудно е да се спори с това — всеки кадър е като картина."
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "A",
+    "target": "Режиссёр явно чувствовал себя как рыба в воде.",
+    "stressed": "Режиссёр я́вно чу́вствовал себя́ как ры́ба в воде́.",
+    "transliteration": "Rezhissyor yavno chuvstvoval sebya kak ryba v vode.",
+    "en": "The director clearly felt right in his element.",
+    "bg": "Режисьорът явно се чувстваше като риба във вода."
+  },
+  {
+    "lesson": 11,
+    "level": "B2",
+    "speaker": "B",
+    "target": "Согласен, ради атмосферы фильм точно стоит посмотреть.",
+    "stressed": "Согла́сен, ра́ди атмосфе́ры фильм то́чно сто́ит посмотре́ть.",
+    "transliteration": "Soglasen, radi atmosfery fil'm tochno stoit posmotret'.",
+    "en": "Agreed, for the atmosphere alone the film is definitely worth watching.",
+    "bg": "Съгласен съм, заради атмосферата филмът определено си струва."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "A",
+    "target": "Поставщик предупредил о задержке, что ставит под удар весь график.",
+    "stressed": "Поставщи́к предупреди́л о заде́ржке, что ста́вит под уда́р весь гра́фик.",
+    "transliteration": "Postavshchik predupredil o zaderzhke, chto stavit pod udar ves' grafik.",
+    "en": "The supplier warned of a delay, which jeopardizes the entire schedule.",
+    "bg": "Доставчикът предупреди за забавяне, което застрашава целия график."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "B",
+    "target": "При всём уважении, резкий разрыв контракта сейчас лишь усугубит ситуацию.",
+    "stressed": "При всём уваже́нии, ре́зкий разры́в контра́кта сейча́с лишь усугуби́т ситуа́цию.",
+    "transliteration": "Pri vsyom uvazhenii, rezkiy razryv kontrakta seychas lish' usugubit situatsiyu.",
+    "en": "With all due respect, abruptly terminating the contract now will only make things worse.",
+    "bg": "С цялото ми уважение, рязкото прекратяване на договора сега само ще влоши ситуацията."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "A",
+    "target": "Тем не менее, мы не можем оставаться без резервного плана.",
+    "stressed": "Тем не ме́нее, мы не мо́жем остава́ться без резе́рвного пла́на.",
+    "transliteration": "Tem ne meneye, my ne mozhem ostavat'sya bez rezervnogo plana.",
+    "en": "Nevertheless, we cannot remain without a contingency plan.",
+    "bg": "Въпреки това не можем да останем без резервен план."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "B",
+    "target": "Предлагаю диверсифицировать поставки и одновременно пересмотреть штрафные условия.",
+    "stressed": "Предлага́ю диверсифици́ровать поста́вки и одновре́менно пересмотре́ть штрафны́е усло́вия.",
+    "transliteration": "Predlagayu diversifitsirovat' postavki i odnovremenno peresmotret' shtrafnye usloviya.",
+    "en": "I propose diversifying suppliers while renegotiating penalty clauses.",
+    "bg": "Предлагам да диверсифицираме доставките и едновременно да преразгледаме неустойките."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "A",
+    "target": "Пожалуй, это наиболее взвешенный выход из кризиса.",
+    "stressed": "Пожа́луй, э́то наибо́лее взве́шенный вы́ход из кри́зиса.",
+    "transliteration": "Pozhaluy, eto naiboleye vzveshennyy vykhod iz krizisa.",
+    "en": "That is arguably the most balanced way out of the crisis.",
+    "bg": "Може би това е най-балансираният изход от кризата."
+  },
+  {
+    "lesson": 12,
+    "level": "C1",
+    "speaker": "B",
+    "target": "Отлично, подготовлю меморандум к утреннему совещанию.",
+    "stressed": "Отли́чно, подгото́влю мемора́ндум к у́треннему совеща́нию.",
+    "transliteration": "Otlichno, podgotovlyu memorandum k utrennemu soveshchaniyu.",
+    "en": "Excellent, I will prepare a brief for the morning meeting.",
+    "bg": "Отлично, ще подготвя меморандум за сутрешното съвещание."
+  }
+]

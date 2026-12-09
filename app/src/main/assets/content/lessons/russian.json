@@ -1,0 +1,2712 @@
+{
+  "version": 1,
+  "language": "Russian",
+  "native_language": "en",
+  "lesson_count": 30,
+  "audio_base_url": "",
+  "lessons": [
+    {
+      "id": "rus07-a1-greetings",
+      "title": "Hello & introductions",
+      "description_en": "Greet people, introduce yourself, and be polite.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "Hello",
+          "target": "Привет",
+          "transliteration": "privet",
+          "stressed": "Приве́т",
+          "bg": "Здравей",
+          "gif": "gifs/greetings.gif"
+        },
+        {
+          "en": "Good morning",
+          "target": "Доброе утро",
+          "transliteration": "dobroye utro",
+          "stressed": "До́брое у́тро",
+          "bg": "Добро утро"
+        },
+        {
+          "en": "Good day",
+          "target": "Добрый день",
+          "transliteration": "dobryy den'",
+          "stressed": "До́брый день",
+          "bg": "Добър ден"
+        },
+        {
+          "en": "Good evening",
+          "target": "Добрый вечер",
+          "transliteration": "dobryy vecher",
+          "stressed": "До́брый ве́чер",
+          "bg": "Добър вечер"
+        },
+        {
+          "en": "Goodbye",
+          "target": "До свидания",
+          "transliteration": "do svidaniya",
+          "stressed": "До свида́ния",
+          "bg": "Довиждане",
+          "gif": "gifs/greetings.gif"
+        },
+        {
+          "en": "See you later",
+          "target": "Пока",
+          "transliteration": "poka",
+          "stressed": "Пока́",
+          "bg": "Чао"
+        },
+        {
+          "en": "Thank you",
+          "target": "Спасибо",
+          "transliteration": "spasibo",
+          "stressed": "Спаси́бо",
+          "bg": "Благодаря"
+        },
+        {
+          "en": "You're welcome",
+          "target": "Пожалуйста",
+          "transliteration": "pozhaluysta",
+          "stressed": "Пожа́луйста",
+          "bg": "Моля / Няма защо"
+        },
+        {
+          "en": "My name is…",
+          "target": "Меня зовут…",
+          "transliteration": "menya zovut…",
+          "stressed": "Меня́ зову́т…",
+          "bg": "Казвам се…"
+        },
+        {
+          "en": "Nice to meet you",
+          "target": "Очень приятно",
+          "transliteration": "ochen' priyatno",
+          "stressed": "О́чень прия́тно",
+          "bg": "Много ми е приятно"
+        }
+      ],
+      "gif": "gifs/greetings.gif",
+      "related_grammar_ids": [
+        "alphabet",
+        "pronouns-personal"
+      ]
+    },
+    {
+      "id": "rus07-a1-people",
+      "title": "People & family",
+      "description_en": "Words for people, family, and everyday relationships.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "I / me",
+          "target": "Я",
+          "transliteration": "ya",
+          "stressed": "Я",
+          "bg": "Аз"
+        },
+        {
+          "en": "You",
+          "target": "Ты",
+          "transliteration": "ty",
+          "stressed": "Ты",
+          "bg": "Ти"
+        },
+        {
+          "en": "He",
+          "target": "Он",
+          "transliteration": "on",
+          "stressed": "Он",
+          "bg": "Той"
+        },
+        {
+          "en": "She",
+          "target": "Она",
+          "transliteration": "ona",
+          "stressed": "Она́",
+          "bg": "Тя"
+        },
+        {
+          "en": "We",
+          "target": "Мы",
+          "transliteration": "my",
+          "stressed": "Мы",
+          "bg": "Ние",
+          "gif": "gifs/people.gif"
+        },
+        {
+          "en": "Mother",
+          "target": "Мама",
+          "transliteration": "mama",
+          "stressed": "Ма́ма",
+          "bg": "Мама"
+        },
+        {
+          "en": "Father",
+          "target": "Папа",
+          "transliteration": "papa",
+          "stressed": "Па́па",
+          "bg": "Тате"
+        },
+        {
+          "en": "Brother",
+          "target": "Брат",
+          "transliteration": "brat",
+          "stressed": "Брат",
+          "bg": "Брат"
+        },
+        {
+          "en": "Sister",
+          "target": "Сестра",
+          "transliteration": "sestra",
+          "stressed": "Сестра́",
+          "bg": "Сестра"
+        },
+        {
+          "en": "Friend",
+          "target": "Друг",
+          "transliteration": "drug",
+          "stressed": "Друг",
+          "bg": "Приятел",
+          "gif": "gifs/people.gif"
+        }
+      ],
+      "gif": "gifs/people.gif",
+      "related_grammar_ids": [
+        "pronouns-personal",
+        "gender"
+      ]
+    },
+    {
+      "id": "rus07-a1-numbers-time",
+      "title": "Numbers & time",
+      "description_en": "Count, tell the time, and talk about today.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "One",
+          "target": "Один",
+          "transliteration": "odin",
+          "stressed": "Оди́н",
+          "bg": "Едно"
+        },
+        {
+          "en": "Two",
+          "target": "Два",
+          "transliteration": "dva",
+          "stressed": "Два",
+          "bg": "Две"
+        },
+        {
+          "en": "Three",
+          "target": "Три",
+          "transliteration": "tri",
+          "stressed": "Три",
+          "bg": "Три"
+        },
+        {
+          "en": "Five",
+          "target": "Пять",
+          "transliteration": "pyat'",
+          "stressed": "Пять",
+          "bg": "Пет"
+        },
+        {
+          "en": "Ten",
+          "target": "Десять",
+          "transliteration": "desyat'",
+          "stressed": "Де́сять",
+          "bg": "Десет"
+        },
+        {
+          "en": "Today",
+          "target": "Сегодня",
+          "transliteration": "segodnya",
+          "stressed": "Сего́дня",
+          "bg": "Днес"
+        },
+        {
+          "en": "Tomorrow",
+          "target": "Завтра",
+          "transliteration": "zavtra",
+          "stressed": "За́втра",
+          "bg": "Утре"
+        },
+        {
+          "en": "Yesterday",
+          "target": "Вчера",
+          "transliteration": "vchera",
+          "stressed": "Вчера́",
+          "bg": "Вчера"
+        },
+        {
+          "en": "Now",
+          "target": "Сейчас",
+          "transliteration": "seychas",
+          "stressed": "Сейча́с",
+          "bg": "Сега"
+        },
+        {
+          "en": "What time is it?",
+          "target": "Который час?",
+          "transliteration": "kotoryy chas?",
+          "stressed": "Кото́рый час?",
+          "bg": "Колко е часът?",
+          "gif": "gifs/time.gif"
+        }
+      ],
+      "gif": "gifs/time.gif",
+      "related_grammar_ids": [
+        "numerals",
+        "word-order"
+      ]
+    },
+    {
+      "id": "rus07-a1-food",
+      "title": "Food & drinks",
+      "description_en": "Order simple food and drinks at a café.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "Water",
+          "target": "Вода",
+          "transliteration": "voda",
+          "stressed": "Вода́",
+          "bg": "Вода"
+        },
+        {
+          "en": "Tea",
+          "target": "Чай",
+          "transliteration": "chay",
+          "stressed": "Чай",
+          "bg": "Чай",
+          "gif": "gifs/food.gif"
+        },
+        {
+          "en": "Coffee",
+          "target": "Кофе",
+          "transliteration": "kofe",
+          "stressed": "Ко́фе",
+          "bg": "Кафе",
+          "gif": "gifs/food.gif"
+        },
+        {
+          "en": "Bread",
+          "target": "Хлеб",
+          "transliteration": "khleb",
+          "stressed": "Хлеб",
+          "bg": "Хляб"
+        },
+        {
+          "en": "Soup",
+          "target": "Суп",
+          "transliteration": "sup",
+          "stressed": "Суп",
+          "bg": "Супа"
+        },
+        {
+          "en": "Meat",
+          "target": "Мясо",
+          "transliteration": "myaso",
+          "stressed": "Мя́со",
+          "bg": "Месо"
+        },
+        {
+          "en": "Delicious",
+          "target": "Вкусно",
+          "transliteration": "vkusno",
+          "stressed": "Вку́сно",
+          "bg": "Вкусно"
+        },
+        {
+          "en": "I want…",
+          "target": "Я хочу…",
+          "transliteration": "ya khochu…",
+          "stressed": "Я хочу́…",
+          "bg": "Аз искам…"
+        },
+        {
+          "en": "How much?",
+          "target": "Сколько стоит?",
+          "transliteration": "skol'ko stoit?",
+          "stressed": "Ско́лько сто́ит?",
+          "bg": "Колко струва?"
+        },
+        {
+          "en": "The bill, please",
+          "target": "Счёт, пожалуйста",
+          "transliteration": "schyot, pozhaluysta",
+          "stressed": "Счёт, пожа́луйста",
+          "bg": "Сметката, моля"
+        }
+      ],
+      "gif": "gifs/food.gif",
+      "related_grammar_ids": [
+        "case-accusative",
+        "case-genitive"
+      ]
+    },
+    {
+      "id": "rus07-a1-travel",
+      "title": "Travel & directions",
+      "description_en": "Get around, ask for help, and find your way.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "Where is…?",
+          "target": "Где…?",
+          "transliteration": "gde…?",
+          "stressed": "Где…?",
+          "bg": "Къде е…?",
+          "gif": "gifs/travel.gif"
+        },
+        {
+          "en": "I don't understand",
+          "target": "Я не понимаю",
+          "transliteration": "ya ne ponimayu",
+          "stressed": "Я не понима́ю",
+          "bg": "Не разбирам"
+        },
+        {
+          "en": "Do you speak English?",
+          "target": "Вы говорите по-английски?",
+          "transliteration": "vy govorite po-angliyski?",
+          "stressed": "Вы говори́те по-англи́йски?",
+          "bg": "Говорите ли английски?"
+        },
+        {
+          "en": "How do I get to…?",
+          "target": "Как добраться до…?",
+          "transliteration": "kak dobrat'sya do…?",
+          "stressed": "Как добра́ться до…?",
+          "bg": "Как да стигна до…?"
+        },
+        {
+          "en": "Left",
+          "target": "Налево",
+          "transliteration": "nalevo",
+          "stressed": "Нале́во",
+          "bg": "Наляво",
+          "gif": "gifs/dir_left.gif"
+        },
+        {
+          "en": "Right",
+          "target": "Направо",
+          "transliteration": "napravo",
+          "stressed": "Напра́во",
+          "bg": "Надясно",
+          "gif": "gifs/dir_right.gif"
+        },
+        {
+          "en": "Straight ahead",
+          "target": "Прямо",
+          "transliteration": "pryamo",
+          "stressed": "Пря́мо",
+          "bg": "Направо / Право напред",
+          "gif": "gifs/dir_straight.gif"
+        },
+        {
+          "en": "Stop",
+          "target": "Остановитесь",
+          "transliteration": "ostanovites'",
+          "stressed": "Останови́тесь",
+          "bg": "Спрете"
+        },
+        {
+          "en": "The airport",
+          "target": "Аэропорт",
+          "transliteration": "aeroport",
+          "stressed": "Аэропо́рт",
+          "bg": "Летище"
+        },
+        {
+          "en": "The station",
+          "target": "Вокзал",
+          "transliteration": "vokzal",
+          "stressed": "Вокза́л",
+          "bg": "Гара"
+        }
+      ],
+      "gif": "gifs/travel.gif",
+      "related_grammar_ids": [
+        "case-prepositional",
+        "negation"
+      ]
+    },
+    {
+      "id": "rus07-a1-shopping",
+      "title": "Shopping & money",
+      "description_en": "Buy things, pay, and ask about prices.",
+      "level": "A1",
+      "phrases": [
+        {
+          "en": "How much is it?",
+          "target": "Сколько это стоит?",
+          "transliteration": "skol'ko eto stoit?",
+          "stressed": "Ско́лько э́то сто́ит?",
+          "bg": "Колко струва това?",
+          "gif": "gifs/shopping.gif"
+        },
+        {
+          "en": "Too expensive",
+          "target": "Слишком дорого",
+          "transliteration": "slishkom dorogo",
+          "stressed": "Сли́шком до́рого",
+          "bg": "Твърде скъпо"
+        },
+        {
+          "en": "Cheaper, please",
+          "target": "Дешевле, пожалуйста",
+          "transliteration": "deshevle, pozhaluysta",
+          "stressed": "Деше́вле, пожа́луйста",
+          "bg": "По-евтино, моля"
+        },
+        {
+          "en": "I'll take it",
+          "target": "Я возьму это",
+          "transliteration": "ya voz'mu eto",
+          "stressed": "Я возьму́ э́то",
+          "bg": "Ще взема това"
+        },
+        {
+          "en": "Cash",
+          "target": "Наличные",
+          "transliteration": "nalichnye",
+          "stressed": "Нали́чные",
+          "bg": "В брой"
+        },
+        {
+          "en": "Card",
+          "target": "Карта",
+          "transliteration": "karta",
+          "stressed": "Ка́рта",
+          "bg": "Карта"
+        },
+        {
+          "en": "Receipt",
+          "target": "Чек",
+          "transliteration": "chek",
+          "stressed": "Чек",
+          "bg": "Касова бележка"
+        },
+        {
+          "en": "Open",
+          "target": "Открыто",
+          "transliteration": "otkryto",
+          "stressed": "Откры́то",
+          "bg": "Отворено"
+        },
+        {
+          "en": "Closed",
+          "target": "Закрыто",
+          "transliteration": "zakryto",
+          "stressed": "Закры́то",
+          "bg": "Затворено"
+        },
+        {
+          "en": "A bag, please",
+          "target": "Пакет, пожалуйста",
+          "transliteration": "paket, pozhaluysta",
+          "stressed": "Паке́т, пожа́луйста",
+          "bg": "Торбичка, моля"
+        }
+      ],
+      "gif": "gifs/shopping.gif",
+      "related_grammar_ids": [
+        "numerals",
+        "adjectives"
+      ]
+    },
+    {
+      "id": "rus07-a2-routines",
+      "title": "Daily routines",
+      "description_en": "Talk about your day and what you do.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "I wake up early",
+          "target": "Я встаю рано",
+          "transliteration": "ya vstayu rano",
+          "stressed": "Я встаю́ ра́но",
+          "bg": "Ставам рано",
+          "gif": "gifs/routines.gif"
+        },
+        {
+          "en": "I go to work",
+          "target": "Я иду на работу",
+          "transliteration": "ya idu na rabotu",
+          "stressed": "Я иду́ на рабо́ту",
+          "bg": "Отивам на работа"
+        },
+        {
+          "en": "I have breakfast",
+          "target": "Я завтракаю",
+          "transliteration": "ya zavtrakayu",
+          "stressed": "Я за́втракаю",
+          "bg": "Закусвам"
+        },
+        {
+          "en": "I study Russian",
+          "target": "Я учу русский",
+          "transliteration": "ya uchu russkiy",
+          "stressed": "Я учу́ ру́сский",
+          "bg": "Уча руски"
+        },
+        {
+          "en": "I read a book",
+          "target": "Я читаю книгу",
+          "transliteration": "ya chitayu knigu",
+          "stressed": "Я чита́ю кни́гу",
+          "bg": "Чета книга"
+        },
+        {
+          "en": "I go to bed late",
+          "target": "Я ложусь поздно",
+          "transliteration": "ya lozhus' pozdno",
+          "stressed": "Я ложу́сь по́здно",
+          "bg": "Лягам късно",
+          "gif": "gifs/routines.gif"
+        },
+        {
+          "en": "Every day",
+          "target": "Каждый день",
+          "transliteration": "kazhdyy den'",
+          "stressed": "Ка́ждый день",
+          "bg": "Всеки ден"
+        },
+        {
+          "en": "In the morning",
+          "target": "Утром",
+          "transliteration": "utrom",
+          "stressed": "У́тром",
+          "bg": "Сутрин"
+        },
+        {
+          "en": "In the evening",
+          "target": "Вечером",
+          "transliteration": "vecherom",
+          "stressed": "Ве́чером",
+          "bg": "Вечер"
+        },
+        {
+          "en": "On weekends",
+          "target": "На выходных",
+          "transliteration": "na vykhodnykh",
+          "stressed": "На выходны́х",
+          "bg": "През уикенда"
+        }
+      ],
+      "gif": "gifs/routines.gif",
+      "related_grammar_ids": [
+        "verbs-present",
+        "word-order"
+      ]
+    },
+    {
+      "id": "rus07-a2-work",
+      "title": "Work & study",
+      "description_en": "Talk about your job, colleagues, and skills.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "I work as a…",
+          "target": "Я работаю…",
+          "transliteration": "ya rabotayu…",
+          "stressed": "Я рабо́таю…",
+          "bg": "Работя като…",
+          "gif": "gifs/work.gif"
+        },
+        {
+          "en": "My colleague",
+          "target": "Мой коллега",
+          "transliteration": "moy kollega",
+          "stressed": "Мой колле́га",
+          "bg": "Моят колега"
+        },
+        {
+          "en": "The office",
+          "target": "Офис",
+          "transliteration": "ofis",
+          "stressed": "О́фис",
+          "bg": "Офис"
+        },
+        {
+          "en": "A meeting",
+          "target": "Встреча",
+          "transliteration": "vstrecha",
+          "stressed": "Встре́ча",
+          "bg": "Среща"
+        },
+        {
+          "en": "I have a question",
+          "target": "У меня вопрос",
+          "transliteration": "u menya vopros",
+          "stressed": "У меня́ вопро́с",
+          "bg": "Имам въпрос"
+        },
+        {
+          "en": "I agree",
+          "target": "Я согласен",
+          "transliteration": "ya soglasen",
+          "stressed": "Я согла́сен",
+          "bg": "Съгласен съм"
+        },
+        {
+          "en": "I disagree",
+          "target": "Я не согласен",
+          "transliteration": "ya ne soglasen",
+          "stressed": "Я не согла́сен",
+          "bg": "Не съм съгласен"
+        },
+        {
+          "en": "I'll send an email",
+          "target": "Я отправлю письмо",
+          "transliteration": "ya otpravlyu pis'mo",
+          "stressed": "Я отпра́влю письмо́",
+          "bg": "Ще изпратя имейл"
+        },
+        {
+          "en": "The deadline",
+          "target": "Срок",
+          "transliteration": "srok",
+          "stressed": "Срок",
+          "bg": "Краен срок"
+        },
+        {
+          "en": "It's done",
+          "target": "Готово",
+          "transliteration": "gotovo",
+          "stressed": "Гото́во",
+          "bg": "Готово е",
+          "gif": "gifs/work.gif"
+        }
+      ],
+      "gif": "gifs/work.gif",
+      "related_grammar_ids": [
+        "verbs-present",
+        "verbs-future"
+      ]
+    },
+    {
+      "id": "rus07-a2-health",
+      "title": "Health & body",
+      "description_en": "Describe how you feel and see a doctor.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "I feel sick",
+          "target": "Мне плохо",
+          "transliteration": "mne plokho",
+          "stressed": "Мне пло́хо",
+          "bg": "Не ми е добре",
+          "gif": "gifs/health.gif"
+        },
+        {
+          "en": "I have a headache",
+          "target": "У меня болит голова",
+          "transliteration": "u menya bolit golova",
+          "stressed": "У меня́ боли́т голова́",
+          "bg": "Боли ме главата",
+          "gif": "gifs/health.gif"
+        },
+        {
+          "en": "I have a fever",
+          "target": "У меня температура",
+          "transliteration": "u menya temperatura",
+          "stressed": "У меня́ температу́ра",
+          "bg": "Имам температура"
+        },
+        {
+          "en": "I need a doctor",
+          "target": "Мне нужен врач",
+          "transliteration": "mne nuzhen vrach",
+          "stressed": "Мне ну́жен врач",
+          "bg": "Имам нужда от лекар"
+        },
+        {
+          "en": "The pharmacy",
+          "target": "Аптека",
+          "transliteration": "apteka",
+          "stressed": "Апте́ка",
+          "bg": "Аптека"
+        },
+        {
+          "en": "Medicine",
+          "target": "Лекарство",
+          "transliteration": "lekarstvo",
+          "stressed": "Лека́рство",
+          "bg": "Лекарство"
+        },
+        {
+          "en": "I'm tired",
+          "target": "Я устал",
+          "transliteration": "ya ustal",
+          "stressed": "Я уста́л",
+          "bg": "Уморен съм"
+        },
+        {
+          "en": "I'm hungry",
+          "target": "Я голоден",
+          "transliteration": "ya goloden",
+          "stressed": "Я го́лоден",
+          "bg": "Гладен съм"
+        },
+        {
+          "en": "I'm thirsty",
+          "target": "Я хочу пить",
+          "transliteration": "ya khochu pit'",
+          "stressed": "Я хочу́ пить",
+          "bg": "Жаден съм"
+        },
+        {
+          "en": "I feel better",
+          "target": "Мне лучше",
+          "transliteration": "mne luchshe",
+          "stressed": "Мне лу́чше",
+          "bg": "По-добре съм"
+        }
+      ],
+      "gif": "gifs/health.gif",
+      "related_grammar_ids": [
+        "case-dative",
+        "case-genitive"
+      ]
+    },
+    {
+      "id": "rus07-a2-weather",
+      "title": "Weather & seasons",
+      "description_en": "Talk about weather, climate, and seasons.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "The weather is good",
+          "target": "Хорошая погода",
+          "transliteration": "khoroshaya pogoda",
+          "stressed": "Хоро́шая пого́да",
+          "bg": "Хубаво време",
+          "gif": "gifs/weather.gif"
+        },
+        {
+          "en": "It's raining",
+          "target": "Идёт дождь",
+          "transliteration": "idyot dozhd'",
+          "stressed": "Идёт дождь",
+          "bg": "Вали дъжд",
+          "gif": "gifs/weather.gif"
+        },
+        {
+          "en": "It's snowing",
+          "target": "Идёт снег",
+          "transliteration": "idyot sneg",
+          "stressed": "Идёт снег",
+          "bg": "Вали сняг"
+        },
+        {
+          "en": "It's cold",
+          "target": "Холодно",
+          "transliteration": "kholodno",
+          "stressed": "Хо́лодно",
+          "bg": "Студено е"
+        },
+        {
+          "en": "It's hot",
+          "target": "Жарко",
+          "transliteration": "zharko",
+          "stressed": "Жа́рко",
+          "bg": "Горещо е"
+        },
+        {
+          "en": "It's sunny",
+          "target": "Солнечно",
+          "transliteration": "solnechno",
+          "stressed": "Со́лнечно",
+          "bg": "Слънчево е"
+        },
+        {
+          "en": "It's windy",
+          "target": "Ветрено",
+          "transliteration": "vetreno",
+          "stressed": "Ве́трено",
+          "bg": "Ветровито е"
+        },
+        {
+          "en": "Spring",
+          "target": "Весна",
+          "transliteration": "vesna",
+          "stressed": "Весна́",
+          "bg": "Пролет"
+        },
+        {
+          "en": "Summer",
+          "target": "Лето",
+          "transliteration": "leto",
+          "stressed": "Ле́то",
+          "bg": "Лято"
+        },
+        {
+          "en": "Winter",
+          "target": "Зима",
+          "transliteration": "zima",
+          "stressed": "Зима́",
+          "bg": "Зима"
+        }
+      ],
+      "gif": "gifs/weather.gif",
+      "related_grammar_ids": [
+        "adjectives",
+        "comparison"
+      ]
+    },
+    {
+      "id": "rus07-a2-home",
+      "title": "Home & household",
+      "description_en": "Rooms, furniture, and things at home.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "My apartment",
+          "target": "Моя квартира",
+          "transliteration": "moya kvartira",
+          "stressed": "Моя́ кварти́ра",
+          "bg": "Моят апартамент",
+          "gif": "gifs/home.gif"
+        },
+        {
+          "en": "The kitchen",
+          "target": "Кухня",
+          "transliteration": "kukhnya",
+          "stressed": "Ку́хня",
+          "bg": "Кухня"
+        },
+        {
+          "en": "The bedroom",
+          "target": "Спальня",
+          "transliteration": "spal'nya",
+          "stressed": "Спа́льня",
+          "bg": "Спалня"
+        },
+        {
+          "en": "The bathroom",
+          "target": "Ванная",
+          "transliteration": "vannaya",
+          "stressed": "Ва́нная",
+          "bg": "Баня"
+        },
+        {
+          "en": "The window",
+          "target": "Окно",
+          "transliteration": "okno",
+          "stressed": "Окно́",
+          "bg": "Прозорец"
+        },
+        {
+          "en": "The door",
+          "target": "Дверь",
+          "transliteration": "dver'",
+          "stressed": "Дверь",
+          "bg": "Врата"
+        },
+        {
+          "en": "The table",
+          "target": "Стол",
+          "transliteration": "stol",
+          "stressed": "Стол",
+          "bg": "Маса"
+        },
+        {
+          "en": "The chair",
+          "target": "Стул",
+          "transliteration": "stul",
+          "stressed": "Стул",
+          "bg": "Стол"
+        },
+        {
+          "en": "The lamp",
+          "target": "Лампа",
+          "transliteration": "lampa",
+          "stressed": "Ла́мпа",
+          "bg": "Лампа"
+        },
+        {
+          "en": "I'm at home",
+          "target": "Я дома",
+          "transliteration": "ya doma",
+          "stressed": "Я до́ма",
+          "bg": "Вкъщи съм",
+          "gif": "gifs/home.gif"
+        }
+      ],
+      "gif": "gifs/home.gif",
+      "related_grammar_ids": [
+        "gender",
+        "pronouns-possessive"
+      ]
+    },
+    {
+      "id": "rus07-a2-past",
+      "title": "Past & memories",
+      "description_en": "Talk about yesterday and what happened.",
+      "level": "A2",
+      "phrases": [
+        {
+          "en": "I was at home",
+          "target": "Я был дома",
+          "transliteration": "ya byl doma",
+          "stressed": "Я был до́ма",
+          "bg": "Бях вкъщи",
+          "gif": "gifs/past.gif"
+        },
+        {
+          "en": "I went to the cinema",
+          "target": "Я ходил в кино",
+          "transliteration": "ya khodil v kino",
+          "stressed": "Я ходи́л в кино́",
+          "bg": "Ходих на кино"
+        },
+        {
+          "en": "I met a friend",
+          "target": "Я встретил друга",
+          "transliteration": "ya vstretil druga",
+          "stressed": "Я встре́тил дру́га",
+          "bg": "Срещнах приятел"
+        },
+        {
+          "en": "It was fun",
+          "target": "Было весело",
+          "transliteration": "bylo veselo",
+          "stressed": "Бы́ло ве́село",
+          "bg": "Беше забавно"
+        },
+        {
+          "en": "It was difficult",
+          "target": "Было трудно",
+          "transliteration": "bylo trudno",
+          "stressed": "Бы́ло тру́дно",
+          "bg": "Беше трудно"
+        },
+        {
+          "en": "Last week",
+          "target": "На прошлой неделе",
+          "transliteration": "na proshloy nedele",
+          "stressed": "На про́шлой неде́ле",
+          "bg": "Миналата седмица"
+        },
+        {
+          "en": "Last summer",
+          "target": "Прошлым летом",
+          "transliteration": "proshlym letom",
+          "stressed": "Про́шлым ле́том",
+          "bg": "Миналото лято"
+        },
+        {
+          "en": "I bought…",
+          "target": "Я купил…",
+          "transliteration": "ya kupil…",
+          "stressed": "Я купи́л…",
+          "bg": "Купих…"
+        },
+        {
+          "en": "I saw…",
+          "target": "Я видел…",
+          "transliteration": "ya videl…",
+          "stressed": "Я ви́дел…",
+          "bg": "Видях…"
+        },
+        {
+          "en": "I didn't know",
+          "target": "Я не знал",
+          "transliteration": "ya ne znal",
+          "stressed": "Я не знал",
+          "bg": "Не знаех"
+        }
+      ],
+      "gif": "gifs/past.gif",
+      "related_grammar_ids": [
+        "verbs-past",
+        "verb-aspect"
+      ]
+    },
+    {
+      "id": "rus07-b1-opinions",
+      "title": "Opinions & debate",
+      "description_en": "Share viewpoints, agree politely, and compare arguments.",
+      "level": "B1",
+      "gif": "gifs/debate.gif",
+      "related_grammar_ids": [
+        "conditionals-by",
+        "discourse-markers"
+      ],
+      "phrases": [
+        {
+          "en": "In my view, that's right",
+          "target": "На мой взгляд, это правильно",
+          "stressed": "На мой взгляд, э́то пра́вильно",
+          "transliteration": "na moy vzglyad, eto pravil'no",
+          "bg": "Според мен това е правилно",
+          "register": "Neutral",
+          "gif": "gifs/debate.gif"
+        },
+        {
+          "en": "I don't entirely agree with this",
+          "target": "Я не совсем с этим согласен",
+          "stressed": "Я не со́всем с э́тим согла́сен",
+          "transliteration": "ya ne sovsem s etim soglasen",
+          "bg": "Не съм съвсем съгласен с това",
+          "register": "Neutral"
+        },
+        {
+          "en": "On the one hand, it's convenient",
+          "target": "С одной стороны, это удобно",
+          "stressed": "С одно́й стороны́, э́то удо́бно",
+          "transliteration": "s odnoy storony, eto udobno",
+          "bg": "От една страна, това е удобно",
+          "register": "Neutral"
+        },
+        {
+          "en": "On the other hand, there's a risk",
+          "target": "С другой стороны, есть риск",
+          "stressed": "С друго́й стороны́, есть риск",
+          "transliteration": "s drugoy storony, yest' risk",
+          "bg": "От друга страна, има риск",
+          "register": "Neutral"
+        },
+        {
+          "en": "It seems to me it's worth trying",
+          "target": "Мне кажется, стоит попробовать",
+          "stressed": "Мне ка́жется, сто́ит попро́бовать",
+          "transliteration": "mne kazhetsya, stoit poprobovat'",
+          "bg": "Струва ми се, че си заслужава да опитаме",
+          "register": "Neutral"
+        },
+        {
+          "en": "Everything depends on the situation",
+          "target": "Всё зависит от ситуации",
+          "stressed": "Всё зави́сит от ситуа́ции",
+          "transliteration": "vsyo zavisit ot situatsii",
+          "bg": "Всичко зависи от ситуацията",
+          "register": "Neutral"
+        },
+        {
+          "en": "That's a good question",
+          "target": "Это хороший вопрос",
+          "stressed": "Э́то хоро́ший вопро́с",
+          "transliteration": "eto khoroshiy vopros",
+          "bg": "Това е добър въпрос",
+          "register": "Neutral"
+        },
+        {
+          "en": "In my opinion, you're right",
+          "target": "По-моему, ты прав",
+          "stressed": "По-мо́ему, ты прав",
+          "transliteration": "po-moyemu, ty prav",
+          "bg": "Според мен си прав",
+          "register": "Colloquial"
+        },
+        {
+          "en": "Everyone has their own opinion",
+          "target": "У каждого своё мнение",
+          "stressed": "У ка́ждого своё мне́ние",
+          "transliteration": "u kazhdogo svoyo mneniye",
+          "bg": "Всеки си има свое мнение",
+          "register": "Neutral"
+        },
+        {
+          "en": "Let's discuss the details",
+          "target": "Давай обсудим детали",
+          "stressed": "Дава́й обсу́дим дета́ли",
+          "transliteration": "davay obsudim detali",
+          "bg": "Хайде да обсъдим детайлите",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b1-motion",
+      "title": "Verbs of motion & journeys",
+      "description_en": "Master Russian motion verbs with prefixes in real travel.",
+      "level": "B1",
+      "gif": "gifs/motion.gif",
+      "related_grammar_ids": [
+        "verbs-of-motion",
+        "case-accusative"
+      ],
+      "phrases": [
+        {
+          "en": "I often go on business trips",
+          "target": "Я часто езжу в командировки",
+          "stressed": "Я ча́сто е́зжу в командиро́вки",
+          "transliteration": "ya chasto yezzhu v komandirovki",
+          "bg": "Често пътувам в командировка",
+          "register": "Neutral",
+          "gif": "gifs/motion.gif"
+        },
+        {
+          "en": "We're driving to the mountains for the weekend",
+          "target": "Мы едем в горы на выходные",
+          "stressed": "Мы е́дем в го́ры на выходны́е",
+          "transliteration": "my yedem v gory na vykhodnye",
+          "bg": "Отиваме на планина за уикенда",
+          "register": "Neutral"
+        },
+        {
+          "en": "The train arrived without delay",
+          "target": "Поезд приехал без опоздания",
+          "stressed": "По́езд прие́хал без опозда́ния",
+          "transliteration": "poyezd priyekhal bez opozdaniya",
+          "bg": "Влакът пристигна без закъснение",
+          "register": "Neutral"
+        },
+        {
+          "en": "He left yesterday evening",
+          "target": "Он уехал вчера вечером",
+          "stressed": "Он уе́хал вчера́ ве́чером",
+          "transliteration": "on uyekhal vchera vecherom",
+          "bg": "Той замина вчера вечер",
+          "register": "Neutral"
+        },
+        {
+          "en": "Cross the road at the traffic light",
+          "target": "Перейдите дорогу на светофоре",
+          "stressed": "Перейди́те доро́гу на светофо́ре",
+          "transliteration": "pereydite dorogu na svetofore",
+          "bg": "Пресечете улицата на светофара",
+          "register": "Neutral"
+        },
+        {
+          "en": "I dropped by the shop on the way",
+          "target": "Я зашёл в магазин по пути",
+          "stressed": "Я зашёл в магази́н по пути́",
+          "transliteration": "ya zashyol v magazin po puti",
+          "bg": "Отбих се в магазина по пътя",
+          "register": "Neutral"
+        },
+        {
+          "en": "The plane departs in an hour",
+          "target": "Самолёт вылетает через час",
+          "stressed": "Самолёт вылета́ет че́рез час",
+          "transliteration": "samolyot vyletayet cherez chas",
+          "bg": "Самолетът излита след час",
+          "register": "Neutral"
+        },
+        {
+          "en": "We strolled through the city center",
+          "target": "Мы прошлись по центру города",
+          "stressed": "Мы прошлись по це́нтру го́рода",
+          "transliteration": "my proshlis' po tsentru goroda",
+          "bg": "Разходихме се из центъра на града",
+          "register": "Neutral"
+        },
+        {
+          "en": "Where do I need to get off?",
+          "target": "Где нужно выходить?",
+          "stressed": "Где ну́жно выходи́ть?",
+          "transliteration": "gde nuzhno vykhodit'?",
+          "bg": "Къде трябва да сляза?",
+          "register": "Neutral"
+        },
+        {
+          "en": "I got home in half an hour",
+          "target": "Я доехал до дома за полчаса",
+          "stressed": "Я дое́хал до до́ма за полчаса́",
+          "transliteration": "ya doyekhal do doma za polchasa",
+          "bg": "Прибрах се за половин час",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b1-relationships",
+      "title": "Feelings & relationships",
+      "description_en": "Express empathy, gratitude, apologies, and social warmth.",
+      "level": "B1",
+      "gif": "gifs/emotions.gif",
+      "related_grammar_ids": [
+        "reflexive-verbs",
+        "case-dative"
+      ],
+      "phrases": [
+        {
+          "en": "I'm really happy for you",
+          "target": "Я очень рад за тебя",
+          "stressed": "Я о́чень рад за тебя́",
+          "transliteration": "ya ochen' rad za tebya",
+          "bg": "Много се радвам за теб",
+          "register": "Neutral",
+          "gif": "gifs/emotions.gif"
+        },
+        {
+          "en": "Don't worry, everything will work out",
+          "target": "Не переживай, всё наладится",
+          "stressed": "Не пережива́й, всё нала́дится",
+          "transliteration": "ne perezhivay, vsyo naladitsya",
+          "bg": "Не се притеснявай, всичко ще се оправи",
+          "register": "Colloquial"
+        },
+        {
+          "en": "Sorry, I didn't mean to hurt you",
+          "target": "Прости, я не хотел тебя обидеть",
+          "stressed": "Прости́, я не хоте́л тебя́ оби́деть",
+          "transliteration": "prosti, ya ne khotel tebya obidet'",
+          "bg": "Извинявай, не исках да те обидя",
+          "register": "Neutral"
+        },
+        {
+          "en": "He and I have been friends for a long time",
+          "target": "Мы с ним давно дружим",
+          "stressed": "Мы с ним давно́ дру́жим",
+          "transliteration": "my s nim davno druzhim",
+          "bg": "С него сме приятели отдавна",
+          "register": "Neutral"
+        },
+        {
+          "en": "I miss my family",
+          "target": "Я скучаю по семье",
+          "stressed": "Я скуча́ю по семье́",
+          "transliteration": "ya skuchayu po sem'ye",
+          "bg": "Липсва ми семейството",
+          "register": "Neutral"
+        },
+        {
+          "en": "Thank you for the support",
+          "target": "Спасибо за поддержку",
+          "stressed": "Спаси́бо за подде́ржку",
+          "transliteration": "spasibo za podderzhku",
+          "bg": "Благодаря за подкрепата",
+          "register": "Neutral"
+        },
+        {
+          "en": "We quickly found common ground",
+          "target": "Мы быстро нашли общий язык",
+          "stressed": "Мы бы́стро нашли́ о́бщий язы́к",
+          "transliteration": "my bystro nashli obshchiy yazyk",
+          "bg": "Бързо намерихме общ език",
+          "register": "Neutral"
+        },
+        {
+          "en": "He helped me a lot",
+          "target": "Он мне очень помог",
+          "stressed": "Он мне о́чень помо́г",
+          "transliteration": "on mne ochen' pomog",
+          "bg": "Той много ми помогна",
+          "register": "Neutral"
+        },
+        {
+          "en": "I feel awkward asking about this",
+          "target": "Мне неловко об этом просить",
+          "stressed": "Мне неловко об э́том проси́ть",
+          "transliteration": "mne nelovko ob etom prosit'",
+          "bg": "Неудобно ми е да моля за това",
+          "register": "Neutral"
+        },
+        {
+          "en": "Take care of yourself!",
+          "target": "Береги себя!",
+          "stressed": "Береги́ себя́!",
+          "transliteration": "beregi sebya!",
+          "bg": "Пази се!",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b1-tech",
+      "title": "Technology & digital life",
+      "description_en": "Navigate apps, remote work, privacy, and everyday tech.",
+      "level": "B1",
+      "gif": "gifs/tech.gif",
+      "related_grammar_ids": [
+        "imperative",
+        "verb-aspect"
+      ],
+      "phrases": [
+        {
+          "en": "My phone battery died",
+          "target": "У меня разрядился телефон",
+          "stressed": "У меня́ разряди́лся телефо́н",
+          "transliteration": "u menya razryadilsya telefon",
+          "bg": "Батерията на телефона ми падна",
+          "register": "Neutral",
+          "gif": "gifs/tech.gif"
+        },
+        {
+          "en": "The internet is lagging today",
+          "target": "Интернет сегодня тормозит",
+          "stressed": "Интерне́т сего́дня тормози́т",
+          "transliteration": "internet segodnya tormozit",
+          "bg": "Интернетът днес бави",
+          "register": "Colloquial"
+        },
+        {
+          "en": "Send me the link, please",
+          "target": "Пришли мне ссылку, пожалуйста",
+          "stressed": "Пришли́ мне ссы́лку, пожа́луйста",
+          "transliteration": "prishli mne ssylku, pozhaluysta",
+          "bg": "Изпрати ми линка, моля",
+          "register": "Neutral"
+        },
+        {
+          "en": "I need to update the app",
+          "target": "Нужно обновить приложение",
+          "stressed": "Ну́жно обнови́ть приложе́ние",
+          "transliteration": "nuzhno obnovit' prilozheniye",
+          "bg": "Трябва да обновя приложението",
+          "register": "Neutral"
+        },
+        {
+          "en": "I work remotely from home",
+          "target": "Я работаю удалённо из дома",
+          "stressed": "Я рабо́таю удалённо из до́ма",
+          "transliteration": "ya rabotayu udalyonno iz doma",
+          "bg": "Работя дистанционно от вкъщи",
+          "register": "Neutral"
+        },
+        {
+          "en": "Check if there is a connection",
+          "target": "Проверь, есть ли связь",
+          "stressed": "Проверь, есть ли связь",
+          "transliteration": "prover', yest' li svyaz'",
+          "bg": "Провери дали има връзка",
+          "register": "Neutral"
+        },
+        {
+          "en": "I forgot my account password",
+          "target": "Я забыл пароль от аккаунта",
+          "stressed": "Я забы́л паро́ль от акка́унта",
+          "transliteration": "ya zabyl parol' ot akkaunta",
+          "bg": "Забравих паролата за акаунта си",
+          "register": "Neutral"
+        },
+        {
+          "en": "Save a backup copy",
+          "target": "Сохрани резервную копию",
+          "stressed": "Сохрани́ резервную ко́пию",
+          "transliteration": "sokhrani rezervnuyu kopiyu",
+          "bg": "Запази резервно копие",
+          "register": "Neutral"
+        },
+        {
+          "en": "Let's hop on a video call",
+          "target": "Созвонимся по видеосвязи",
+          "stressed": "Созвони́мся по видеосвя́зи",
+          "transliteration": "sozvonimsya po videosvyazi",
+          "bg": "Ще се чуем по видеовръзка",
+          "register": "Colloquial"
+        },
+        {
+          "en": "This service works offline",
+          "target": "Этот сервис работает без интернета",
+          "stressed": "Э́тот се́рвис рабо́тает без интерне́та",
+          "transliteration": "etot servis rabotayet bez interneta",
+          "bg": "Тази услуга работи без интернет",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b1-culture",
+      "title": "Culture, books & cinema",
+      "description_en": "Discuss books, movies, theater, and Russian cultural life.",
+      "level": "B1",
+      "gif": "gifs/culture.gif",
+      "related_grammar_ids": [
+        "relative-kotoryy",
+        "case-instrumental"
+      ],
+      "phrases": [
+        {
+          "en": "This movie made an impression on me",
+          "target": "Этот фильм произвёл на меня впечатление",
+          "stressed": "Э́тот фильм произвёл на меня́ впечатле́ние",
+          "transliteration": "etot fil'm proizvyol na menya vpechatleniye",
+          "bg": "Този филм ми направи впечатление",
+          "register": "Neutral",
+          "gif": "gifs/culture.gif"
+        },
+        {
+          "en": "Which book do you like most?",
+          "target": "Какая книга тебе нравится больше всего?",
+          "stressed": "Кака́я кни́га тебе́ нра́вится бо́льше всего́?",
+          "transliteration": "kakaya kniga tebe nravitsya bol'she vsego?",
+          "bg": "Коя книга ти харесва най-много?",
+          "register": "Neutral"
+        },
+        {
+          "en": "The plot turned out to be unexpected",
+          "target": "Сюжет оказался неожиданным",
+          "stressed": "Сюже́т оказался неожида́нным",
+          "transliteration": "syuzhet okazalsya neozhidannym",
+          "bg": "Сюжетът се оказа неочакван",
+          "register": "Neutral"
+        },
+        {
+          "en": "We bought tickets to the theater",
+          "target": "Мы купили билеты в театр",
+          "stressed": "Мы купи́ли биле́ты в теа́тр",
+          "transliteration": "my kupili bilety v teatr",
+          "bg": "Купихме билети за театър",
+          "register": "Neutral"
+        },
+        {
+          "en": "The exhibition is open until the end of the month",
+          "target": "Выставка открыта до конца месяца",
+          "stressed": "Вы́ставка откры́та до конца́ ме́сяца",
+          "transliteration": "vystavka otkryta do kontsa mesyatsa",
+          "bg": "Изложбата е отворена до края на месеца",
+          "register": "Neutral"
+        },
+        {
+          "en": "The actors performed brilliantly",
+          "target": "Актёры играли блестяще",
+          "stressed": "Актёры игра́ли блестя́ще",
+          "transliteration": "aktyory igrali blestyashche",
+          "bg": "Актьорите играха блестящо",
+          "register": "Neutral"
+        },
+        {
+          "en": "I prefer reading in the original",
+          "target": "Я предпочитаю читать в оригинале",
+          "stressed": "Я предпочита́ю чита́ть в оригина́ле",
+          "transliteration": "ya predpochitayu chitat' v originale",
+          "bg": "Предпочитам да чета в оригинал",
+          "register": "Neutral"
+        },
+        {
+          "en": "Recommend a good series",
+          "target": "Посоветуй хороший сериал",
+          "stressed": "Посове́туй хоро́ший сериа́л",
+          "transliteration": "posovetuy khoroshiy serial",
+          "bg": "Препоръчай ми добър сериал",
+          "register": "Neutral"
+        },
+        {
+          "en": "The music created a special atmosphere",
+          "target": "Музыка создала особую атмосферу",
+          "stressed": "Му́зыка создала́ осо́бую атмосфе́ру",
+          "transliteration": "muzyka sozdala osobuyu atmosferu",
+          "bg": "Музиката създаде особена атмосфера",
+          "register": "Neutral"
+        },
+        {
+          "en": "Classical literature is always relevant",
+          "target": "Классическая литература всегда актуальна",
+          "stressed": "Класси́ческая литерату́ра всегда́ актуа́льна",
+          "transliteration": "klassicheskaya literatura vsegda aktual'na",
+          "bg": "Класическата литература винаги е актуална",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b1-plans",
+      "title": "Goals, plans & conditionals",
+      "description_en": "Talk about ambitions, hypotheses, and future possibilities.",
+      "level": "B1",
+      "gif": "gifs/routines.gif",
+      "related_grammar_ids": [
+        "conditionals-by",
+        "verbs-future"
+      ],
+      "phrases": [
+        {
+          "en": "If I had known earlier, I would have come",
+          "target": "Если бы я знал раньше, я бы пришёл",
+          "stressed": "Е́сли бы я знал ра́ньше, я бы пришёл",
+          "transliteration": "yesli by ya znal ran'she, ya by prishyol",
+          "bg": "Ако бях знаел по-рано, щях да дойда",
+          "register": "Neutral"
+        },
+        {
+          "en": "I dream of speaking Russian fluently",
+          "target": "Я мечтаю свободно говорить по-русски",
+          "stressed": "Я мечта́ю свобо́дно говори́ть по-ру́сски",
+          "transliteration": "ya mechtayu svobodno govorit' po-russki",
+          "bg": "Мечтая да говоря руски свободно",
+          "register": "Neutral"
+        },
+        {
+          "en": "Next year we are planning a move",
+          "target": "В следующем году мы планируем переезд",
+          "stressed": "В сле́дующем году́ мы плани́руем перее́зд",
+          "transliteration": "v sleduyushchem godu my planiruyem pereyezd",
+          "bg": "Догодина планираме преместване",
+          "register": "Neutral"
+        },
+        {
+          "en": "I hope everything works out",
+          "target": "Надеюсь, всё получится",
+          "stressed": "Наде́юсь, всё полу́чится",
+          "transliteration": "nadeyus', vsyo poluchitsya",
+          "bg": "Надявам се всичко да се получи",
+          "register": "Neutral"
+        },
+        {
+          "en": "I want you to come with me",
+          "target": "Я хочу, чтобы ты пошёл со мной",
+          "stressed": "Я хочу́, что́бы ты пошёл со мной",
+          "transliteration": "ya khochu, chtoby ty poshyol so mnoy",
+          "bg": "Искам да дойдеш с мен",
+          "register": "Neutral"
+        },
+        {
+          "en": "I need to set a clear goal",
+          "target": "Мне нужно поставить чёткую цель",
+          "stressed": "Мне ну́жно поста́вить чёткую цель",
+          "transliteration": "mne nuzhno postavit' chyotkuyu tsel'",
+          "bg": "Трябва да си поставя ясна цел",
+          "register": "Neutral"
+        },
+        {
+          "en": "Weather permitting, we'll go to the park",
+          "target": "Если погода позволит, пойдём в парк",
+          "stressed": "Е́сли пого́да позво́лит, пойдём в парк",
+          "transliteration": "yesli pogoda pozvolit, poydyom v park",
+          "bg": "Ако времето позволи, ще отидем в парка",
+          "register": "Neutral"
+        },
+        {
+          "en": "I would gladly take part",
+          "target": "Я бы с удовольствием поучаствовал",
+          "stressed": "Я бы с удово́льствием поуча́ствовал",
+          "transliteration": "ya by s udovol'stviyem pouchastvoval",
+          "bg": "Бих участвал с удоволствие",
+          "register": "Neutral"
+        },
+        {
+          "en": "This may take several weeks",
+          "target": "Это может занять несколько недель",
+          "stressed": "Э́то мо́жет заня́ть не́сколько неде́ль",
+          "transliteration": "eto mozhet zanyat' neskol'ko nedel'",
+          "bg": "Това може да отнеме няколко седмици",
+          "register": "Neutral"
+        },
+        {
+          "en": "The main thing is not to give up",
+          "target": "Главное — не сдаваться",
+          "stressed": "Главное — не сдава́ться",
+          "transliteration": "glavnoye — ne sdavat'sya",
+          "bg": "Най-важното е да не се предаваш",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-business",
+      "title": "Business & negotiations",
+      "description_en": "Lead meetings, negotiate deals, and manage projects professionally.",
+      "level": "B2",
+      "gif": "gifs/business.gif",
+      "related_grammar_ids": [
+        "participles-passive",
+        "impersonal-constructions"
+      ],
+      "phrases": [
+        {
+          "en": "Let's discuss the key terms of the deal",
+          "target": "Давайте обсудим ключевые условия сделки",
+          "stressed": "Дава́йте обсу́дим ключевы́е усло́вия сде́лки",
+          "transliteration": "davayte obsudim klyuchevye usloviya sdelki",
+          "bg": "Нека обсъдим ключовите условия на сделката",
+          "register": "Formal",
+          "gif": "gifs/business.gif"
+        },
+        {
+          "en": "We need to reduce costs",
+          "target": "Нам необходимо сократить издержки",
+          "stressed": "Нам необходи́мо сократи́ть изде́ржки",
+          "transliteration": "nam neobkhodimo sokratit' izderzhki",
+          "bg": "Необходимо е да намалим разходите",
+          "register": "Formal"
+        },
+        {
+          "en": "The proposal looks mutually beneficial",
+          "target": "Предложение выглядит взаимовыгодным",
+          "stressed": "Предложе́ние вы́глядит взаимовы́годным",
+          "transliteration": "predlozheniye vyglyadit vzaimovygodnym",
+          "bg": "Предложението изглежда взаимноизгодно",
+          "register": "Formal"
+        },
+        {
+          "en": "The deadlines will have to be revised",
+          "target": "Сроки придётся пересмотреть",
+          "stressed": "Сро́ки придётся пересмотре́ть",
+          "transliteration": "sroki pridyotsya peresmotret'",
+          "bg": "Сроковете ще трябва да бъдат преразгледани",
+          "register": "Formal"
+        },
+        {
+          "en": "We are ready to meet halfway",
+          "target": "Мы готовы пойти навстречу",
+          "stressed": "Мы гото́вы пойти́ навстре́чу",
+          "transliteration": "my gotovy poyti navstrechu",
+          "bg": "Готови сме да направим компромис",
+          "register": "Neutral"
+        },
+        {
+          "en": "The budget has already been approved by management",
+          "target": "Бюджет уже утверждён руководством",
+          "stressed": "Бюдже́т уже́ утверждён руково́дством",
+          "transliteration": "byudzhet uzhe utverzhdyon rukovodstvom",
+          "bg": "Бюджетът вече е утвърден от ръководството",
+          "register": "Formal"
+        },
+        {
+          "en": "Who is responsible for project delivery?",
+          "target": "Кто отвечает за реализацию проекта?",
+          "stressed": "Кто отвеча́ет за реализа́цию прое́кта?",
+          "transliteration": "kto otvechayet za realizatsiyu proyekta?",
+          "bg": "Кой отговаря за изпълнението на проекта?",
+          "register": "Formal"
+        },
+        {
+          "en": "The presentation needs refinement",
+          "target": "Требуется доработать презентацию",
+          "stressed": "Тре́буется дорабо́тать презента́цию",
+          "transliteration": "trebuyetsya dorabotat' prezentatsiyu",
+          "bg": "Презентацията трябва да се доработи",
+          "register": "Formal"
+        },
+        {
+          "en": "We have reached steady growth",
+          "target": "Мы вышли на стабильный рост",
+          "stressed": "Мы вы́шли на стаби́льный рост",
+          "transliteration": "my vyshli na stabil'nyy rost",
+          "bg": "Постигнахме стабилен растеж",
+          "register": "Formal"
+        },
+        {
+          "en": "Let's summarize our meeting",
+          "target": "Подведём итоги нашей встречи",
+          "stressed": "Подведём ито́ги на́шей встре́чи",
+          "transliteration": "podvedyom itogi nashey vstrechi",
+          "bg": "Нека обобщим резултатите от срещата ни",
+          "register": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-society",
+      "title": "Media, society & current affairs",
+      "description_en": "Discuss news, economy, climate, and civic debates.",
+      "level": "B2",
+      "gif": "gifs/debate.gif",
+      "related_grammar_ids": [
+        "participles-active",
+        "participles-passive"
+      ],
+      "phrases": [
+        {
+          "en": "This topic sparks heated debate",
+          "target": "Эта тема вызывает острые споры",
+          "stressed": "Э́та те́ма вызыва́ет о́стрые спо́ры",
+          "transliteration": "eta tema vyzyvayet ostrye spory",
+          "bg": "Тази тема предизвиква остри спорове",
+          "register": "Neutral"
+        },
+        {
+          "en": "The inflation rate remains high",
+          "target": "Уровень инфляции остаётся высоким",
+          "stressed": "У́ровень инфля́ции остаётся высо́ким",
+          "transliteration": "uroven' inflyatsii ostayotsya vysokim",
+          "bg": "Нивото на инфлацията остава високо",
+          "register": "Formal"
+        },
+        {
+          "en": "It's important to verify information sources",
+          "target": "Важно проверять источники информации",
+          "stressed": "Ва́жно проверя́ть исто́чники информа́ции",
+          "transliteration": "vazhno proveryat' istochniki informatsii",
+          "bg": "Важно е да се проверяват източниците на информация",
+          "register": "Neutral"
+        },
+        {
+          "en": "Protecting the environment is a shared task",
+          "target": "Защита окружающей среды — общая задача",
+          "stressed": "Защи́та окружа́ющей среды́ — о́бщая зада́ча",
+          "transliteration": "zashchita okruzhayushchey sredy — obshchaya zadacha",
+          "bg": "Опазването на околната среда е обща задача",
+          "register": "Formal"
+        },
+        {
+          "en": "Public opinion is gradually shifting",
+          "target": "Общественное мнение постепенно меняется",
+          "stressed": "Обще́ственное мне́ние постепенно меня́ется",
+          "transliteration": "obshchestvennoye mneniye postepenno menyayetsya",
+          "bg": "Общественото мнение постепенно се променя",
+          "register": "Formal"
+        },
+        {
+          "en": "The reform affects millions of citizens",
+          "target": "Реформа затрагивает миллионы граждан",
+          "stressed": "Рефо́рма затра́гивает миллио́ны гра́ждан",
+          "transliteration": "reforma zatragivayet milliony grazhdan",
+          "bg": "Реформата засяга милиони граждани",
+          "register": "Formal"
+        },
+        {
+          "en": "The article cites compelling facts",
+          "target": "В статье приводятся убедительные факты",
+          "stressed": "В ста́тье приво́дятся убеди́тельные фа́кты",
+          "transliteration": "v stat'ye privodyatsya ubeditel'nye fakty",
+          "bg": "В статията се привеждат убедителни факти",
+          "register": "Formal"
+        },
+        {
+          "en": "Social networks shape the daily agenda",
+          "target": "Социальные сети влияют на повестку дня",
+          "stressed": "Социа́льные се́ти влия́ют на по́вестку дня",
+          "transliteration": "sotsial'nye seti vliyayut na povestku dnya",
+          "bg": "Социалните мрежи влияят на дневния ред",
+          "register": "Neutral"
+        },
+        {
+          "en": "The generation gap is noticeable",
+          "target": "Разрыв между поколениями заметен",
+          "stressed": "Разры́в ме́жду поколе́ниями заме́тен",
+          "transliteration": "razryv mezhdu pokoleniyami zameten",
+          "bg": "Разликата между поколенията е забележима",
+          "register": "Neutral"
+        },
+        {
+          "en": "The long-term consequences are still unclear",
+          "target": "Долгосрочные последствия пока неясны",
+          "stressed": "До́лгосрочные после́дствия пока́ неясны́",
+          "transliteration": "dolgosrochnye posledstviya poka neyasny",
+          "bg": "Дългосрочните последици все още са неясни",
+          "register": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-idioms",
+      "title": "Everyday idioms & expressions",
+      "description_en": "Sound genuinely natural with classic Russian figurative speech.",
+      "level": "B2",
+      "gif": "gifs/idioms.gif",
+      "related_grammar_ids": [
+        "particles-nuance",
+        "register-style"
+      ],
+      "phrases": [
+        {
+          "en": "He feels right in his element (like a fish in water)",
+          "target": "Он чувствует себя как рыба в воде",
+          "stressed": "Он чу́вствует себя́ как ры́ба в воде́",
+          "transliteration": "on chuvstvuyet sebya kak ryba v vode",
+          "bg": "Той се чувства като риба във вода",
+          "register": "Idiom",
+          "gif": "gifs/idioms.gif"
+        },
+        {
+          "en": "Break a leg! (Good luck!)",
+          "target": "Ни пуха ни пера!",
+          "stressed": "Ни пу́ха ни пера́!",
+          "transliteration": "ni pukha ni pera!",
+          "bg": "На добър час! / Успех!",
+          "register": "Idiom"
+        },
+        {
+          "en": "Don't pull my leg / don't feed me nonsense",
+          "target": "Не вешай мне лапшу на уши",
+          "stressed": "Не ве́шай мне лапшу́ на у́ши",
+          "transliteration": "ne veshay mne lapshu na ushi",
+          "bg": "Не ме баламосвай",
+          "register": "Colloquial"
+        },
+        {
+          "en": "I feel out of sorts today",
+          "target": "Я сегодня не в своей тарелке",
+          "stressed": "Я сего́дня не в свое́й таре́лке",
+          "transliteration": "ya segodnya ne v svoyey tarelke",
+          "bg": "Днес не съм на себе си",
+          "register": "Idiom"
+        },
+        {
+          "en": "Stop idling around!",
+          "target": "Хватит бить баклуши!",
+          "stressed": "Хва́тит бить баклу́ши!",
+          "transliteration": "khvatit bit' baklushi!",
+          "bg": "Стига си безделничил!",
+          "register": "Idiom"
+        },
+        {
+          "en": "That's a drop in the ocean",
+          "target": "Это капля в море",
+          "stressed": "Э́то ка́пля в мо́ре",
+          "transliteration": "eto kaplya v more",
+          "bg": "Това е капка в морето",
+          "register": "Idiom"
+        },
+        {
+          "en": "He knows this city like the back of his hand",
+          "target": "Он знает этот город как свои пять пальцев",
+          "stressed": "Он зна́ет э́тот го́род как свои́ пять па́льцев",
+          "transliteration": "on znayet etot gorod kak svoi pyat' pal'tsev",
+          "bg": "Той познава града като петте си пръста",
+          "register": "Idiom"
+        },
+        {
+          "en": "We hit the nail on the head",
+          "target": "Мы попали в точку",
+          "stressed": "Мы попа́ли в то́чку",
+          "transliteration": "my popali v tochku",
+          "bg": "Уцелихме право в целта",
+          "register": "Idiom"
+        },
+        {
+          "en": "Don't make a rash decision",
+          "target": "Не руби с плеча",
+          "stressed": "Не руби́ с плеча́",
+          "transliteration": "ne rubi s plecha",
+          "bg": "Не действай прибързано",
+          "register": "Idiom"
+        },
+        {
+          "en": "It's in the bag!",
+          "target": "Дело в шляпе!",
+          "stressed": "Де́ло в шля́пе!",
+          "transliteration": "delo v shlyape!",
+          "bg": "Работата е опечена!",
+          "register": "Colloquial"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-nuance",
+      "title": "Hedging, persuasion & nuance",
+      "description_en": "Qualify statements, express doubt, and persuade tactfully.",
+      "level": "B2",
+      "gif": "gifs/debate.gif",
+      "related_grammar_ids": [
+        "discourse-markers",
+        "impersonal-constructions"
+      ],
+      "phrases": [
+        {
+          "en": "That's unlikely to work",
+          "target": "Вряд ли это сработает",
+          "stressed": "Вряд ли э́то срабо́тает",
+          "transliteration": "vryad li eto srabotayet",
+          "bg": "Едва ли това ще проработи",
+          "register": "Neutral"
+        },
+        {
+          "en": "It's worth noting one important detail",
+          "target": "Стоит отметить одну важную деталь",
+          "stressed": "Сто́ит отме́тить одну́ ва́жную дета́ль",
+          "transliteration": "stoit otmetit' odnu vazhnuyu detal'",
+          "bg": "Заслужава си да отбележим един важен детайл",
+          "register": "Formal"
+        },
+        {
+          "en": "Most likely, we will make it on time",
+          "target": "Скорее всего, мы успеем в срок",
+          "stressed": "Скоре́е всего́, мы успе́ем в срок",
+          "transliteration": "skoreye vsego, my uspeyen v srok",
+          "bg": "Най-вероятно ще успеем в срок",
+          "register": "Neutral"
+        },
+        {
+          "en": "It's not a given that this is the best option",
+          "target": "Не факт, что это лучший вариант",
+          "stressed": "Не факт, что э́то лу́чший вариа́нт",
+          "transliteration": "ne fakt, chto eto luchshiy variant",
+          "bg": "Не е сигурно, че това е най-добрият вариант",
+          "register": "Colloquial"
+        },
+        {
+          "en": "Essentially, we're saying the same thing",
+          "target": "По сути, мы говорим об одном и том же",
+          "stressed": "По су́ти, мы говори́м об одно́м и том же",
+          "transliteration": "po suti, my govorim ob odnom i tom zhe",
+          "bg": "По същество говорим за едно и също",
+          "register": "Neutral"
+        },
+        {
+          "en": "That's hard to argue with",
+          "target": "С этим трудно поспорить",
+          "stressed": "С э́тим тру́дно поспо́рить",
+          "transliteration": "s etim trudno posporit'",
+          "bg": "С това е трудно да се спори",
+          "register": "Neutral"
+        },
+        {
+          "en": "Suppose you're right",
+          "target": "Допустим, вы правы",
+          "stressed": "Допу́стим, вы пра́вы",
+          "transliteration": "dopustim, vy pravy",
+          "bg": "Да допуснем, че сте прав",
+          "register": "Neutral"
+        },
+        {
+          "en": "It's possible that plans will change",
+          "target": "Не исключено, что планы изменятся",
+          "stressed": "Не исключено́, что пла́ны изме́нятся",
+          "transliteration": "ne isklyucheno, chto plany izmenyatsya",
+          "bg": "Не е изключено плановете да се променят",
+          "register": "Formal"
+        },
+        {
+          "en": "At first glance everything is simple",
+          "target": "На первый взгляд всё просто",
+          "stressed": "На пе́рвый взгляд всё про́сто",
+          "transliteration": "na pervyy vzglyad vsyo prosto",
+          "bg": "На пръв поглед всичко е просто",
+          "register": "Neutral"
+        },
+        {
+          "en": "If you think about it, there is logic here",
+          "target": "Если вдуматься, логика здесь есть",
+          "stressed": "Е́сли вду́маться, логика здесь есть",
+          "transliteration": "yesli vdumat'sya, logika zdes' yest'",
+          "bg": "Ако се замислиш, тук има логика",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-science",
+      "title": "Science, psychology & reasoning",
+      "description_en": "Explain hypotheses, evidence, memory, and cause and effect.",
+      "level": "B2",
+      "gif": "gifs/science.gif",
+      "related_grammar_ids": [
+        "participles-active",
+        "gerunds-deeprichastie"
+      ],
+      "phrases": [
+        {
+          "en": "The study confirmed this hypothesis",
+          "target": "Исследование подтвердило эту гипотезу",
+          "stressed": "Иссле́дование подтверди́ло э́ту гипо́тезу",
+          "transliteration": "issledovaniye podtverdilo etu gipotezu",
+          "bg": "Изследването потвърди тази хипотеза",
+          "register": "Formal",
+          "gif": "gifs/science.gif"
+        },
+        {
+          "en": "The cause-and-effect link is clear",
+          "target": "Причинно-следственная связь очевидна",
+          "stressed": "Причи́нно-сле́дственная связь очеви́дна",
+          "transliteration": "prichinno-sledstvennaya svyaz' ochevidna",
+          "bg": "Причинно-следствената връзка е очевидна",
+          "register": "Formal"
+        },
+        {
+          "en": "Regular repetition strengthens memory",
+          "target": "Регулярное повторение укрепляет память",
+          "stressed": "Регуля́рное повторе́ние укрепля́ет па́мять",
+          "transliteration": "regulyarnoye povtoreniye ukreplyayet pamyat'",
+          "bg": "Редовното повторение укрепва паметта",
+          "register": "Neutral"
+        },
+        {
+          "en": "The data point to a new trend",
+          "target": "Данные указывают на новую тенденцию",
+          "stressed": "Да́нные ука́зывают на но́вую тенде́нцию",
+          "transliteration": "dannye ukazyvayut na novuyu tendentsiyu",
+          "bg": "Данните показват нова тенденция",
+          "register": "Formal"
+        },
+        {
+          "en": "The experiment yielded an unexpected result",
+          "target": "Эксперимент дал неожиданный результат",
+          "stressed": "Экспериме́нт дал неожида́нный результа́т",
+          "transliteration": "eksperiment dal neozhidannyy rezul'tat",
+          "bg": "Експериментът даде неочакван резултат",
+          "register": "Formal"
+        },
+        {
+          "en": "Don't confuse correlation with causation",
+          "target": "Не путайте корреляцию с причинностью",
+          "stressed": "Не пу́тайте корреля́цию с причи́нностью",
+          "transliteration": "ne putayte korrelyatsiyu s prichinnost'yu",
+          "bg": "Не бъркайте корелацията с причинността",
+          "register": "Formal"
+        },
+        {
+          "en": "Stress affects decision-making",
+          "target": "Стресс влияет на принятие решений",
+          "stressed": "Стресс влия́ет на приня́тие реше́ний",
+          "transliteration": "stress vliyayet na prinyatiye resheniy",
+          "bg": "Стресът влияе върху вземането на решения",
+          "register": "Neutral"
+        },
+        {
+          "en": "The conclusions are based on observations",
+          "target": "Выводы основаны на наблюдениях",
+          "stressed": "Вы́воды основа́ны на наблюде́ниях",
+          "transliteration": "vyvody osnovany na nablyudeniyakh",
+          "bg": "Изводите се основават на наблюдения",
+          "register": "Formal"
+        },
+        {
+          "en": "Further analysis needs to be conducted",
+          "target": "Необходимо провести дополнительный анализ",
+          "stressed": "Необходимо провести́ дополни́тельный ана́лиз",
+          "transliteration": "neobkhodimo provesti dopolnitel'nyy analiz",
+          "bg": "Необходимо е да се направи допълнителен анализ",
+          "register": "Formal"
+        },
+        {
+          "en": "Cognitive biases hinder objectivity",
+          "target": "Когнитивные искажения мешают объективности",
+          "stressed": "Когнити́вные искаже́ния меша́ют объекти́вности",
+          "transliteration": "kognitivnye iskazheniya meshayut ob'yektivnosti",
+          "bg": "Когнитивните изкривявания пречат на обективността",
+          "register": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "rus07-b2-storytelling",
+      "title": "Storytelling & vivid narration",
+      "description_en": "Connect events smoothly using gerunds, aspect, and pacing.",
+      "level": "B2",
+      "gif": "gifs/culture.gif",
+      "related_grammar_ids": [
+        "gerunds-deeprichastie",
+        "aspect-advanced"
+      ],
+      "phrases": [
+        {
+          "en": "Stepping out of the house, I noticed the fog",
+          "target": "Выйдя из дома, я заметил туман",
+          "stressed": "Вы́йдя из до́ма, я заме́тил тума́н",
+          "transliteration": "vyydya iz doma, ya zametil tuman",
+          "bg": "Излизайки от вкъщи, забелязах мъглата",
+          "register": "Literary"
+        },
+        {
+          "en": "As soon as it got dark, the streetlights came on",
+          "target": "Как только стемнело, зажглись фонари",
+          "stressed": "Как то́лько стемне́ло, зажгли́сь фонари́",
+          "transliteration": "kak tol'ko stemnelo, zazhglis' fonari",
+          "bg": "Щом се стъмни, уличните лампи светнаха",
+          "register": "Literary"
+        },
+        {
+          "en": "Meanwhile time was flying swiftly",
+          "target": "Между тем время стремительно летело",
+          "stressed": "Ме́жду тем вре́мя стреми́тельно лете́ло",
+          "transliteration": "mezhdu tem vremya stremitel'no letelo",
+          "bg": "Междувременно времето летеше стремително",
+          "register": "Literary"
+        },
+        {
+          "en": "Without waiting for an answer, she opened the door",
+          "target": "Не дожидаясь ответа, она открыла дверь",
+          "stressed": "Не дожида́ясь отве́та, она́ откры́ла дверь",
+          "transliteration": "ne dozhidayas' otveta, ona otkryla dver'",
+          "bg": "Без да чака отговор, тя отвори вратата",
+          "register": "Literary"
+        },
+        {
+          "en": "Suddenly a strange sound rang out",
+          "target": "Вдруг раздался странный звук",
+          "stressed": "Вдруг разда́лся стра́нный звук",
+          "transliteration": "vdrug razdalsya strannyy zvuk",
+          "bg": "Изведнъж се разнесе странен звук",
+          "register": "Neutral"
+        },
+        {
+          "en": "It turned out the key had been left inside",
+          "target": "Оказалось, что ключ остался внутри",
+          "stressed": "Оказа́лось, что ключ оста́лся внутри́",
+          "transliteration": "okazalos', chto klyuch ostalsya vnutri",
+          "bg": "Оказа се, че ключът е останал вътре",
+          "register": "Neutral"
+        },
+        {
+          "en": "Remembering the meeting, he quickened his pace",
+          "target": "Вспомнив о встрече, он ускорил шаг",
+          "stressed": "Вспо́мнив о встре́че, он уско́рил шаг",
+          "transliteration": "vspomniv o vstreche, on uskoril shag",
+          "bg": "Спомняйки си за срещата, той ускори крачка",
+          "register": "Literary"
+        },
+        {
+          "en": "To our surprise, the hall was packed",
+          "target": "К нашему удивлению, зал был полон",
+          "stressed": "К на́шему удивле́нию, зал был полон",
+          "transliteration": "k nashemu udivleniyu, zal byl polon",
+          "bg": "За наша изненада залата беше пълна",
+          "register": "Neutral"
+        },
+        {
+          "en": "Since then, much has changed",
+          "target": "С тех пор многое изменилось",
+          "stressed": "С тех пор мно́гое измени́лось",
+          "transliteration": "s tekh por mnogoye izmenilos'",
+          "bg": "Оттогава много неща се промениха",
+          "register": "Neutral"
+        },
+        {
+          "en": "This story stayed in memory for a long time",
+          "target": "Эта история надолго осталась в памяти",
+          "stressed": "Э́та исто́рия надолго оста́лась в па́мяти",
+          "transliteration": "eta istoriya nadolgo ostalas' v pamyati",
+          "bg": "Тази история остана дълго в паметта",
+          "register": "Literary"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-rhetoric",
+      "title": "Rhetoric & academic discourse",
+      "description_en": "Build nuanced C1 arguments, counterpoints, and syntheses.",
+      "level": "C1",
+      "gif": "gifs/rhetoric.gif",
+      "related_grammar_ids": [
+        "discourse-markers",
+        "word-formation-prefixes"
+      ],
+      "phrases": [
+        {
+          "en": "Contrary to popular belief, the situation is more complex",
+          "target": "Вопреки расхожему мнению, ситуация сложнее",
+          "stressed": "Вопреки́ расхо́жему мне́нию, ситуа́ция сложне́е",
+          "transliteration": "vopreki raskhozhemu mneniyu, situatsiya slozhneye",
+          "bg": "Въпреки разпространеното мнение ситуацията е по-сложна",
+          "register": "Formal",
+          "gif": "gifs/rhetoric.gif"
+        },
+        {
+          "en": "It appears advisable to reconsider the strategy",
+          "target": "Представляется целесообразным пересмотреть стратегию",
+          "stressed": "Представля́ется целесообра́зным пересмотре́ть страте́гию",
+          "transliteration": "predstavlyayetsya tselesoobraznym peresmotret' strategiyu",
+          "bg": "Изглежда целесъобразно да преразгледаме стратегията",
+          "register": "Formal"
+        },
+        {
+          "en": "This thesis requires clarification",
+          "target": "Этот тезис нуждается в уточнении",
+          "stressed": "Э́тот те́зис нуждается в уточне́нии",
+          "transliteration": "etot tezis nuzhdayetsya v utochnenii",
+          "bg": "Тази теза се нуждае от уточнение",
+          "register": "Formal"
+        },
+        {
+          "en": "One must not lose sight of the context",
+          "target": "Нельзя упускать из виду контекст",
+          "stressed": "Нельзя́ упуска́ть из ви́ду контекст",
+          "transliteration": "nel'zya upuskat' iz vidu kontekst",
+          "bg": "Не бива да изпускаме от поглед контекста",
+          "register": "Formal"
+        },
+        {
+          "en": "The facts refute the initial assumption",
+          "target": "Факты опровергают первоначальное предположение",
+          "stressed": "Факты опроверга́ют первонача́льное предположе́ние",
+          "transliteration": "fakty oprovergayut pervonachal'noye predpolozheniye",
+          "bg": "Фактите опровергават първоначалното предположение",
+          "register": "Formal"
+        },
+        {
+          "en": "Nevertheless, the risk remains substantial",
+          "target": "Тем не менее, риск остаётся значительным",
+          "stressed": "Тем не ме́нее, риск остаётся значи́тельным",
+          "transliteration": "tem ne meneye, risk ostayotsya znachitel'nym",
+          "bg": "Въпреки това рискът остава значителен",
+          "register": "Formal"
+        },
+        {
+          "en": "Moreover, this sets a precedent",
+          "target": "Более того, это создаёт прецедент",
+          "stressed": "Бо́лее того́, э́то создаёт прецеде́нт",
+          "transliteration": "boleye togo, eto sozdayot pretsedent",
+          "bg": "Нещо повече, това създава прецедент",
+          "register": "Formal"
+        },
+        {
+          "en": "In this case an analogy is fitting",
+          "target": "В данном случае уместна аналогия",
+          "stressed": "В да́нном слу́чае уме́стна анало́гия",
+          "transliteration": "v dannom sluchaye umestna analogiya",
+          "bg": "В този случай е уместна аналогия",
+          "register": "Formal"
+        },
+        {
+          "en": "Such a generalization oversimplifies the picture",
+          "target": "Подобное обобщение слишком упрощает картину",
+          "stressed": "Подо́бное обобще́ние сли́шком упроща́ет карти́ну",
+          "transliteration": "podobnoye obobshcheniye slishkom uproshchayet kartinu",
+          "bg": "Подобно обобщение твърде опростява картината",
+          "register": "Formal"
+        },
+        {
+          "en": "Consequently, we need a comprehensive approach",
+          "target": "Следовательно, нам нужен комплексный подход",
+          "stressed": "Сле́довательно, нам ну́жен комплексный подхо́д",
+          "transliteration": "sledovatel'no, nam nuzhen kompleksnyy podkhod",
+          "bg": "Следователно ни е нужен комплексен подход",
+          "register": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-proverbs",
+      "title": "Proverbs & winged words",
+      "description_en": "Recognize and use timeless Russian proverbs and literary quotes.",
+      "level": "C1",
+      "gif": "gifs/proverbs.gif",
+      "related_grammar_ids": [
+        "ellipsis-word-order",
+        "register-style"
+      ],
+      "phrases": [
+        {
+          "en": "Slow and steady wins the race",
+          "target": "Тише едешь — дальше будешь",
+          "stressed": "Ти́ше е́дешь — да́льше бу́дешь",
+          "transliteration": "tishe yedesh' — dal'she budesh'",
+          "bg": "По-бавно караш — по-далеч стигаш",
+          "register": "Proverb",
+          "gif": "gifs/proverbs.gif"
+        },
+        {
+          "en": "Measure seven times, cut once",
+          "target": "Семь раз отмерь, один раз отрежь",
+          "stressed": "Семь раз отме́рь, оди́н раз отре́жь",
+          "transliteration": "sem' raz otmer', odin raz otrezh'",
+          "bg": "Седем пъти мери, веднъж режи",
+          "register": "Proverb"
+        },
+        {
+          "en": "No pain, no gain",
+          "target": "Без труда не выловишь и рыбку из пруда",
+          "stressed": "Без труда́ не вы́ловишь и ры́бку из пруда́",
+          "transliteration": "bez truda ne vylovish' i rybku iz pruda",
+          "bg": "Без труд и рибка от езерото няма да уловиш",
+          "register": "Proverb"
+        },
+        {
+          "en": "Things haven't budged an inch (Krylov)",
+          "target": "А воз и ныне там",
+          "stressed": "А воз и ны́не там",
+          "transliteration": "a voz i nyne tam",
+          "bg": "И до днес нещата не са помръднали",
+          "register": "Literary"
+        },
+        {
+          "en": "Live and learn",
+          "target": "Век живи — век учись",
+          "stressed": "Век живи́ — век учи́сь",
+          "transliteration": "vek zhivi — vek uchis'",
+          "bg": "Човек се учи, докато е жив",
+          "register": "Proverb"
+        },
+        {
+          "en": "Repetition is the mother of learning",
+          "target": "Повторение — мать учения",
+          "stressed": "Повторе́ние — мать уче́ния",
+          "transliteration": "povtoreniye — mat' ucheniya",
+          "bg": "Повторението е майка на знанието",
+          "register": "Proverb"
+        },
+        {
+          "en": "All that glitters is not gold",
+          "target": "Не всё то золото, что блестит",
+          "stressed": "Не всё то зо́лото, что блести́т",
+          "transliteration": "ne vsyo to zoloto, chto blestit",
+          "bg": "Не всичко, що блести, е злато",
+          "register": "Proverb"
+        },
+        {
+          "en": "The game isn't worth the candle",
+          "target": "Овчинка выделки не стоит",
+          "stressed": "Овчи́нка вы́делки не сто́ит",
+          "transliteration": "ovchinka vydelki ne stoit",
+          "bg": "Не си струва усилията",
+          "register": "Proverb"
+        },
+        {
+          "en": "The eyes are afraid, but the hands get it done",
+          "target": "Глаза боятся, а руки делают",
+          "stressed": "Глаза́ боя́тся, а ру́ки де́лают",
+          "transliteration": "glaza boyatsya, a ruki delayut",
+          "bg": "Очите се плашат, но ръцете работят",
+          "register": "Proverb"
+        },
+        {
+          "en": "Sleep on it (morning is wiser than evening)",
+          "target": "Утро вечера мудренее",
+          "stressed": "У́тро ве́чера мудрене́е",
+          "transliteration": "utro vechera mudreneye",
+          "bg": "Утрото е по-мъдро от вечерта",
+          "register": "Proverb"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-legal-formal",
+      "title": "Official & legal Russian",
+      "description_en": "Decode contracts, official letters, and administrative Russian.",
+      "level": "C1",
+      "gif": "gifs/work.gif",
+      "related_grammar_ids": [
+        "register-style",
+        "participles-passive"
+      ],
+      "phrases": [
+        {
+          "en": "In accordance with current legislation",
+          "target": "В соответствии с действующим законодательством",
+          "stressed": "В соотве́тствии с де́йствующим законода́тельством",
+          "transliteration": "v sootvetstvii s deystvuyushchim zakonodatel'stvom",
+          "bg": "В съответствие с действащото законодателство",
+          "register": "Formal"
+        },
+        {
+          "en": "I hereby confirm receipt of the documents",
+          "target": "Настоящим подтверждаю получение документов",
+          "stressed": "Настоя́щим подтвержда́ю получе́ние докуме́нтов",
+          "transliteration": "nastoyashchim podtverzhdayu polucheniye dokumentov",
+          "bg": "С настоящото потвърждавам получаването на документите",
+          "register": "Formal"
+        },
+        {
+          "en": "The application is subject to review within ten days",
+          "target": "Заявление подлежит рассмотрению в десятидневный срок",
+          "stressed": "Заявле́ние подлежи́т рассмотре́нию в десятидне́вный срок",
+          "transliteration": "zayavleniye podlezhit rassmotreniyu v desyatidnevnyy srok",
+          "bg": "Заявлението подлежи на разглеждане в десетдневен срок",
+          "register": "Formal"
+        },
+        {
+          "en": "Due to unforeseen circumstances",
+          "target": "В силу непредвиденных обстоятельств",
+          "stressed": "В си́лу непредви́денных обстоя́тельств",
+          "transliteration": "v silu nepredvidennykh obstoyatel'stv",
+          "bg": "По силата на непредвидени обстоятелства",
+          "register": "Formal"
+        },
+        {
+          "en": "The parties undertake to maintain confidentiality",
+          "target": "Стороны обязуются соблюдать конфиденциальность",
+          "stressed": "Сто́роны обязу́ются соблюда́ть конфиденциа́льность",
+          "transliteration": "storony obyazuyutsya soblyudat' konfidentsial'nost'",
+          "bg": "Страните се задължават да пазят конфиденциалност",
+          "register": "Formal"
+        },
+        {
+          "en": "The contract enters into force upon signing",
+          "target": "Договор вступает в силу с момента подписания",
+          "stressed": "Догово́р вступа́ет в си́лу с моме́нта подписа́ния",
+          "transliteration": "dogovor vstupayet v silu s momenta podpisaniya",
+          "bg": "Договорът влиза в сила от момента на подписването",
+          "register": "Formal"
+        },
+        {
+          "en": "We request that this inquiry be reviewed as a priority",
+          "target": "Просим рассмотреть данный запрос в приоритетном порядке",
+          "stressed": "Про́сим рассмо́треть да́нный запро́с в приорите́тном поря́дке",
+          "transliteration": "prosim rassmotret' dannyy zapros v prioritetnom poryadke",
+          "bg": "Молим да разгледате това запитване с приоритет",
+          "register": "Formal"
+        },
+        {
+          "en": "Penalties are stipulated for non-compliance",
+          "target": "При несоблюдении правил предусмотрены санкции",
+          "stressed": "При несоблюде́нии пра́вил предусмотре́ны са́нкции",
+          "transliteration": "pri nesoblyudenii pravil predusmotreny sanktsii",
+          "bg": "При неспазване на правилата са предвидени санкции",
+          "register": "Formal"
+        },
+        {
+          "en": "The document is duly certified",
+          "target": "Документ заверен надлежащим образом",
+          "stressed": "Докуме́нт заве́рен надлежа́щим о́бразом",
+          "transliteration": "dokument zaveren nadlezhashchim obrazom",
+          "bg": "Документът е заверен по надлежния ред",
+          "register": "Formal"
+        },
+        {
+          "en": "Thank you in advance for your cooperation",
+          "target": "Заранее благодарю за содействие",
+          "stressed": "Зара́нее благодарю́ за соде́йствие",
+          "transliteration": "zaraneye blagodaryu za sodeystviye",
+          "bg": "Предварително благодаря за съдействието",
+          "register": "Formal"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-irony-style",
+      "title": "Irony, understatement & particles",
+      "description_en": "Read between the lines and master subtle Russian pragmatics.",
+      "level": "C1",
+      "gif": "gifs/idioms.gif",
+      "related_grammar_ids": [
+        "particles-nuance",
+        "ellipsis-word-order"
+      ],
+      "phrases": [
+        {
+          "en": "By no means is everything so black-and-white",
+          "target": "Отнюдь не всё так однозначно",
+          "stressed": "Отню́дь не всё так однозна́чно",
+          "transliteration": "otnyud' ne vsyo tak odnoznachno",
+          "bg": "Съвсем не всичко е толкова еднозначно",
+          "register": "Literary"
+        },
+        {
+          "en": "To put it mildly, that was risky",
+          "target": "Мягко говоря, это было рискованно",
+          "stressed": "Мя́гко говоря́, э́то бы́ло риско́ванно",
+          "transliteration": "myagko govorya, eto bylo riskovanno",
+          "bg": "Меко казано, това беше рисковано",
+          "register": "Neutral"
+        },
+        {
+          "en": "Paradoxically enough, the constraints helped",
+          "target": "Как ни парадоксально, ограничения помогли",
+          "stressed": "Как ни парадокса́льно, ограниче́ния помогли́",
+          "transliteration": "kak ni paradoksal'no, ogranicheniya pomogli",
+          "bg": "Колкото и парадоксално да е, ограниченията помогнаха",
+          "register": "Literary"
+        },
+        {
+          "en": "Can't complain, everything is going well",
+          "target": "Грех жаловаться, всё идёт хорошо",
+          "stressed": "Грех жа́ловаться, всё идёт хорошо́",
+          "transliteration": "grekh zhalovat'sya, vsyo idyot khorosho",
+          "bg": "Грях е да се оплаквам, всичко върви добре",
+          "register": "Colloquial"
+        },
+        {
+          "en": "I told you so!",
+          "target": "Я же тебе говорил!",
+          "stressed": "Я же тебе́ говори́л!",
+          "transliteration": "ya zhe tebe govoril!",
+          "bg": "Нали ти казах!",
+          "register": "Colloquial"
+        },
+        {
+          "en": "Do you seriously think so?!",
+          "target": "Неужели ты всерьёз так думаешь?",
+          "stressed": "Неуже́ли ты всерьёз так ду́маешь?",
+          "transliteration": "neuzheli ty vser'yoz tak dumayesh'?",
+          "bg": "Нима наистина мислиш така?",
+          "register": "Colloquial"
+        },
+        {
+          "en": "What a twist of events!",
+          "target": "Ничего себе поворот событий!",
+          "stressed": "Ничего́ себе́ поворо́т собы́тий!",
+          "transliteration": "nichego sebe povorot sobytiy!",
+          "bg": "Какъв обрат на събитията!",
+          "register": "Colloquial"
+        },
+        {
+          "en": "That is perhaps too bold a claim",
+          "target": "Это, пожалуй, слишком смелое заявление",
+          "stressed": "Э́то, пожа́луй, сли́шком сме́лое заявле́ние",
+          "transliteration": "eto, pozhaluy, slishkom smeloye zayavleniye",
+          "bg": "Това може би е твърде смело твърдение",
+          "register": "Neutral"
+        },
+        {
+          "en": "It's not even about the money",
+          "target": "Дело даже не в деньгах",
+          "stressed": "Де́ло да́же не в деньга́х",
+          "transliteration": "delo dazhe ne v den'gakh",
+          "bg": "Въпросът дори не е в парите",
+          "register": "Neutral"
+        },
+        {
+          "en": "After all, this is precisely what we were aiming for",
+          "target": "Ведь именно этого мы и добивались",
+          "stressed": "Ведь и́менно э́того мы и добива́лись",
+          "transliteration": "ved' imenno etogo my i dobivalis'",
+          "bg": "Та нали именно към това се стремяхме",
+          "register": "Neutral"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-philosophy",
+      "title": "Literature & abstract thought",
+      "description_en": "Articulate ethics, identity, aesthetics, and complex ideas.",
+      "level": "C1",
+      "gif": "gifs/proverbs.gif",
+      "related_grammar_ids": [
+        "word-formation-prefixes",
+        "participles-active"
+      ],
+      "phrases": [
+        {
+          "en": "Language shapes our worldview",
+          "target": "Язык формирует наше мировоззрение",
+          "stressed": "Язы́к формиру́ет на́ше мировоззре́ние",
+          "transliteration": "yazyk formiruyet nashe mirovozzreniye",
+          "bg": "Езикът формира нашия мироглед",
+          "register": "Literary"
+        },
+        {
+          "en": "A deep contradiction lies within this",
+          "target": "В этом кроется глубокое противоречие",
+          "stressed": "В э́том кро́ется глубо́кое противоре́чие",
+          "transliteration": "v etom kroyetsya glubokoye protivorechiye",
+          "bg": "В това се крие дълбоко противоречие",
+          "register": "Literary"
+        },
+        {
+          "en": "Freedom is inextricably linked to responsibility",
+          "target": "Свобода неразрывно связана с ответственностью",
+          "stressed": "Свобо́да неразры́вно свя́зана с отве́тственностью",
+          "transliteration": "svoboda nerazryvno svyazana s otvetstvennost'yu",
+          "bg": "Свободата е неразривно свързана с отговорността",
+          "register": "Literary"
+        },
+        {
+          "en": "A moral choice is rarely simple",
+          "target": "Нравственный выбор редко бывает простым",
+          "stressed": "Нра́вственный вы́бор ре́дко быва́ет просты́м",
+          "transliteration": "nravstvennyy vybor redko byvayet prostym",
+          "bg": "Нравственият избор рядко е прост",
+          "register": "Literary"
+        },
+        {
+          "en": "Continuity across generations preserves culture",
+          "target": "Преемственность поколений сохраняет культуру",
+          "stressed": "Прее́мственность поколе́ний сохраня́ет культу́ру",
+          "transliteration": "preyemstvennost' pokoleniy sokhranyayet kul'turu",
+          "bg": "Приемствеността между поколенията съхранява културата",
+          "register": "Literary"
+        },
+        {
+          "en": "Truth is often born in dialogue",
+          "target": "Истина часто рождается в диалоге",
+          "stressed": "И́стина ча́сто рожда́ется в диало́ге",
+          "transliteration": "istina chasto rozhdayetsya v dialoge",
+          "bg": "Истината често се ражда в диалог",
+          "register": "Literary"
+        },
+        {
+          "en": "Rethinking the past helps move forward",
+          "target": "Переосмысление прошлого помогает идти вперёд",
+          "stressed": "Переосмысле́ние про́шлого помога́ет идти́ вперёд",
+          "transliteration": "pereosmysleniye proshlogo pomogayet idti vperyod",
+          "bg": "Преосмислянето на миналото помага да вървим напред",
+          "register": "Literary"
+        },
+        {
+          "en": "Art reflects the spirit of an era",
+          "target": "Искусство отражает дух эпохи",
+          "stressed": "Иску́сство отража́ет дух эпо́хи",
+          "transliteration": "iskusstvo otrazhayet dukh epokhi",
+          "bg": "Изкуството отразява духа на епохата",
+          "register": "Literary"
+        },
+        {
+          "en": "Underestimating the human factor is dangerous",
+          "target": "Недооценить человеческий фактор опасно",
+          "stressed": "Недооцени́ть челове́ческий фа́ктор опа́сно",
+          "transliteration": "nedootsenit' chelovecheskiy faktor opasno",
+          "bg": "Опасно е да подценим човешкия фактор",
+          "register": "Formal"
+        },
+        {
+          "en": "The search for meaning is an eternal literary theme",
+          "target": "Поиск смысла — вечная тема литературы",
+          "stressed": "Поиск смы́сла — ве́чная те́ма литерату́ры",
+          "transliteration": "poisk smysla — vechnaya tema literatury",
+          "bg": "Търсенето на смисъл е вечна тема в литературата",
+          "register": "Literary"
+        }
+      ]
+    },
+    {
+      "id": "rus07-c1-diplomacy",
+      "title": "Executive & diplomatic speech",
+      "description_en": "De-escalate conflicts, build consensus, and speak with authority.",
+      "level": "C1",
+      "gif": "gifs/business.gif",
+      "related_grammar_ids": [
+        "discourse-markers",
+        "register-style"
+      ],
+      "phrases": [
+        {
+          "en": "With all due respect, I must object",
+          "target": "При всём уважении, я вынужден возразить",
+          "stressed": "При всём уваже́нии, я вы́нужден возрази́ть",
+          "transliteration": "pri vsyom uvazhenii, ya vynuzhden vozrazit'",
+          "bg": "С цялото ми уважение, принуден съм да възразя",
+          "register": "Formal"
+        },
+        {
+          "en": "We managed to reach a consensus",
+          "target": "Нам удалось достичь консенсуса",
+          "stressed": "Нам удало́сь дости́чь консе́нсуса",
+          "transliteration": "nam udalos' dostich' konsensusa",
+          "bg": "Успяхме да постигнем консенсус",
+          "register": "Formal"
+        },
+        {
+          "en": "We must settle our disagreements amicably",
+          "target": "Необходимо урегулировать разногласия мирно",
+          "stressed": "Необходимо урегули́ровать разногла́сия мирно",
+          "transliteration": "neobkhodimo uregulirovat' raznoglasiya mirno",
+          "bg": "Необходимо е да уредим разногласията мирно",
+          "register": "Formal"
+        },
+        {
+          "en": "This gives us a strategic advantage",
+          "target": "Это даёт нам стратегическое преимущество",
+          "stressed": "Э́то даёт нам стратеги́ческое преиму́щество",
+          "transliteration": "eto dayot nam strategicheskoye preimushchestvo",
+          "bg": "Това ни дава стратегическо предимство",
+          "register": "Formal"
+        },
+        {
+          "en": "We take full responsibility",
+          "target": "Мы принимаем на себя полную ответственность",
+          "stressed": "Мы принима́ем на себя́ по́лную отве́тственность",
+          "transliteration": "my prinimayem na sebya polnuyu otvetstvennost'",
+          "bg": "Поемаме пълна отговорност",
+          "register": "Formal"
+        },
+        {
+          "en": "I propose crafting a balanced solution",
+          "target": "Предлагаю выработать сбалансированное решение",
+          "stressed": "Предлага́ю вы́работать сбаланси́рованное реше́ние",
+          "transliteration": "predlagayu vyrabotat' sbalansirovannoye resheniye",
+          "bg": "Предлагам да изработим балансирано решение",
+          "register": "Formal"
+        },
+        {
+          "en": "It is crucial to preserve partners' trust",
+          "target": "Важно сохранить доверие партнёров",
+          "stressed": "Ва́жно сохрани́ть дове́рие партнёров",
+          "transliteration": "vazhno sokhranit' doveriye partnyorov",
+          "bg": "Важно е да запазим доверието на партньорите",
+          "register": "Formal"
+        },
+        {
+          "en": "In a crisis, composure is prized",
+          "target": "В кризисной ситуации ценится хладнокровие",
+          "stressed": "В кри́зисной ситуа́ции це́нится хладнокро́вие",
+          "transliteration": "v krizisnoy situatsii tsenitsya khladnokroviye",
+          "bg": "В кризисна ситуация се цени хладнокръвието",
+          "register": "Formal"
+        },
+        {
+          "en": "Let's avoid jumping to hasty conclusions",
+          "target": "Давайте избежим поспешных выводов",
+          "stressed": "Давайте избежи́м поспе́шных вы́водов",
+          "transliteration": "davayte izbezhim pospeshnykh vyvodov",
+          "bg": "Нека избегнем прибързаните изводи",
+          "register": "Formal"
+        },
+        {
+          "en": "This step opens up new horizons",
+          "target": "Этот шаг открывает новые перспективы",
+          "stressed": "Э́тот шаг открыва́ет но́вые перспекти́вы",
+          "transliteration": "etot shag otkryvayet novye perspektivy",
+          "bg": "Тази стъпка отваря нови перспективи",
+          "register": "Formal"
+        }
+      ]
+    }
+  ]
+}

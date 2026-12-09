@@ -1,0 +1,1608 @@
+{
+    "version":  1,
+    "language":  "Russian",
+    "native_language":  "bg",
+    "level":  "A1-C1",
+    "title":  "Руска граматика A1–C1",
+    "source":  "Авторски материал, изготвен за Rus07 (2026).",
+    "sections":  [
+                     {
+                         "id":  "alphabet",
+                         "title":  "Руската азбука (33 букви)",
+                         "level":  "A1",
+                         "body":  "Руската азбука използва кирилица и има 33 букви: 21 съгласни, 10 гласни и два специални знака (ъ и ь). Знакът ъ е твърд знак и никога не се изговаря самостоятелно — показва, че предходната съгласна е твърда. Знакът ь е мек знак и показва, че предходната съгласна е мека. Буквите е, ё, ю, я означават по два звука в началото на думата или след гласна, ъ или ь (й + съответната гласна), а след съгласна я смекчават. Гласните а, о, у, э, ы са твърди, а я, ё, ю, е, и — меки.",
+                         "examples":  [
+                                          {
+                                              "ru":  "ёлка",
+                                              "ipa":  "ˈjolkə",
+                                              "bg":  "ела (коледно дърво)",
+                                              "stressed":  "ёлка",
+                                              "en":  "Christmas tree (fir)"
+                                          },
+                                          {
+                                              "ru":  "семья",
+                                              "ipa":  "sʲɪˈmʲja",
+                                              "bg":  "семейство",
+                                              "stressed":  "семья́",
+                                              "en":  "family"
+                                          }
+                                      ],
+                         "title_en":  "The Russian Alphabet (33 Letters)",
+                         "body_en":  "Russian uses the Cyrillic alphabet with 33 letters: 21 consonants, 10 vowels, and 2 modifier signs (ъ hard sign, ь soft sign). Neither sign has its own sound — ъ keeps the preceding consonant hard, while ь softens (palatalizes) it. The vowels е, ё, ю, я start with a \u0027y\u0027 sound at the beginning of a word or after a vowel/sign, and soften a preceding consonant. Hard vowels: а, о, у, э, ы; soft counterparts: я, ё, ю, е, и.",
+                         "gif":  "gifs/sound_wave.gif",
+                         "pattern":  "33 letters = 10 vowels · 21 consonants · 2 signs (ъ hard, ь soft) | False friends: В=V · Н=N · Р=R · С=S · У=U · Х=Kh",
+                         "pitfall_en":  "Watch look-alike letters: «рестора́н» is \u0027restoran\u0027, NOT \u0027pectopah\u0027 — Р is R, С is S, Н is N.",
+                         "pitfall_bg":  "Внимавай с разликите при четене: буквата «ё» винаги е ударена (ёж), а безударното «о» звучи като «а» (акане).",
+                         "quick_check":  {
+                                             "prompt_en":  "Which Russian word reads as \u0027restoran\u0027?",
+                                             "prompt_bg":  "Коя руска дума се чете правилно с редукция на безударното «о»?",
+                                             "sentence_ru":  "Мы ужинаем в ___ .",
+                                             "sentence_stressed":  "Мы у́жинаем в ___ .",
+                                             "audio_text":  "Мы ужинаем в ресторане.",
+                                             "options":  [
+                                                             "рестора́не",
+                                                             "пестопа́не",
+                                                             "ристора́не",
+                                                             "рестора́ме"
+                                                         ],
+                                             "correct_option":  "рестора́не",
+                                             "explanation_en":  "Р=R, С=S, Н=N → рестора́н (in Prepositional: в рестора́не).",
+                                             "explanation_bg":  "Правилният правопис е «рестора́н» (в предл. п.: в рестора́не)."
+                                         }
+                     },
+                     {
+                         "id":  "gender",
+                         "title":  "Род на съществителните (м, ж, ср)",
+                         "level":  "A1",
+                         "body":  "Руските съществителни имат три рода: мъжки (м), женски (ж) и среден (ср). Мъжкият обикновено завършва на съгласна (стол, дом, журнал) или на -й (музей, край). Женският обикновено завършва на -а или -я (книга, земля, дочь). Средният обикновено завършва на -о или -е (окно, поле, море). Има и изключения — например: кофе (м), путь (м), имя (ср). Съществителните от мъжки род, означаващи живи същества, са одушевени (виждам брата), а предметите — неодушевени (виждам стол).",
+                         "examples":  [
+                                          {
+                                              "ru":  "стол",
+                                              "ipa":  "stol",
+                                              "bg":  "маса (м)",
+                                              "stressed":  "стол",
+                                              "en":  "table (m)"
+                                          },
+                                          {
+                                              "ru":  "книга",
+                                              "ipa":  "ˈknʲɪɡə",
+                                              "bg":  "книга (ж)",
+                                              "stressed":  "кни́га",
+                                              "en":  "book (f)"
+                                          },
+                                          {
+                                              "ru":  "окно",
+                                              "ipa":  "ɐkˈno",
+                                              "bg":  "прозорец (ср)",
+                                              "stressed":  "окно́",
+                                              "en":  "window (n)"
+                                          }
+                                      ],
+                         "title_en":  "Noun Gender (Masculine, Feminine, Neuter)",
+                         "body_en":  "Russian nouns have three genders: masculine (usually ends in a consonant or -й: стол, дом, музей), feminine (usually ends in -а or -я: книга, земля, дочь), and neuter (usually ends in -о or -е: окно, поле, море). Notable exceptions include кофе (m), путь (m), and имя (n). Masculine nouns also distinguish animate (living beings) from inanimate objects.",
+                         "gif":  "gifs/people.gif",
+                         "pattern":  "Masculine: consonant / -й (дом, музе́й) · Feminine: -а / -я (кни́га, неде́ля) · Neuter: -о / -е / -мя (окно́, мо́ре, и́мя)",
+                         "pitfall_en":  "Nouns in -ь can be Masc. or Fem. (день = m, ночь = f); «па́па / де́душка» end in -а but are Masculine by meaning.",
+                         "pitfall_bg":  "Съществителните на -ь могат да са мъжки (день) или женски род (ночь); «па́па» и «дя́дя» са мъжки род по смисъл.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the matching gender form for neuter «окно́» (window)",
+                                             "prompt_bg":  "Избери правилната форма за среден род «окно́»",
+                                             "sentence_ru":  "___ окно открыто.",
+                                             "sentence_stressed":  "___ окно́ откры́то.",
+                                             "audio_text":  "Моё окно открыто.",
+                                             "options":  [
+                                                             "Моё",
+                                                             "Мой",
+                                                             "Моя́",
+                                                             "Мои́"
+                                                         ],
+                                             "correct_option":  "Моё",
+                                             "explanation_en":  "Nouns ending in -о/-е are neuter → «моё окно́».",
+                                             "explanation_bg":  "Съществителните на -о/-е са в среден род → «моё окно́»."
+                                         }
+                     },
+                     {
+                         "id":  "number",
+                         "title":  "Единствено и множествено число",
+                         "level":  "A1",
+                         "body":  "За да образувате множествено число, най-често добавяте -ы или -и към формата за единствено число. Съществителните от женски род на -а или -я вземат -ы или -и, като крайната гласна отпада (книга → книги). Съществителните от среден род на -о или -е вземат -а или -я (окно → окна, поле → поля). Съществителните от мъжки род на -й или -ь обикновено вземат -и (музей → музеи, словарь → словари). Някои съществителни имат неправилно множествено число: друг → друзья, брат → братья, ребёнок → дети, человек → люди.",
+                         "examples":  [
+                                          {
+                                              "ru":  "книга → книги",
+                                              "ipa":  "ˈknʲɪɡə → ˈknʲɪɡʲɪ",
+                                              "bg":  "ед.ч. → мн.ч.",
+                                              "stressed":  "кни́га → кни́ги",
+                                              "en":  "book → books (sg → pl)"
+                                          },
+                                          {
+                                              "ru":  "окно → окна",
+                                              "ipa":  "ɐkˈno → ˈoknə",
+                                              "bg":  "ед.ч. → мн.ч.",
+                                              "stressed":  "окно́ → о́кна",
+                                              "en":  "window → windows (sg → pl)"
+                                          }
+                                      ],
+                         "title_en":  "Singular \u0026 Plural Nouns",
+                         "body_en":  "Most nouns form the plural by adding -ы or -и (dropping final -а/-я on feminine nouns: книга → книги). Neuter nouns ending in -о/-е take -а/-я (окно → окна, поле → поля). Masculine nouns ending in -й/-ь usually take -и (музей → музеи). Common irregular plurals: друг → друзья, брат → братья, ребёнок → дети, человек → люди.",
+                         "gif":  "gifs/shopping.gif",
+                         "pattern":  "Regular plural: Masc/Fem → -ы / -и (стол → столы́, кни́га → кни́ги) · Neuter → -а / -я (окно́ → о́кна, мо́ре → моря́)",
+                         "pitfall_en":  "7-letter spelling rule: after г, к, х, ж, ч, ш, щ ALWAYS write -и, never -ы (кни́ги, not *книгы).",
+                         "pitfall_bg":  "След г, к, х, ж, ч, ш, щ винаги се пише -и, никога -ы (кни́ги, мальчи́шки).",
+                         "quick_check":  {
+                                             "prompt_en":  "Form the plural of «кни́га» (apply the 7-letter rule)",
+                                             "prompt_bg":  "Образувай множествено число на «кни́га»",
+                                             "sentence_ru":  "На столе лежат новые ___.",
+                                             "sentence_stressed":  "На столе́ лежа́т но́вые ___.",
+                                             "audio_text":  "На столе лежат новые книги.",
+                                             "options":  [
+                                                             "кни́ги",
+                                                             "кни́гы",
+                                                             "кни́га",
+                                                             "книг"
+                                                         ],
+                                             "correct_option":  "кни́ги",
+                                             "explanation_en":  "After «г», -ы becomes -и: кни́га → кни́ги.",
+                                             "explanation_bg":  "След «г» окончанието е -и: кни́га → кни́ги."
+                                         }
+                     },
+                     {
+                         "id":  "cases-intro",
+                         "title":  "Падежи (шест на брой)",
+                         "level":  "A2",
+                         "body":  "Руският език има шест падежа, които изразяват ролята на съществителното в изречението. Именителен (И): кто? что? — подлог. Родителен (Р): кого? чего? — притежание, липса. Дателен (Д): кому? чему? — непряко допълнение. Винителен (В): кого? что? — пряко допълнение. Творителен (Т): кем? чем? — придружаване, инструмент. Предложен (П): о ком? о чём? — винаги с предлог. Падежните окончания се учат по род и число.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я читаю книгу.",
+                                              "ipa":  "ja tɕɪˈtajʊ ˈknʲɪɡʊ",
+                                              "bg":  "Аз чета книга. (И + В)",
+                                              "stressed":  "Я чита́ю кни́гу.",
+                                              "en":  "I am reading a book. (Nom + Acc)"
+                                          }
+                                      ],
+                         "title_en":  "The Six Russian Cases",
+                         "body_en":  "Russian uses six grammatical cases to show each noun\u0027s role in a sentence. Nominative (кто? что?) is the subject; Genitive (кого? чего?) shows possession or absence; Dative (кому? чему?) is the indirect object; Accusative (кого? что?) is the direct object; Instrumental (кем? чем?) expresses \u0027with/by\u0027; Prepositional (о ком? о чём?) is always used with a preposition.",
+                         "gif":  "gifs/home.gif",
+                         "pattern":  "И (кто/что) · Р (кого/чего) · Д (кому/чему) · В (кого/что) · Т (кем/чем) · П (о ком/о чём)",
+                         "pitfall_en":  "Don\u0027t rely on English word order — in Russian, the noun ENDING shows who did what to whom.",
+                         "pitfall_bg":  "За разлика от българския, в руския падежните окончания показват синтактичната роля на думата.",
+                         "quick_check":  {
+                                             "prompt_en":  "Which case is required strictly with a preposition (e.g., в, на, о)?",
+                                             "prompt_bg":  "Кой падеж в руския се употребява САМО с предлог?",
+                                             "sentence_ru":  "Мы говорим о русском ___.",
+                                             "sentence_stressed":  "Мы говори́м о ру́сском ___.",
+                                             "audio_text":  "Мы говорим о русском языке.",
+                                             "options":  [
+                                                             "Prepositional (языке́)",
+                                                             "Nominative (язы́к)",
+                                                             "Genitive (языка́)",
+                                                             "Instrumental (языко́м)"
+                                                         ],
+                                             "correct_option":  "Prepositional (языке́)",
+                                             "explanation_en":  "Prepositional (предло́жный паде́ж) ALWAYS follows a preposition like о, в, на, при.",
+                                             "explanation_bg":  "Предложният падеж винаги изисква предлог (о, в, на, при): о языке́."
+                                         }
+                     },
+                     {
+                         "id":  "case-nominative",
+                         "title":  "Именителен падеж (И)",
+                         "level":  "A1",
+                         "body":  "Именителният падеж е основната речникова форма на съществителното. Използва се за подлога и за именната част на съставното сказуемо. В именителен падеж няма предлог.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Это дом.",
+                                              "ipa":  "ˈɛtə dom",
+                                              "bg":  "Това е къща.",
+                                              "stressed":  "Э́то дом.",
+                                              "en":  "This is a house."
+                                          },
+                                          {
+                                              "ru":  "Мама дома.",
+                                              "ipa":  "ˈmamə ˈdomə",
+                                              "bg":  "Мама е вкъщи.",
+                                              "stressed":  "Ма́ма до́ма.",
+                                              "en":  "Mom is at home."
+                                          }
+                                      ],
+                         "title_en":  "Nominative Case (Subject)",
+                         "body_en":  "The nominative case is the dictionary form of a noun. It marks the grammatical subject of a sentence and predicate nouns after \u0027is/are\u0027 (which Russian omits in the present tense). It never takes a preposition.",
+                         "gif":  "gifs/greetings.gif",
+                         "pattern":  "Subject of the sentence (кто? что?) · Dictionary base form · Used after «э́то»",
+                         "pitfall_en":  "Do NOT add «есть» for \u0027is/am/are\u0027 in present tense: say «Я студе́нт», not *Я есть студент.",
+                         "pitfall_bg":  "В сегашно време глаголът «быть» обикновено се изпуска: «Я студе́нт», а не *Я есть студент.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the natural Nominative sentence for \u0027My sister is a doctor\u0027",
+                                             "prompt_bg":  "Избери естественото руско изречение в именителен падеж",
+                                             "sentence_ru":  "Моя сестра — ___.",
+                                             "sentence_stressed":  "Моя́ сестра́ — ___.",
+                                             "audio_text":  "Моя сестра — врач.",
+                                             "options":  [
+                                                             "врач",
+                                                             "врача́",
+                                                             "врачу́",
+                                                             "враче́"
+                                                         ],
+                                             "correct_option":  "врач",
+                                             "explanation_en":  "Present-tense \u0027is\u0027 is omitted (often written with a dash) and the predicate noun stays in Nominative.",
+                                             "explanation_bg":  "В сегашно време спомагателният глагол се изпуска, а сказуемното определение е в именителен падеж."
+                                         }
+                     },
+                     {
+                         "id":  "case-genitive",
+                         "title":  "Родителен падеж (Р): кого? чего? — притежание и липса",
+                         "level":  "A2",
+                         "body":  "Родителният падеж се използва за притежание (с предлог у или без), за липса (с нет), за количество, за дати и с много предлози (из, до, от, без, для, после, у, с, кроме, около). Окончания за единствено число: м (-а/-я), ж (-ы/-и), ср (-а/-я). За множествено число: мъжки род обикновено получава -ов/-ев или -ей, а женски и среден често имат нулево окончание (книга → книг, окно → окон).",
+                         "examples":  [
+                                          {
+                                              "ru":  "У меня есть книга.",
+                                              "ipa":  "ʊ mʲɪˈnja jɛsʲtʲ ˈknʲɪɡə",
+                                              "bg":  "Аз имам книга.",
+                                              "stressed":  "У меня́ есть кни́га.",
+                                              "en":  "I have a book."
+                                          },
+                                          {
+                                              "ru":  "Нет воды.",
+                                              "ipa":  "nʲet vɐˈdɨ",
+                                              "bg":  "Няма вода.",
+                                              "stressed":  "Нет воды́.",
+                                              "en":  "There is no water."
+                                          }
+                                      ],
+                         "title_en":  "Genitive Case (Possession \u0026 Absence)",
+                         "body_en":  "The genitive expresses possession (with or without у), absence (after нет), quantities, dates, and follows many prepositions (из, до, от, без, для, после, у, около). Singular endings: m (-а/-я), f (-ы/-и), n (-а/-я). Plural: masculine typically takes -ов/-ев/-ей, while feminine/neuter often drop their final vowel (книга → книг, окно → окон).",
+                         "gif":  "gifs/food.gif",
+                         "pattern":  "нет / без / у / до / из / от / по́сле + Gen | Sg: m/n -а/-я, f -ы/-и | Pl: m -ов/-ей, f/n often zero ending",
+                         "pitfall_en":  "✗ У меня́ нет вода́  →  ✓ У меня́ нет воды́ (always Genitive after «нет»!).",
+                         "pitfall_bg":  "✗ У меня́ нет вода́  →  ✓ У меня́ нет воды́ (след «нет» винаги следва родителен падеж!).",
+                         "quick_check":  {
+                                             "prompt_en":  "Put «са́хар» (sugar, masc.) in Genitive after «без»",
+                                             "prompt_bg":  "Постави «са́хар» в родителен падеж след «без»",
+                                             "sentence_ru":  "Я пью кофе без ___.",
+                                             "sentence_stressed":  "Я пью ко́фе без ___.",
+                                             "audio_text":  "Я пью кофе без сахара.",
+                                             "options":  [
+                                                             "са́хара",
+                                                             "са́хар",
+                                                             "са́хару",
+                                                             "са́харом"
+                                                         ],
+                                             "correct_option":  "са́хара",
+                                             "explanation_en":  "«Без» (without) requires Genitive; masculine nouns add -а: са́хар → са́хара.",
+                                             "explanation_bg":  "Предлогът «без» изисква родителен падеж: са́хар → без са́хара."
+                                         }
+                     },
+                     {
+                         "id":  "case-dative",
+                         "title":  "Дателен падеж (Д): кому? чему? — непряко допълнение",
+                         "level":  "A2",
+                         "body":  "Дателният падеж се използва за непряко допълнение (давам нещо на някого), с предлозите к и по, и в безлични конструкции (Мне холодно. — Студено ми е). Окончания за единствено число: м (-у/-ю), ж (-е/-и), ср (-у/-ю). За множествено число: -ам/-ям за всички родове. Личните местоимения имат специални форми: я → мне, ты → тебе, он/оно → ему, она → ей, мы → нам, вы → вам, они → им.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я даю книгу другу.",
+                                              "ipa":  "ja dɐˈju ˈknʲɪɡʊ ˈdruɡʊ",
+                                              "bg":  "Аз давам книга на приятел.",
+                                              "stressed":  "Я даю́ кни́гу дру́гу.",
+                                              "en":  "I give a book to a friend."
+                                          },
+                                          {
+                                              "ru":  "Мне нравится этот фильм.",
+                                              "ipa":  "mnʲe ˈnravʲɪtsə ˈɛtət fʲilʲm",
+                                              "bg":  "Този филм ми харесва.",
+                                              "stressed":  "Мне нра́вится э́тот фильм.",
+                                              "en":  "I like this movie."
+                                          }
+                                      ],
+                         "title_en":  "Dative Case (Indirect Object)",
+                         "body_en":  "The dative marks the recipient of an action (\u0027to someone\u0027), follows к and по, and appears in impersonal feelings/ages (Мне холодно — I\u0027m cold; Мне 30 лет). Singular endings: m/n (-у/-ю), f (-е/-и); plural: -ам/-ям. Pronoun forms: я → мне, ты → тебе, он/оно → ему, она → ей, мы → нам, вы → вам, они → им.",
+                         "gif":  "gifs/people.gif",
+                         "pattern":  "Indirect object (кому́? чему́?) · Age · Needs (мне ну́жно / мо́жно / нра́вится) | Sg: m/n -у/-ю, f -е/-и",
+                         "pitfall_en":  "✗ Я 25 лет / Я нра́вится ко́фе  →  ✓ Мне 25 лет / Мне нра́вится ко́фе.",
+                         "pitfall_bg":  "✗ Я 25 лет  →  ✓ Мне 25 лет (възрастта и «нра́вится / ну́жно» изискват дателен падеж!).",
+                         "quick_check":  {
+                                             "prompt_en":  "Put «брат» (brother) in Dative as the recipient",
+                                             "prompt_bg":  "Постави «брат» в дателен падеж (на кого?)",
+                                             "sentence_ru":  "Я звоню ___ каждый вечер.",
+                                             "sentence_stressed":  "Я звоню́ ___ ка́ждый ве́чер.",
+                                             "audio_text":  "Я звоню брату каждый вечер.",
+                                             "options":  [
+                                                             "бра́ту",
+                                                             "бра́та",
+                                                             "бра́том",
+                                                             "бра́те"
+                                                         ],
+                                             "correct_option":  "бра́ту",
+                                             "explanation_en":  "«Звони́ть + Dative» (call someone): masculine nouns take -у → бра́ту.",
+                                             "explanation_bg":  "Глаголът «звони́ть» управлява дателен падеж: бра́ту."
+                                         }
+                     },
+                     {
+                         "id":  "case-accusative",
+                         "title":  "Винителен падеж (В): кого? что? — пряко допълнение",
+                         "level":  "A2",
+                         "body":  "Винителният падеж се използва за прякото допълнение (виждам нещо) и за посока на движение с предлозите в, на, через, про. За неодушевени съществителни от мъжки род и за среден род формата съвпада с именителния падеж (вижу стол, вижу окно). За одушевени мъжки род формата съвпада с родителния (вижу брата). Женският род на -а/-я променя окончанието на -у/-ю (книга → книгу).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я читаю книгу.",
+                                              "ipa":  "ja tɕɪˈtajʊ ˈknʲɪɡʊ",
+                                              "bg":  "Аз чета книга.",
+                                              "stressed":  "Я чита́ю кни́гу.",
+                                              "en":  "I read a book."
+                                          },
+                                          {
+                                              "ru":  "Я вижу друга.",
+                                              "ipa":  "ja ˈvʲiʐʊ ˈdruɡə",
+                                              "bg":  "Аз виждам приятел.",
+                                              "stressed":  "Я ви́жу дру́га.",
+                                              "en":  "I see a friend."
+                                          }
+                                      ],
+                         "title_en":  "Accusative Case (Direct Object \u0026 Direction)",
+                         "body_en":  "The accusative marks the direct object of a verb and motion toward a place with в/на/через. Inanimate masculine and all neuter nouns stay identical to the nominative (вижу стол, вижу окно). Animate masculine nouns match the genitive (вижу брата). Feminine -а/-я nouns change to -у/-ю (книга → книгу).",
+                         "gif":  "gifs/travel.gif",
+                         "pattern":  "Direct object (кого́? что?) \u0026 Destination (куда́? в/на) | Fem -а → -у, -я → -ю | Masc animate = Gen, inanimate = Nom",
+                         "pitfall_en":  "Inanimate masc. nouns don\u0027t change (ви́жу стол), but ANIMATE masc. nouns change like Genitive (ви́жу бра́та)!",
+                         "pitfall_bg":  "При неодушевени мъжки род няма промяна (ви́жу стол), но при одушевени винителният съвпада с родителния (ви́жу бра́та)!",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the Accusative form of feminine «му́зыка»",
+                                             "prompt_bg":  "Избери винителен падеж на «му́зыка»",
+                                             "sentence_ru":  "Она любит классическую ___.",
+                                             "sentence_stressed":  "Она́ лю́бит класси́ческую ___.",
+                                             "audio_text":  "Она любит классическую музыку.",
+                                             "options":  [
+                                                             "му́зыку",
+                                                             "му́зыка",
+                                                             "му́зыки",
+                                                             "му́зыке"
+                                                         ],
+                                             "correct_option":  "му́зыку",
+                                             "explanation_en":  "Feminine -а changes to -у in Accusative: му́зыка → му́зыку.",
+                                             "explanation_bg":  "В женски род окончанието -а става -у във винителен падеж: му́зыку."
+                                         }
+                     },
+                     {
+                         "id":  "case-instrumental",
+                         "title":  "Творителен падеж (Т): кем? чем? — с кого и с какво",
+                         "level":  "A2",
+                         "body":  "Творителният падеж изразява придружаване (с кого), инструмент (с какво), професия след глаголи като работать/быть и се използва с предлозите с, над, под, перед, за, между. Окончания за единствено число: м (-ом/-ем), ж (-ой/-ей/-ью), ср (-ом/-ем). За множествено число: -ами/-ями.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я иду с другом.",
+                                              "ipa":  "ja ɪˈdu z ˈdruɡəm",
+                                              "bg":  "Аз вървя с приятел.",
+                                              "stressed":  "Я иду́ с дру́гом.",
+                                              "en":  "I am walking with a friend."
+                                          },
+                                          {
+                                              "ru":  "Она пишет карандашом.",
+                                              "ipa":  "ɐˈna ˈpʲiʂɨt kərɐnˈdaʂəm",
+                                              "bg":  "Тя пише с молив.",
+                                              "stressed":  "Она́ пи́шет карандашо́м.",
+                                              "en":  "She writes with a pencil."
+                                          }
+                                      ],
+                         "title_en":  "Instrumental Case (With / By Means Of)",
+                         "body_en":  "The instrumental expresses accompaniment (\u0027with whom\u0027), tools/means (\u0027with what\u0027), and professions after работать/быть. It follows с, над, под, перед, за, между. Singular endings: m/n (-ом/-ем), f (-ой/-ей/-ью); plural: -ами/-ями.",
+                         "gif":  "gifs/work.gif",
+                         "pattern":  "With (с), tool/means, professions after быть/стать/рабо́тать | Sg: m/n -ом/-ем, f -ой/-ей/-ью",
+                         "pitfall_en":  "Professions in past/future take Instrumental: «Он был врачо́м», NOT *Он был врач.",
+                         "pitfall_bg":  "Професиите след «рабо́тать / стать / был» изискват творителен падеж: «рабо́тать инжене́ром».",
+                         "quick_check":  {
+                                             "prompt_en":  "Put «инжене́р» into Instrumental after «рабо́тать»",
+                                             "prompt_bg":  "Постави «инжене́р» в творителен падеж след «рабо́тать»",
+                                             "sentence_ru":  "Мой отец работает ___.",
+                                             "sentence_stressed":  "Мой оте́ц рабо́тает ___.",
+                                             "audio_text":  "Мой отец работает инженером.",
+                                             "options":  [
+                                                             "инжене́ром",
+                                                             "инжене́р",
+                                                             "инжене́ра",
+                                                             "инжене́ру"
+                                                         ],
+                                             "correct_option":  "инжене́ром",
+                                             "explanation_en":  "«Рабо́тать + Instrumental» expresses profession: инжене́р → инжене́ром.",
+                                             "explanation_bg":  "След «рабо́тать» професията е в творителен падеж: инжене́ром."
+                                         }
+                     },
+                     {
+                         "id":  "case-prepositional",
+                         "title":  "Предложен падеж (П): о ком? о чём? — само с предлог",
+                         "level":  "A2",
+                         "body":  "Предложният падеж винаги се използва с предлог (о, в, на, при) — най-често за място (где?) или тема на разговор (о чём?). Окончания за единствено число: м (-е), ж (-е/-и), ср (-е). За множествено число: -ах/-ях.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я говорю о книге.",
+                                              "ipa":  "ja ɡəvɐˈrʲu ɐ ˈknʲɪɡʲɪ",
+                                              "bg":  "Аз говоря за книгата.",
+                                              "stressed":  "Я говорю́ о кни́ге.",
+                                              "en":  "I am talking about the book."
+                                          },
+                                          {
+                                              "ru":  "Он в Москве.",
+                                              "ipa":  "on v mɐˈskvʲe",
+                                              "bg":  "Той е в Москва.",
+                                              "stressed":  "Он в Москве́.",
+                                              "en":  "He is in Moscow."
+                                          }
+                                      ],
+                         "title_en":  "Prepositional Case (Location \u0026 Topic)",
+                         "body_en":  "The prepositional case is always paired with a preposition (о, в, на, при), most commonly for static location (где? — where?) or topic of speech (о чём? — about what?). Singular endings: m/n (-е), f (-е/-и); plural: -ах/-ях.",
+                         "gif":  "gifs/home.gif",
+                         "pattern":  "Location (где? в/на) \u0026 Topic (о ком/чём?) | Most nouns take -е; nouns in -ия/-ие/-ий take -и (в Ро́ссии, в зда́нии)",
+                         "pitfall_en":  "Watch -ия/-ие nouns: say «в Росси́и» and «в зда́нии», NOT *в Россие or *в здание!",
+                         "pitfall_bg":  "Внимавай с думите на -ия/-ие: в предложен падеж те завършват на -ии (в Росси́и, в зда́нии), а не на -е!",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the Prepositional form of «Росси́я» (ends in -ия)",
+                                             "prompt_bg":  "Избери предложен падеж на «Росси́я»",
+                                             "sentence_ru":  "Мой друг живёт в ___.",
+                                             "sentence_stressed":  "Мой друг живёт в ___.",
+                                             "audio_text":  "Мой друг живёт в России.",
+                                             "options":  [
+                                                             "Росси́и",
+                                                             "Росси́е",
+                                                             "Росси́ю",
+                                                             "Росси́я"
+                                                         ],
+                                             "correct_option":  "Росси́и",
+                                             "explanation_en":  "Feminine nouns ending in -ия take -ии in Prepositional: Росси́я → в Росси́и.",
+                                             "explanation_bg":  "Съществителните на -ия приемат -ии в предложен падеж: в Росси́и."
+                                         }
+                     },
+                     {
+                         "id":  "pronouns-personal",
+                         "title":  "Лични местоимения",
+                         "level":  "A1",
+                         "body":  "Руските лични местоимения се скланят по всички падежи: именителен (я, ты, он, она, оно, мы, вы, они) и косвени форми (меня, мне, мной и т.н.), плюс възвратното себя (себе си). Личните местоимения от 3 л. ед.ч. се избират по рода на съществителното: он (м), она (ж), оно (ср).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я, ты, он, она, мы, вы, они.",
+                                              "ipa":  "ja tɨ on ɐˈna mɨ vɨ ɐˈnʲi",
+                                              "bg":  "Аз, ти, той, тя, ние, вие, те.",
+                                              "stressed":  "Я, ты, он, она́, мы, вы, они́.",
+                                              "en":  "I, you, he, she, we, you (pl/formal), they."
+                                          },
+                                          {
+                                              "ru":  "У меня есть книга.",
+                                              "ipa":  "ʊ mʲɪˈnja jɛsʲtʲ ˈknʲɪɡə",
+                                              "bg":  "Аз имам книга.",
+                                              "stressed":  "У меня́ есть кни́га.",
+                                              "en":  "I have a book."
+                                          }
+                                      ],
+                         "title_en":  "Personal Pronouns",
+                         "body_en":  "Russian personal pronouns decline across all six cases: nominative (я, ты, он, она, оно, мы, вы, они) plus oblique forms (меня, мне, мной, etc.) and the reflexive себя. Third-person singular matches the noun\u0027s gender: он (m), она (f), оно (n).",
+                         "gif":  "gifs/people.gif",
+                         "pattern":  "я / ты / он / она́ / оно́ / мы / вы / они́ | After prepositions, 3rd person adds н-: у него́, с ней, к ним",
+                         "pitfall_en":  "Always add «н-» to он/она́/они́ right after a preposition: «с ним» (with him), NOT *с им!",
+                         "pitfall_bg":  "След предлог местоименията 3 л. добавят н-: «у него́», «с ней», «к ним».",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the right form of «он» after the preposition «у»",
+                                             "prompt_bg":  "Избери правилната форма на «он» след предлога «у»",
+                                             "sentence_ru":  "У ___ есть новая машина.",
+                                             "sentence_stressed":  "У ___ есть но́вая маши́на.",
+                                             "audio_text":  "У него есть новая машина.",
+                                             "options":  [
+                                                             "него́",
+                                                             "его́",
+                                                             "ему́",
+                                                             "ним"
+                                                         ],
+                                             "correct_option":  "него́",
+                                             "explanation_en":  "Preposition «у» + Genitive of «он» adds н-: «у него́».",
+                                             "explanation_bg":  "След предлога «у» (родителен падеж) се добавя н-: «у него́»."
+                                         }
+                     },
+                     {
+                         "id":  "pronouns-possessive",
+                         "title":  "Притежателни местоимения",
+                         "level":  "A1",
+                         "body":  "Притежателните местоимения се съгласуват с притежаваното по род, число и падеж. За 1 л. ед.: мой, моя, моё, мои. За 2 л. ед.: твой, твоя, твоё, твои. За 1 и 2 л. мн.: наш, наша, наше, наши и ваш, ваша, ваше, ваши. За 3 л. формите не се изменят: его (негов), её (нейн), их (техен).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Это мой дом.",
+                                              "ipa":  "ˈɛtə moj dom",
+                                              "bg":  "Това е моята къща.",
+                                              "stressed":  "Э́то мой дом.",
+                                              "en":  "This is my house."
+                                          },
+                                          {
+                                              "ru":  "Это наши дети.",
+                                              "ipa":  "ˈɛtə ˈnaʂɨ ˈdʲetʲɪ",
+                                              "bg":  "Това са нашите деца.",
+                                              "stressed":  "Э́то на́ши де́ти.",
+                                              "en":  "These are our children."
+                                          }
+                                      ],
+                         "title_en":  "Possessive Pronouns",
+                         "body_en":  "Possessive pronouns agree with the owned noun in gender, number, and case: мой/моя/моё/мои (my), твой/твоя/твоё/твои (your), наш/наша/наше/наши (our), ваш/ваша/ваше/ваши (your pl/formal). Third-person forms never change: его (his), её (her), их (their).",
+                         "gif":  "gifs/home.gif",
+                         "pattern":  "мой/моя́/моё/мои́ · твой · наш · ваш | Unchanging 3rd person: его́ (his), её (her), их (their) | Reflexive: свой",
+                         "pitfall_en":  "«его́ / её / их» NEVER change endings for gender or case! Use «свой» when the owner is the sentence subject.",
+                         "pitfall_bg":  "«его́ / её / их» никога не се скланят! Използвай «свой», когато притежателят е подлогът.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the right possessive for \u0027her books\u0027 (note: 3rd-person possessives never decline)",
+                                             "prompt_bg":  "Избери правилното притежателно местоимение за «нейните книги»",
+                                             "sentence_ru":  "На столе лежат ___ книги.",
+                                             "sentence_stressed":  "На столе́ лежа́т ___ кни́ги.",
+                                             "audio_text":  "На столе лежат её книги.",
+                                             "options":  [
+                                                             "её",
+                                                             "еи́",
+                                                             "она́",
+                                                             "ней"
+                                                         ],
+                                             "correct_option":  "её",
+                                             "explanation_en":  "«Её» (her), «его́» (his), and «их» (their) stay identical regardless of plural or gender.",
+                                             "explanation_bg":  "«Её», «его́» и «их» не се променят по род, число или падеж."
+                                         }
+                     },
+                     {
+                         "id":  "verbs-present",
+                         "title":  "Глаголи в сегашно време",
+                         "level":  "A1",
+                         "body":  "За да образувате сегашно време, махате -ть от инфинитива и добавяте лично окончание. Глаголите се делят на две спрежения: I спрежение (-у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют — предимно на -ать/-ять като читать, работать) и II спрежение (-у/-ю, -ишь, -ит, -им, -ите, -ат/-ят — предимно на -ить като говорить, учить). Глаголите на -овать/-евать заменят суфикса с -у-/-ю- (рисовать → рисую).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я читаю книгу.",
+                                              "ipa":  "ja tɕɪˈtajʊ ˈknʲɪɡʊ",
+                                              "bg":  "Аз чета книга.",
+                                              "stressed":  "Я чита́ю кни́гу.",
+                                              "en":  "I am reading a book."
+                                          },
+                                          {
+                                              "ru":  "Она говорит по-русски.",
+                                              "ipa":  "ɐˈna ɡəvɐˈrʲit pɐˈruskʲɪ",
+                                              "bg":  "Тя говори руски.",
+                                              "stressed":  "Она́ говори́т по-ру́сски.",
+                                              "en":  "She speaks Russian."
+                                          }
+                                      ],
+                         "title_en":  "Present Tense Verbs",
+                         "body_en":  "Drop -ть from the infinitive and add personal endings. Russian has two conjugations: Type I (-у/-ю, -ешь, -ет, -ем, -ете, -ут/-ют — mostly -ать/-ять verbs like читать, работать) and Type II (-у/-ю, -ишь, -ит, -им, -ите, -ат/-ят — mostly -ить verbs like говорить, учить). Verbs in -овать/-евать switch to -у-/-ю- (рисовать → рисую).",
+                         "gif":  "gifs/routines.gif",
+                         "pattern":  "Group I (-ать/-ять): -ю/-у, -ешь, -ет, -ем, -ете, -ют | Group II (-ить): -ю/-у, -ишь, -ит, -им, -ите, -ят",
+                         "pitfall_en":  "Russian has NO separate \u0027am doing\u0027 form: «Я чита́ю» means both \u0027I read\u0027 and \u0027I am reading\u0027.",
+                         "pitfall_bg":  "Глаголите от I спрежение имат -е- (чита́ет), а от II спрежение — -и- (говори́т, лю́бит).",
+                         "quick_check":  {
+                                             "prompt_en":  "Conjugate «рабо́тать» (Group I) for «они́» (they)",
+                                             "prompt_bg":  "Спрегни «рабо́тать» за «они́»",
+                                             "sentence_ru":  "Они ___ в центре города.",
+                                             "sentence_stressed":  "Они́ ___ в це́нтре го́рода.",
+                                             "audio_text":  "Они работают в центре города.",
+                                             "options":  [
+                                                             "рабо́тают",
+                                                             "рабо́тает",
+                                                             "рабо́таят",
+                                                             "рабо́таем"
+                                                         ],
+                                             "correct_option":  "рабо́тают",
+                                             "explanation_en":  "Group I 3rd-person plural ends in -ют/-ут: они́ рабо́тают.",
+                                             "explanation_bg":  "В 3 л. мн.ч. I спрежение приема -ют/-ут: они́ рабо́тают."
+                                         }
+                     },
+                     {
+                         "id":  "verbs-past",
+                         "title":  "Глаголи в минало време",
+                         "level":  "A1",
+                         "body":  "В минало време глаголите не се менят по лице, а само по род и число: махате -ть от инфинитива и добавяте -л (м), -ла (ж), -ло (ср), -ли (мн.ч.). Глаголите на -ти (нести, везти) и -чь (беречь, печь) често нямат -л в мъжки род (нёс, несла; берёг, пёк). Формите был, была, было, были означават „бях / беше“.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я читал книгу.",
+                                              "ipa":  "ja tɕɪˈtal ˈknʲɪɡʊ",
+                                              "bg":  "Аз четох книга.",
+                                              "stressed":  "Я чита́л кни́гу.",
+                                              "en":  "I read / was reading a book."
+                                          },
+                                          {
+                                              "ru":  "Она была дома.",
+                                              "ipa":  "ɐˈna bɨˈla ˈdomə",
+                                              "bg":  "Тя беше вкъщи.",
+                                              "stressed":  "Она́ была́ до́ма.",
+                                              "en":  "She was at home."
+                                          }
+                                      ],
+                         "title_en":  "Past Tense Verbs",
+                         "body_en":  "Russian past tense does not change by person — only by gender and number! Remove -ть from the infinitive and add -л (masculine), -ла (feminine), -ло (neuter), or -ли (plural). Some verbs in -ти/-чь drop -л in masculine (нёс, берёг). Был/была/было/были means \u0027was/were\u0027.",
+                         "gif":  "gifs/past.gif",
+                         "pattern":  "Drop -ть + add gender/number: он -л · она́ -ла · оно́ -ло · они́ -ли (чита́л / чита́ла / чита́ло / чита́ли)",
+                         "pitfall_en":  "Past tense agrees with the subject\u0027s GENDER, not person — a woman always says «Я чита́ла», a man says «Я чита́л».",
+                         "pitfall_bg":  "Миналото време се съгласува по род и число (он знал, она́ зна́ла, они́ зна́ли), а не по лице.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the past tense of «быть» for plural «мы»",
+                                             "prompt_bg":  "Избери минало време на «быть» за «мы»",
+                                             "sentence_ru":  "Вчера мы ___ в театре.",
+                                             "sentence_stressed":  "Вчера́ мы ___ в теа́тре.",
+                                             "audio_text":  "Вчера мы были в театре.",
+                                             "options":  [
+                                                             "бы́ли",
+                                                             "был",
+                                                             "была́",
+                                                             "бы́ло"
+                                                         ],
+                                             "correct_option":  "бы́ли",
+                                             "explanation_en":  "All plural subjects (мы, вы, они́) take -ли in the past: бы́ли.",
+                                             "explanation_bg":  "Всички подлози в множествено число (мы, вы, они́) приемат -ли: бы́ли."
+                                         }
+                     },
+                     {
+                         "id":  "verbs-future",
+                         "title":  "Глаголи в бъдеще време",
+                         "level":  "A2",
+                         "body":  "За несвършени глаголи (что делать?) бъдеще време е съставно: буду, будешь, будет, будем, будете, будут + инфинитив (Я буду читать.). За свършени глаголи (что сделать?) бъдеще време е просто и използва окончанията за сегашно време (Я прочитаю.).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я буду читать.",
+                                              "ipa":  "ja ˈbudʊ tɕɪˈtatʲ",
+                                              "bg":  "Аз ще чета.",
+                                              "stressed":  "Я бу́ду чита́ть.",
+                                              "en":  "I will read / be reading."
+                                          },
+                                          {
+                                              "ru":  "Я прочитаю книгу.",
+                                              "ipa":  "ja prətɕɪˈtajʊ ˈknʲɪɡʊ",
+                                              "bg":  "Аз ще прочета книгата.",
+                                              "stressed":  "Я прочита́ю кни́гу.",
+                                              "en":  "I will finish reading the book."
+                                          }
+                                      ],
+                         "title_en":  "Future Tense Verbs",
+                         "body_en":  "Imperfective verbs (ongoing/repeated actions) form a compound future: буду/будешь/будет/будем/будете/будут + infinitive (Я буду читать). Perfective verbs (single completed results) form a simple future using present-tense endings (Я прочитаю).",
+                         "gif":  "gifs/time.gif",
+                         "pattern":  "Imperfective (ongoing/habit): бу́ду + infinitive (бу́ду чита́ть) | Perfective (one result): conjugated present-form (прочита́ю)",
+                         "pitfall_en":  "NEVER combine «бу́ду» with a Perfective verb! ✗ бу́ду сде́лать  →  ✓ сде́лаю (or бу́ду де́лать).",
+                         "pitfall_bg":  "НИКОГА не комбинирай «бу́ду» със свършен вид! ✗ бу́ду сде́лать  →  ✓ сде́лаю.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the correct future form meaning \u0027I will finish reading this book tomorrow\u0027",
+                                             "prompt_bg":  "Избери правилната форма за бъдеще време (завършен резултат)",
+                                             "sentence_ru":  "Завтра я обязательно ___ эту книгу.",
+                                             "sentence_stressed":  "За́втра я обяза́тельно ___ э́ту кни́гу.",
+                                             "audio_text":  "Завтра я обязательно прочитаю эту книгу.",
+                                             "options":  [
+                                                             "прочита́ю",
+                                                             "бу́ду прочита́ть",
+                                                             "чита́ю",
+                                                             "прочита́л"
+                                                         ],
+                                             "correct_option":  "прочита́ю",
+                                             "explanation_en":  "Perfective «прочита́ть» conjugates directly to express a completed future result: прочита́ю.",
+                                             "explanation_bg":  "Свършеният глагол «прочита́ть» образува просто бъдеще време: прочита́ю."
+                                         }
+                     },
+                     {
+                         "id":  "verb-aspect",
+                         "title":  "Вид на глагола (свършен и несвършен)",
+                         "level":  "A2",
+                         "body":  "Почти всеки руски глагол има видова двойка: несвършен (что делать?) означава процес или повтарящо се действие; свършен (что сделать?) означава завършено действие или резултат. Несвършеният вид има сегашно, минало и съставно бъдеще време. Свършеният вид има само минало и просто бъдеще. Двойки: делать / сделать, читать / прочитать, писать / написать, говорить / сказать.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я писал письмо.",
+                                              "ipa":  "ja pʲɪˈsal pʲɪsʲˈmo",
+                                              "bg":  "Аз пишех писмо. (несвършен)",
+                                              "stressed":  "Я писа́л письмо́.",
+                                              "en":  "I was writing a letter. (imperfective)"
+                                          },
+                                          {
+                                              "ru":  "Я написал письмо.",
+                                              "ipa":  "ja nəpʲɪˈsal pʲɪsʲˈmo",
+                                              "bg":  "Аз написах писмото. (свършен)",
+                                              "stressed":  "Я написа́л письмо́.",
+                                              "en":  "I wrote/finished the letter. (perfective)"
+                                          }
+                                      ],
+                         "title_en":  "Verb Aspect (Imperfective vs. Perfective)",
+                         "body_en":  "Nearly every Russian verb comes in an aspect pair: imperfective (process, habit, or ongoing action) and perfective (single completed action or result). Imperfective has present, past, and compound future; perfective has only past and simple future. Common pairs: делать/сделать, читать/прочитать, писать/написать, говорить/сказать.",
+                         "gif":  "gifs/routines.gif",
+                         "pattern":  "Imperfective (process / habit / duration): де́лать, писа́ть | Perfective (single completed result): сде́лать, написа́ть",
+                         "pitfall_en":  "Time markers reveal aspect: «ка́ждый день / до́лго» → Imperfective; «наконе́ц / уже́ / за час» → Perfective.",
+                         "pitfall_bg":  "Маркери за вида: «ка́ждый день / до́лго» → несвършен вид; «наконе́ц / уже́» → свършен вид.",
+                         "quick_check":  {
+                                             "prompt_en":  "Pick the Perfective verb for a single completed result (\u0027already bought\u0027)",
+                                             "prompt_bg":  "Избери глагол от свършен вид за завършен резултат («вече купих»)",
+                                             "sentence_ru":  "Я уже ___ билеты на поезд.",
+                                             "sentence_stressed":  "Я уже́ ___ биле́ты на по́езд.",
+                                             "audio_text":  "Я уже купил билеты на поезд.",
+                                             "options":  [
+                                                             "купи́л",
+                                                             "покупа́л",
+                                                             "покупа́ю",
+                                                             "купи́ть"
+                                                         ],
+                                             "correct_option":  "купи́л",
+                                             "explanation_en":  "«Купи́ть» is Perfective (result achieved); «покупа́ть» is Imperfective (habit/process).",
+                                             "explanation_bg":  "«Купи́ть» е свършен вид (постигнат резултат), а «покупа́ть» е несвършен."
+                                         }
+                     },
+                     {
+                         "id":  "adjectives",
+                         "title":  "Прилагателни — род, число, падеж",
+                         "level":  "A1",
+                         "body":  "Прилагателните се съгласуват със съществителното по род, число и падеж. Мъжки род: -ый, -ий или -ой (большой дом, синий карандаш). Женски род: -ая/-яя (большая книга). Среден род: -ое/-ее (большое окно). Множествено число: -ые/-ие (большие дома). Кратките прилагателни (рад, готов, болен) се менят само по род и число и служат като сказуемо: Я готов. (Аз съм готов.)",
+                         "examples":  [
+                                          {
+                                              "ru":  "большой дом",
+                                              "ipa":  "bɐlʲˈʂoj dom",
+                                              "bg":  "голяма къща",
+                                              "stressed":  "большо́й дом",
+                                              "en":  "big house"
+                                          },
+                                          {
+                                              "ru":  "большая книга",
+                                              "ipa":  "bɐlʲˈʂajə ˈknʲɪɡə",
+                                              "bg":  "голяма книга",
+                                              "stressed":  "больша́я кни́га",
+                                              "en":  "big book"
+                                          },
+                                          {
+                                              "ru":  "Я готов.",
+                                              "ipa":  "ja ɡɐˈtof",
+                                              "bg":  "Аз съм готов.",
+                                              "stressed":  "Я гото́в.",
+                                              "en":  "I am ready."
+                                          }
+                                      ],
+                         "title_en":  "Adjectives — Gender, Number \u0026 Case",
+                         "body_en":  "Adjectives agree with their noun in gender, number, and case. Masculine: -ый/-ий/-ой (большой дом), feminine: -ая/-яя (большая книга), neuter: -ое/-ее (большое окно), plural: -ые/-ие (большие дома). Short predicate adjectives (рад, готов, болен) agree only in gender and number: Я готов (I am ready).",
+                         "gif":  "gifs/culture.gif",
+                         "pattern":  "Nominative endings: Masc -ый/-ий/-ой · Fem -ая/-яя · Neut -ое/-ее · Pl -ые/-ие",
+                         "pitfall_en":  "Adjectives ALWAYS match their noun in gender, number, AND case: «в но́вом до́ме», «с хоро́шим дру́гом».",
+                         "pitfall_bg":  "Прилагателните винаги се съгласуват със съществителното по род, число и падеж.",
+                         "quick_check":  {
+                                             "prompt_en":  "Agree «интере́сный» with feminine «исто́рия»",
+                                             "prompt_bg":  "Съгласувай «интере́сный» с женски род «исто́рия»",
+                                             "sentence_ru":  "Это очень ___ история.",
+                                             "sentence_stressed":  "Э́то о́чень ___ исто́рия.",
+                                             "audio_text":  "Это очень интересная история.",
+                                             "options":  [
+                                                             "интере́сная",
+                                                             "интере́сный",
+                                                             "интере́сное",
+                                                             "интере́сные"
+                                                         ],
+                                             "correct_option":  "интере́сная",
+                                             "explanation_en":  "Feminine Nominative adjectives end in -ая/-яя: интере́сная исто́рия.",
+                                             "explanation_bg":  "Прилагателните в женски род ед.ч. завършват на -ая/-яя: интере́сная."
+                                         }
+                     },
+                     {
+                         "id":  "comparison",
+                         "title":  "Степени на сравнение",
+                         "level":  "A2",
+                         "body":  "Сравнителната степен се образува с -ее (умный → умнее) или неправилно (хороший → лучше, плохой → хуже, большой → больше, маленький → меньше), а може и описателно с более + прилагателно. Превъзходната степен се образува със самый (самый умный — най-умният) или с най-честите неправилни форми като лучший.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Этот дом больше, чем тот.",
+                                              "ipa":  "ˈɛtət dom ˈbolʲʂɨ tɕɛm tot",
+                                              "bg":  "Тази къща е по-голяма от онази.",
+                                              "stressed":  "Э́тот дом бо́льше, чем тот.",
+                                              "en":  "This house is bigger than that one."
+                                          },
+                                          {
+                                              "ru":  "Это самый лучший фильм.",
+                                              "ipa":  "ˈɛtə ˈsamɨj ˈlutʂɨj fʲilʲm",
+                                              "bg":  "Това е най-добрият филм.",
+                                              "stressed":  "Э́то са́мый лу́чший фильм.",
+                                              "en":  "This is the very best movie."
+                                          }
+                                      ],
+                         "title_en":  "Comparatives \u0026 Superlatives",
+                         "body_en":  "Form comparatives with -ее (умный → умнее), irregular forms (хороший → лучше, плохой → хуже, большой → больше, маленький → меньше), or более + adjective. Form superlatives with самый (самый умный — the smartest) or irregular лучший (the best).",
+                         "gif":  "gifs/weather.gif",
+                         "pattern":  "Short comparative: -ее (быстре́е, тепле́е) + чем (or + Genitive) | Irregulars: лу́чше, ху́же, бо́льше, ме́ньше | Superlative: са́мый + adj",
+                         "pitfall_en":  "You can compare without «чем» by using Genitive directly: «Москва́ бо́льше Софи́и» = «Москва́ бо́льше, чем Софи́я».",
+                         "pitfall_bg":  "Сравнението става с «чем + именителен» или директно с родителен падеж: «лу́чше, чем вчера́» / «лу́чше всех».",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the irregular comparative of «хоро́ший» (better)",
+                                             "prompt_bg":  "Избери неправилната сравнителна степен на «хоро́ший» (по-добре)",
+                                             "sentence_ru":  "Сегодня я чувствую себя намного ___.",
+                                             "sentence_stressed":  "Сего́дня я чу́вствую себя́ намного ___.",
+                                             "audio_text":  "Сегодня я чувствую себя намного лучше.",
+                                             "options":  [
+                                                             "лу́чше",
+                                                             "хороше́е",
+                                                             "бо́лее хоро́шо",
+                                                             "са́мый лу́чший"
+                                                         ],
+                                             "correct_option":  "лу́чше",
+                                             "explanation_en":  "«Хоро́ший / хорошо́» has the irregular comparative «лу́чше» (better).",
+                                             "explanation_bg":  "Сравнителната степен на «хоро́ший/хорошо́» е неправилната форма «лу́чше»."
+                                         }
+                     },
+                     {
+                         "id":  "numerals",
+                         "title":  "Числителни 1 до 10",
+                         "level":  "A1",
+                         "body":  "Числителното „един“ има форми за трите рода и множествено число: один дом, одна книга, одно окно, одни дети. „Два“ има два (м, ср) и две (ж). След 2, 3 и 4 съществителното стои в родителен падеж единствено число (два стола), а от 5 нагоре — в родителен падеж множествено число (пять столов). Редните числителни (первый, второй, третий...) се менят като прилагателни.",
+                         "examples":  [
+                                          {
+                                              "ru":  "один стол, одна книга, одно окно",
+                                              "ipa":  "ɐˈdʲin stol ɐˈdna ˈknʲɪɡə ɐˈdno ɐkˈno",
+                                              "bg":  "една маса, една книга, един прозорец",
+                                              "stressed":  "оди́н стол, одна́ кни́га, одно́ окно́",
+                                              "en":  "one table, one book, one window"
+                                          },
+                                          {
+                                              "ru":  "двадцать один студент",
+                                              "ipa":  "ˈdvatsətʲ ɐˈdʲin stʊˈdʲent",
+                                              "bg":  "двадесет и един студенти",
+                                              "stressed":  "два́дцать оди́н студе́нт",
+                                              "en":  "twenty-one students"
+                                          }
+                                      ],
+                         "title_en":  "Numbers 1 to 10 \u0026 Noun Agreement",
+                         "body_en":  "\u0027One\u0027 agrees by gender: один дом, одна книга, одно окно. \u0027Two\u0027 has два (m/n) and две (f). After 2, 3, and 4, nouns take genitive singular (два стола); from 5 upward (and 11–19), nouns take genitive plural (пять столов). Ordinal numbers (первый, второй, третий) decline like adjectives.",
+                         "gif":  "gifs/shopping.gif",
+                         "pattern":  "1 → Nom Sg (оди́н рубль) · 2, 3, 4 → Gen Sg (два рубля́) · 5–20 → Gen Pl (пять рубле́й) · 21 → Nom Sg again!",
+                         "pitfall_en":  "Always check the LAST digit (except 11–14, which ALWAYS take Gen Pl: 11 рубле́й, 21 рубль, 22 рубля́).",
+                         "pitfall_bg":  "Правилото зависи от последната цифра (освен 11–14, които винаги са с род. мн.ч.): 21 рубль, 22 рубля́, 25 рубле́й.",
+                         "quick_check":  {
+                                             "prompt_en":  "Put «рубль» after the number 5",
+                                             "prompt_bg":  "Избери правилната форма на «рубль» след 5",
+                                             "sentence_ru":  "Это стоит пять ___.",
+                                             "sentence_stressed":  "Э́то сто́ит пять ___.",
+                                             "audio_text":  "Это стоит пять рублей.",
+                                             "options":  [
+                                                             "рубле́й",
+                                                             "рубль",
+                                                             "рубля́",
+                                                             "рубли́"
+                                                         ],
+                                             "correct_option":  "рубле́й",
+                                             "explanation_en":  "Numbers 5–20 require Genitive plural: пять рубле́й.",
+                                             "explanation_bg":  "След 5–20 се използва родителен падеж мн.ч.: пять рубле́й."
+                                         }
+                     },
+                     {
+                         "id":  "word-order",
+                         "title":  "Словоред в руското изречение",
+                         "level":  "A1",
+                         "body":  "Неутралният словоред е подлог — сказуемо — допълнение (SVO). Тъй като руският е флективен език, падежите показват функцията на думите и словоредът е гъвкав. За да акцентирате върху нова или важна информация, често я поставяте в края или в началото на изречението: Вчера я был в школе. Въпросителните думи (кто, что, где, когда, как, почему, куда, какой) обикновено стоят в началото.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я читаю книгу.",
+                                              "ipa":  "ja tɕɪˈtajʊ ˈknʲɪɡʊ",
+                                              "bg":  "Аз чета книга.",
+                                              "stressed":  "Я чита́ю кни́гу.",
+                                              "en":  "I am reading a book."
+                                          },
+                                          {
+                                              "ru":  "Книгу я читаю.",
+                                              "ipa":  "ˈknʲɪɡʊ ja tɕɪˈtajʊ",
+                                              "bg":  "Книгата аз чета. (подчертава книгата)",
+                                              "stressed":  "Кни́гу я чита́ю.",
+                                              "en":  "It\u0027s the book I\u0027m reading. (emphasis)"
+                                          }
+                                      ],
+                         "title_en":  "Russian Word Order",
+                         "body_en":  "Neutral word order is Subject–Verb–Object (SVO). Because case endings mark each word\u0027s grammatical role, word order is flexible and conveys emphasis — new or emphasized information typically moves to the end (or front for contrast). Question words (кто, что, где, когда, как) usually open the sentence.",
+                         "gif":  "gifs/debate.gif",
+                         "pattern":  "Neutral: Subject → Verb → Object | Information rule: Known/Topic FIRST → New/Emphasized info LAST",
+                         "pitfall_en":  "Moving a word to the END emphasizes it: «Вчера́ пришёл Ива́н» answers \u0027WHO came?\u0027, while «Ива́н пришёл вчера́» answers \u0027WHEN?\u0027",
+                         "pitfall_bg":  "Новата и най-важна информация (ремата) в руското изречение стои в края на изречението.",
+                         "quick_check":  {
+                                             "prompt_en":  "Which word order naturally answers \u0027WHO called yesterday?\u0027",
+                                             "prompt_bg":  "Кой словоред отговаря естествено на въпроса «КОЙ се обади вчера?»",
+                                             "sentence_ru":  "— Кто звонил вчера? — ___",
+                                             "sentence_stressed":  "— Кто звони́л вчера́? — ___",
+                                             "audio_text":  "Вчера звонил Андрей.",
+                                             "options":  [
+                                                             "Вчера́ звони́л Андре́й.",
+                                                             "Андре́й звони́л вчера́.",
+                                                             "Звони́л Андре́й вчера́.",
+                                                             "Вчера́ Андре́й звони́л."
+                                                         ],
+                                             "correct_option":  "Вчера́ звони́л Андре́й.",
+                                             "explanation_en":  "New information (Андре́й) goes at the end of the sentence for natural Russian focus.",
+                                             "explanation_bg":  "Новата информация («Андре́й») се поставя накрая за естествен логически акцент."
+                                         }
+                     },
+                     {
+                         "id":  "negation",
+                         "title":  "Отрицание: не и ни",
+                         "level":  "A2",
+                         "body":  "Частицата не се поставя пред отрицаваната дума или глагола: Я не знаю. (Аз не знам.) При съставно бъдеще време не стои пред буду: Я не буду читать. Отрицателните местоимения и наречия с ни- (никто, ничего, никогда, нигде, ничей) изискват двойно отрицание с не пред глагола: Я никогда не был в Москве.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я не знаю.",
+                                              "ipa":  "ja nʲɪ ˈznajʊ",
+                                              "bg":  "Аз не знам.",
+                                              "stressed":  "Я не зна́ю.",
+                                              "en":  "I don\u0027t know."
+                                          },
+                                          {
+                                              "ru":  "Я никогда не был в Москве.",
+                                              "ipa":  "ja nʲɪkɐˈɡda ˈnʲebɨl v mɐˈskvʲe",
+                                              "bg":  "Аз никога не съм бил в Москва.",
+                                              "stressed":  "Я никогда́ не был в Москве́.",
+                                              "en":  "I have never been to Moscow."
+                                          }
+                                      ],
+                         "title_en":  "Negation: не and ни",
+                         "body_en":  "Place не directly before the negated verb or word (Я не знаю — I don\u0027t know; Я не буду читать). Negative pronouns and adverbs with ни- (никто, ничего, никогда, нигде) require double negation with не before the verb: Я никогда не был в Москве.",
+                         "gif":  "gifs/emotions.gif",
+                         "pattern":  "Double negation is REQUIRED: никто́ / ничего́ / никогда́ / нигде́ + НЕ + verb | Emphatic «ни одного́»",
+                         "pitfall_en":  "Unlike English, dropping «не» is wrong: ✗ Никто́ зна́ет  →  ✓ Никто́ не зна́ет!",
+                         "pitfall_bg":  "Отрицателните местоимения (никто́, ничего́, никогда́) винаги изискват «не» пред глагола.",
+                         "quick_check":  {
+                                             "prompt_en":  "Complete the double-negation sentence (\u0027I never drink coffee at night\u0027)",
+                                             "prompt_bg":  "Довърши изречението с двойно отрицание",
+                                             "sentence_ru":  "Я ___ не пью кофе вечером.",
+                                             "sentence_stressed":  "Я ___ не пью ко́фе ве́чером.",
+                                             "audio_text":  "Я никогда не пью кофе вечером.",
+                                             "options":  [
+                                                             "никогда́",
+                                                             "некогда́",
+                                                             "всегда́",
+                                                             "иногда́"
+                                                         ],
+                                             "correct_option":  "никогда́",
+                                             "explanation_en":  "«Никогда́ не» = never (don\u0027t confuse with «не́когда» = have no time!).",
+                                             "explanation_bg":  "«Никогда́ не» означава «никога» (за разлика от «не́когда» = нямам време)."
+                                         }
+                     },
+                     {
+                         "id":  "verbs-of-motion",
+                         "title":  "Глаголи за движение (идти/ходить, ехать/ездить)",
+                         "title_en":  "Verbs of Motion (Unidirectional vs. Multidirectional)",
+                         "level":  "B1",
+                         "gif":  "gifs/motion.gif",
+                         "body":  "Руският различава еднопосочно движение в момента (идти пеша, ехать с транспорт) от повтарящо се или двупосочно движение (ходить, ездить). С представки като по- (начало), при- (пристигане), у- (заминаване), пере- (преминаване) глаголите образуват видови двойки: прийти/приходить, уехать/уезжать.",
+                         "body_en":  "Russian distinguishes one-way motion in progress (идти on foot, ехать by vehicle) from habitual, round-trip, or aimless motion (ходить, ездить). Adding prefixes like по- (setting off), при- (arriving), у- (leaving), and пере- (crossing) creates aspect pairs: прийти/приходить, уехать/уезжать.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я иду на работу.",
+                                              "stressed":  "Я иду́ на рабо́ту.",
+                                              "ipa":  "ja ɪˈdu nə rɐˈbotʊ",
+                                              "bg":  "В момента отивам на работа.",
+                                              "en":  "I am walking to work (right now)."
+                                          },
+                                          {
+                                              "ru":  "Я хожу на работу каждый день.",
+                                              "stressed":  "Я хожу́ на рабо́ту ка́ждый день.",
+                                              "ipa":  "ja xɐˈʐu nə rɐˈbotʊ ˈkaʐdɨj dʲenʲ",
+                                              "bg":  "Ходя на работа всеки ден.",
+                                              "en":  "I go to work every day (habitual)."
+                                          },
+                                          {
+                                              "ru":  "Поезд приехал вовремя.",
+                                              "stressed":  "По́езд прие́хал во́время.",
+                                              "ipa":  "ˈpojɪst prʲɪˈjexəl ˈvovrʲɪmʲə",
+                                              "bg":  "Влакът пристигна навреме.",
+                                              "en":  "The train arrived on time."
+                                          }
+                                      ],
+                         "pattern":  "One direction now: идти́ (foot), е́хать (vehicle) | Habitual / round-trip: ходи́ть (foot), е́здить (vehicle)",
+                         "pitfall_en":  "Never use идти́/ходи́ть for trips by car/train/plane: say «Я е́ду в Москву́», NOT *Я иду в Москву.",
+                         "pitfall_bg":  "За пътуване с превозно средство винаги използвай «е́хать / е́здить», никога «идти́ / ходи́ть».",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the right verb for a habitual trip by car/transport every summer",
+                                             "prompt_bg":  "Избери правилния глагол за редовно пътуване с транспорт всяко лято",
+                                             "sentence_ru":  "Каждое лето мы ___ на море.",
+                                             "sentence_stressed":  "Ка́ждое ле́то мы ___ на мо́ре.",
+                                             "audio_text":  "Каждое лето мы ездим на море.",
+                                             "options":  [
+                                                             "е́здим",
+                                                             "е́дем",
+                                                             "идём",
+                                                             "хо́дим"
+                                                         ],
+                                             "correct_option":  "е́здим",
+                                             "explanation_en":  "Repeated round-trips by transport use multidirectional «е́здить» → мы е́здим.",
+                                             "explanation_bg":  "Повтарящо се пътуване с транспорт изисква «е́здить» → мы е́здим."
+                                         }
+                     },
+                     {
+                         "id":  "reflexive-verbs",
+                         "title":  "Възвратни глаголи (-ся / -сь)",
+                         "title_en":  "Reflexive Verbs (-ся / -сь)",
+                         "level":  "B1",
+                         "body":  "Наставката -ся (след съгласна) или -сь (след гласна) прави глагола възвратен (умываться — мия се), взаимен (встречаться — срещаме се), страдателен (дверь открывается) или непреходен (начинаться, учиться). При спрежение първо се добавя личното окончание, а след него -ся/-сь.",
+                         "body_en":  "The suffix -ся (after a consonant) or -сь (after a vowel) marks reflexive actions (умываться — wash oneself), reciprocal actions (встречаться — meet each other), passive/middle voice (дверь открывается), or inherent intransitives (учиться, смеяться). Conjugate the verb first, then attach -ся or -сь.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Мы часто встречаемся.",
+                                              "stressed":  "Мы ча́сто встреча́емся.",
+                                              "ipa":  "mɨ ˈtɕastə fstrʲɪˈtɕajɪmsʲə",
+                                              "bg":  "Ние често се срещаме.",
+                                              "en":  "We meet often."
+                                          },
+                                          {
+                                              "ru":  "Я учусь в университете.",
+                                              "stressed":  "Я учу́сь в университе́те.",
+                                              "ipa":  "ja ʊˈtɕusʲ v ʊnʲɪvʲɪrsʲɪˈtʲetʲɪ",
+                                              "bg":  "Аз уча в университета.",
+                                              "en":  "I study at the university."
+                                          }
+                                      ],
+                         "gif":  "gifs/emotions.gif",
+                         "pattern":  "After consonant/ь → -ся (учи́ться, учи́лся) · After vowel → -сь (учу́сь, учи́лась)",
+                         "pitfall_en":  "Remember vowel vs. consonant rule: «Я учу́сь» (after vowel у), «Мы у́чимся» (after consonant м).",
+                         "pitfall_bg":  "След гласна се пише -сь (учу́сь, смею́сь), а след съгласна — -ся (у́чимся, смеётся).",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the 1st-person form of «учи́ться» (after vowel -у)",
+                                             "prompt_bg":  "Избери формата за 1 л. ед.ч. на «учи́ться»",
+                                             "sentence_ru":  "Я ___ в университете.",
+                                             "sentence_stressed":  "Я ___ в университе́те.",
+                                             "audio_text":  "Я учусь в университете.",
+                                             "options":  [
+                                                             "учу́сь",
+                                                             "учу́ся",
+                                                             "у́чится",
+                                                             "учи́сь"
+                                                         ],
+                                             "correct_option":  "учу́сь",
+                                             "explanation_en":  "After the vowel «у», the reflexive suffix shortens to -сь: учу́сь.",
+                                             "explanation_bg":  "След гласната «у» възвратната частица е -сь: я учу́сь."
+                                         }
+                     },
+                     {
+                         "id":  "imperative",
+                         "title":  "Повелително наклонение",
+                         "title_en":  "Imperative Mood (Commands \u0026 Requests)",
+                         "level":  "B1",
+                         "body":  "Повелителното наклонение се образува от основата за сегашно време (3 л. мн.ч.): добавя се -й след гласна (читай), -и след съгласна с ударено окончание (говори) или -ь при ударение върху основата (готовь). За учтива форма или множествено число добавете -те (скажите, пожалуйста). Свършеният вид дава конкретна молба, а несвършеният — покана или забрана с не.",
+                         "body_en":  "Form the imperative from the present-tense stem: add -й after a vowel (читай), -и when stress falls on the ending or consonant cluster (говори), or -ь when stress stays on the stem (готовь). Add -те for plural or formal Вы (скажите). Use perfective for specific one-time requests and imperfective for invitations or prohibitions after не.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Скажите, пожалуйста, где метро?",
+                                              "stressed":  "Скажи́те, пожа́луйста, где метро́?",
+                                              "ipa":  "skɐˈʐɨtʲɪ pɐˈʐalʊjstə ɡdʲe mʲɪˈtro",
+                                              "bg":  "Кажете, моля, къде е метрото?",
+                                              "en":  "Could you please tell me where the metro is?"
+                                          },
+                                          {
+                                              "ru":  "Не волнуйтесь!",
+                                              "stressed":  "Не волну́йтесь!",
+                                              "ipa":  "nʲɪ vɐlˈnujtʲɪsʲ",
+                                              "bg":  "Не се притеснявайте!",
+                                              "en":  "Don\u0027t worry!"
+                                          }
+                                      ],
+                         "gif":  "gifs/greetings.gif",
+                         "pattern":  "From 3rd-person plural stem: + -и (скажи́) · + -й (чита́й) · + -ь (откро́й/встань) | Polite/plural: add -те (скажи́те!)",
+                         "pitfall_en":  "Always add «-те» for polite/formal requests: «Помоги́те, пожа́луйста» instead of abrupt «Помоги́».",
+                         "pitfall_bg":  "За учтива форма (на Вие) винаги добавяй -те: «Скажи́те», «Помоги́те».",
+                         "quick_check":  {
+                                             "prompt_en":  "Form the polite imperative of «сказа́ть» (\u0027Tell me, please\u0027)",
+                                             "prompt_bg":  "Образувай учтива повелителна форма на «сказа́ть»",
+                                             "sentence_ru":  "___, пожалуйста, где аптека?",
+                                             "sentence_stressed":  "___, пожа́луйста, где апте́ка?",
+                                             "audio_text":  "Скажите, пожалуйста, где аптека?",
+                                             "options":  [
+                                                             "Скажи́те",
+                                                             "Ска́жете",
+                                                             "Сказа́ли",
+                                                             "Сказа́ть"
+                                                         ],
+                                             "correct_option":  "Скажи́те",
+                                             "explanation_en":  "From «ска́жут» stem → скажи́ (informal) / скажи́те (polite/plural).",
+                                             "explanation_bg":  "От основата на «ска́жут» → скажи́те (учтива форма)."
+                                         }
+                     },
+                     {
+                         "id":  "conditionals-by",
+                         "title":  "Условно наклонение (бы и чтобы)",
+                         "title_en":  "Conditionals (если бы) \u0026 Purpose (чтобы)",
+                         "level":  "B1",
+                         "body":  "Нереални условия и учтиви желания се изразяват с частицата бы + глагол в минало време (Я бы хотел — Бих искал; Если бы у меня было время, я бы поехал). Съюзът чтобы въвежда цел или желание: при един и същ подлог следва инфинитив (чтобы понять), а при два различни подлога — минало време (Я хочу, чтобы ты пришёл).",
+                         "body_en":  "Express hypothetical conditions and polite wishes with бы + past-tense verb (Я бы хотел — I would like; Если бы я знал — If I had known). Use чтобы for purpose or wants: followed by an infinitive when both clauses share the same subject (чтобы понять), or by a past-tense verb when subjects differ (Я хочу, чтобы ты пришёл).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Если бы у меня было время, я бы выучил ещё один язык.",
+                                              "stressed":  "Е́сли бы у меня́ бы́ло вре́мя, я бы вы́учил ещё оди́н язы́к.",
+                                              "ipa":  "ˈjeslʲɪ bɨ ʊ mʲɪˈnja ˈbɨlə ˈvrʲemʲə ja bɨ ˈvɨʊtɕɪl jɪˈɕːo ɐˈdʲin jɪˈzɨk",
+                                              "bg":  "Ако имах време, бих научил още един език.",
+                                              "en":  "If I had time, I would learn another language."
+                                          },
+                                          {
+                                              "ru":  "Я хочу, чтобы вы поняли меня.",
+                                              "stressed":  "Я хочу́, что́бы вы по́няли меня́.",
+                                              "ipa":  "ja xɐˈtɕu ˈʂtobɨ vɨ ˈponʲɪlʲɪ mʲɪˈnja",
+                                              "bg":  "Искам да ме разберете.",
+                                              "en":  "I want you to understand me."
+                                          }
+                                      ],
+                         "gif":  "gifs/debate.gif",
+                         "pattern":  "Unreal condition: Е́сли бы + past tense, ... бы + past tense | Different subjects after «что́бы»: что́бы + past tense",
+                         "pitfall_en":  "Never use future tense after «е́сли бы» or «что́бы» with a new subject: ✗ хочу́, что́бы ты придёшь → ✓ хочу́, что́бы ты пришёл.",
+                         "pitfall_bg":  "След «е́сли бы» и «что́бы» (с различен подлог) винаги стои минало време, никога бъдеще!",
+                         "quick_check":  {
+                                             "prompt_en":  "Complete the subjunctive clause with two different subjects",
+                                             "prompt_bg":  "Довърши подчиненото изречение след «что́бы»",
+                                             "sentence_ru":  "Врач посоветовал, чтобы она больше ___.",
+                                             "sentence_stressed":  "Врач посове́товал, что́бы она́ бо́льше ___.",
+                                             "audio_text":  "Врач посоветовал, чтобы она больше отдыхала.",
+                                             "options":  [
+                                                             "отдыха́ла",
+                                                             "отдыха́ет",
+                                                             "бу́дет отдыха́ть",
+                                                             "отдыха́ть"
+                                                         ],
+                                             "correct_option":  "отдыха́ла",
+                                             "explanation_en":  "Subject 1 (врач) wants Subject 2 (она́) to rest → «что́бы» + past feminine (отдыха́ла).",
+                                             "explanation_bg":  "При два различни подлога след «что́бы» се поставя минало време: отдыха́ла."
+                                         }
+                     },
+                     {
+                         "id":  "relative-kotoryy",
+                         "title":  "Относителни изречения с „который“",
+                         "title_en":  "Relative Clauses with который",
+                         "level":  "B1",
+                         "body":  "Относителното местоимение который (който) се съгласува по род и число със съществителното от главното изречение, но стои в падежа, изискван от подчиненото изречение. Пред который винаги се поставя запетая: книга, которую я читаю (ж.р., ед.ч. от книга; винителен падеж от читаю).",
+                         "body_en":  "The relative pronoun который (\u0027which/who/that\u0027) takes its gender and number from the noun in the main clause, but its case from its grammatical role inside the relative clause. Always place a comma before который (or its preposition): книга, которую я читаю (feminine singular from книга; accusative from читаю).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Вот книга, которую я давно искал.",
+                                              "stressed":  "Вот кни́га, кото́рую я давно́ иска́л.",
+                                              "ipa":  "vot ˈknʲɪɡə kɐˈtorʊjʊ ja dɐvˈno ɪˈskal",
+                                              "bg":  "Ето книгата, която търсех отдавна.",
+                                              "en":  "Here is the book that I have long been looking for."
+                                          },
+                                          {
+                                              "ru":  "Человек, с которым мы говорили, — архитектор.",
+                                              "stressed":  "Челове́к, с кото́рым мы говори́ли, — архите́ктор.",
+                                              "ipa":  "tɕɪlɐˈvʲek s kɐˈtorɨm mɨ ɡəvɐˈrʲilʲɪ ɐrxʲɪˈtʲektər",
+                                              "bg":  "Човекът, с когото говорихме, е архитект.",
+                                              "en":  "The person with whom we spoke is an architect."
+                                          }
+                                      ],
+                         "gif":  "gifs/culture.gif",
+                         "pattern":  "Кото́рый = Gender \u0026 Number from the NOUN before it + Case from its ROLE inside its own clause",
+                         "pitfall_en":  "Always put a comma before «кото́рый» (or before its preposition: «город, в кото́ром…»).",
+                         "pitfall_bg":  "Пред «кото́рый» (или пред предлога му) винаги се поставя запетая; падежът зависи от подчиненото изречение.",
+                         "quick_check":  {
+                                             "prompt_en":  "Decline «кото́рый» for feminine «кни́га» as direct object (Accusative)",
+                                             "prompt_bg":  "Склони «кото́рый» за «кни́га» като пряко допълнение (винителен падеж)",
+                                             "sentence_ru":  "Вот книга, ___ я купил вчера.",
+                                             "sentence_stressed":  "Вот кни́га, ___ я купи́л вчера́.",
+                                             "audio_text":  "Вот книга, которую я купил вчера.",
+                                             "options":  [
+                                                             "кото́рую",
+                                                             "кото́рая",
+                                                             "кото́рой",
+                                                             "кото́рый"
+                                                         ],
+                                             "correct_option":  "кото́рую",
+                                             "explanation_en":  "«Кни́га» is feminine singular; it is the direct object of «купи́л» (Accusative) → кото́рую.",
+                                             "explanation_bg":  "Женски род от «кни́га» + винителен падеж от «купи́л» → кото́рую."
+                                         }
+                     },
+                     {
+                         "id":  "participles-active",
+                         "title":  "Действителни причастия (-ущий, -вший)",
+                         "title_en":  "Active Participles (Present \u0026 Past)",
+                         "level":  "B2",
+                         "body":  "Действителните причастия заменят изречения с „который“ в книжния и деловия стил и се скланят като прилагателни. Сегашното деятелно причастие се образува от 3 л. мн.ч. с -ущий/-ющий (I спр.: читающий) или -ащий/-ящий (II спр.: говорящий). Миналото се образува от основата за минало време с -вший/-ший (прочитавший).",
+                         "body_en":  "Active participles condense который-clauses in formal, journalistic, and literary Russian and decline like adjectives. Present active participles form from the 3rd-person plural stem with -ущий/-ющий (Type I: читающий) or -ащий/-ящий (Type II: говорящий). Past active participles add -вший/-ший to the past stem (прочитавший).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Студент, читающий книгу, готовится к экзамену.",
+                                              "stressed":  "Студе́нт, чита́ющий кни́гу, гото́вится к экза́мену.",
+                                              "ipa":  "stʊˈdʲent tɕɪˈtajʊɕːɪj ˈknʲɪɡʊ ɡɐˈtovʲɪtsə k ɪɡˈzamʲɪnʊ",
+                                              "bg":  "Студентът, четящ книгата, се готви за изпит.",
+                                              "en":  "The student reading the book is preparing for an exam."
+                                          },
+                                          {
+                                              "ru":  "Люди, приехавшие издалека, устали.",
+                                              "stressed":  "Лю́ди, прие́хавшие издалека́, уста́ли.",
+                                              "ipa":  "ˈlʲudʲɪ prʲɪˈjexəfʂɨjɪ ɪzdəlʲɪˈka ʊˈstalʲɪ",
+                                              "bg":  "Хората, пристигнали отдалеч, са уморени.",
+                                              "en":  "The people who arrived from afar are tired."
+                                          }
+                                      ],
+                         "gif":  "gifs/science.gif",
+                         "pattern":  "Present active (\u0027who is doing\u0027): -ущ-/-ющ-/-ащ-/-ящ- (чита́ющий) | Past active (\u0027who did\u0027): -вш-/-ш- (прочита́вший)",
+                         "pitfall_en":  "Active participles decline like adjectives! Don\u0027t confuse active «чита́ющий» (reading) with passive «чита́емый» (being read).",
+                         "pitfall_bg":  "Деятелните причастия се скланят като прилагателни; не ги бъркай със страдателните (-ем/-нн).",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the present active participle (\u0027speaking Russian\u0027)",
+                                             "prompt_bg":  "Избери сегашното деятелно причастие («говорещи»)",
+                                             "sentence_ru":  "Студенты, ___ по-русски, быстро нашли работу.",
+                                             "sentence_stressed":  "Студе́нты, ___ по-ру́сски, бы́стро нашли́ рабо́ту.",
+                                             "audio_text":  "Студенты, говорящие по-русски, быстро нашли работу.",
+                                             "options":  [
+                                                             "говоря́щие",
+                                                             "говоря́",
+                                                             "сказа́нные",
+                                                             "говори́ть"
+                                                         ],
+                                             "correct_option":  "говоря́щие",
+                                             "explanation_en":  "Group II present active participle plural of говори́ть → говоря́щие.",
+                                             "explanation_bg":  "Сегашно деятелно причастие в мн.ч. от говори́ть → говоря́щие."
+                                         }
+                     },
+                     {
+                         "id":  "participles-passive",
+                         "title":  "Страдателни причастия и кратки форми",
+                         "title_en":  "Passive Participles \u0026 Short Forms",
+                         "level":  "B2",
+                         "body":  "Миналите страдателни причастия от свършени преходни глаголи (-нн-, -енн-, -т-) описват резултат от действие: написанный, сделанный, открытый. Кратките им форми (написан, сделана, открыто, решены) са изключително чести като сказуемо: Работа выполнена. Дверь закрыта.",
+                         "body_en":  "Past passive participles from perfective transitive verbs (-нн-, -енн-, -т-) express completed states: написанный (written), сделанный (done), открытый (opened). Their short forms (написан, сделана, открыто, решены) are indispensable as predicates in everyday and formal Russian: Работа выполнена (The work is done).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Письмо уже отправлено.",
+                                              "stressed":  "Письмо́ уже́ отпра́влено.",
+                                              "ipa":  "pʲɪsʲˈmo ʊˈʐɛ ɐtˈpravlʲɪnə",
+                                              "bg":  "Писмото вече е изпратено.",
+                                              "en":  "The letter has already been sent."
+                                          },
+                                          {
+                                              "ru":  "Проблема, решённая вчера, больше не вернётся.",
+                                              "stressed":  "Пробле́ма, решённая вчера́, бо́льше не вернётся.",
+                                              "ipa":  "prɐˈblʲemə rʲɪˈʂonːəjə ftɕɪˈra ˈbolʲʂɨ nʲɪ vʲɪrˈnʲotsə",
+                                              "bg":  "Проблемът, решен вчера, няма да се върне.",
+                                              "en":  "The problem solved yesterday will not return."
+                                          }
+                                      ],
+                         "gif":  "gifs/business.gif",
+                         "pattern":  "Full past passive: -нн-/-енн-/-т- (напи́санный) | Short predicate passive: -н/-на/-но/-ны (напи́сан, откры́то)",
+                         "pitfall_en":  "Short passive participles have ONLY ONE «н» (сде́лан, решена́), while full forms have TWO «нн» (сде́ланный).",
+                         "pitfall_bg":  "Кратките страдателни причастия винаги се пишат с ЕДНО «н» (решена́, утверждён), а пълните — с «нн».",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the short passive participle for feminine «пробле́ма»",
+                                             "prompt_bg":  "Избери краткото страдателно причастие за женски род «пробле́ма»",
+                                             "sentence_ru":  "Наконец эта проблема ___.",
+                                             "sentence_stressed":  "Наконе́ц э́та пробле́ма ___.",
+                                             "audio_text":  "Наконец эта проблема решена.",
+                                             "options":  [
+                                                             "решена́",
+                                                             "решён",
+                                                             "решено́",
+                                                             "реши́в"
+                                                         ],
+                                             "correct_option":  "решена́",
+                                             "explanation_en":  "Short past passive participle agrees in gender: пробле́ма (f) → решена́.",
+                                             "explanation_bg":  "Кратко страдателно причастие за женски род «пробле́ма» → решена́."
+                                         }
+                     },
+                     {
+                         "id":  "gerunds-deeprichastie",
+                         "title":  "Деепричастия (читая, прочитав)",
+                         "title_en":  "Verbal Adverbs / Gerunds (Деепричастие)",
+                         "level":  "B2",
+                         "body":  "Деепричастията са неизменяеми форми, които означават съпътстващо действие на същия подлог. Несвършените завършват на -я/-а (читая — четейки, глядя — гледайки) и показват едновременност. Свършените завършват на -в/-вши/-ши (прочитав — след като прочетох) и показват предходно завършено действие.",
+                         "body_en":  "Russian verbal adverbs (деепричастия) never decline and describe a secondary action performed by the SAME grammatical subject. Imperfective (-я/-а: читая, \u0027while reading\u0027) marks simultaneous action; perfective (-в/-вши: прочитав, \u0027having read\u0027) marks a prior completed action.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Читая газету, он пил кофе.",
+                                              "stressed":  "Чита́я газе́ту, он пил ко́фе.",
+                                              "ipa":  "tɕɪˈtajə ɡɐˈzʲetʊ on pʲil ˈkofʲɪ",
+                                              "bg":  "Четейки вестника, той пиеше кафе.",
+                                              "en":  "While reading the newspaper, he drank coffee."
+                                          },
+                                          {
+                                              "ru":  "Закончив работу, мы пошли гулять.",
+                                              "stressed":  "Зако́нчив рабо́ту, мы пошли́ гуля́ть.",
+                                              "ipa":  "zɐˈkontɕɪf rɐˈbotʊ mɨ pɐˈʂlʲi ɡʊˈlʲatʲ",
+                                              "bg":  "След като приключихме работа, отидохме на разходка.",
+                                              "en":  "Having finished work, we went for a walk."
+                                          }
+                                      ],
+                         "gif":  "gifs/business.gif",
+                         "pattern":  "Simultaneous (Impf): -я/-а (чита́я = while reading) | Completed before main verb (Pf): -в/-вши (прочита́в = having read)",
+                         "pitfall_en":  "The verbal adverb MUST share the exact same subject as the main verb! Never write *Подъезжа́я к ста́нции, у меня́ слете́ла шля́па.",
+                         "pitfall_bg":  "Деепричастието и основният глагол трябва да имат един и същ подлог!",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the simultaneous Imperfective verbal adverb (\u0027while walking\u0027)",
+                                             "prompt_bg":  "Избери деепричастието за едновременно действие («разхождайки се»)",
+                                             "sentence_ru":  "___ по парку, мы обсуждали планы.",
+                                             "sentence_stressed":  "___ по па́рку, мы обсужда́ли пла́ны.",
+                                             "audio_text":  "Гуляя по парку, мы обсуждали планы.",
+                                             "options":  [
+                                                             "Гуля́я",
+                                                             "Погуля́в",
+                                                             "Гуля́ющий",
+                                                             "Гуля́ть"
+                                                         ],
+                                             "correct_option":  "Гуля́я",
+                                             "explanation_en":  "Two actions happening at the same time require an Imperfective verbal adverb: гуля́я.",
+                                             "explanation_bg":  "Едновременните действия изискват деепричастие от несвършен вид: гуля́я."
+                                         }
+                     },
+                     {
+                         "id":  "aspect-advanced",
+                         "title":  "Тънкости на вида на глагола",
+                         "title_en":  "Advanced Verb Aspect Nuances",
+                         "level":  "B2",
+                         "body":  "На ниво В2–С1 изборът на вид предава прагматични нюанси: при отрицание несвършеният вид отрича самия факт (Я не читал эту книгу), а свършеният — неуспешен опит (Я не прочитал её до конца). При въпрос „Вы смотрели этот фильм?“ несвършеният пита за житейски опит. Свършеният често показва промяна на състоянието или резултат, който все още е в сила.",
+                         "body_en":  "At B2–C1, aspect carries rich pragmatic nuance: under negation, imperfective denies the event altogether (Я не читал — I haven\u0027t read it), while perfective implies an unfulfilled expectation (Я не прочитал — I didn\u0027t finish it). In questions about general life experience (Вы смотрели этот фильм?), use imperfective.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я не открывал окно.",
+                                              "stressed":  "Я не открыва́л окно́.",
+                                              "ipa":  "ja nʲɪ ɐtkrɨˈval ɐkˈno",
+                                              "bg":  "Не съм отварял прозореца (изобщо).",
+                                              "en":  "I never opened the window."
+                                          },
+                                          {
+                                              "ru":  "Я не смог открыть окно.",
+                                              "stressed":  "Я не смог откры́ть окно́.",
+                                              "ipa":  "ja nʲɪ smok ɐtˈkrɨtʲ ɐkˈno",
+                                              "bg":  "Не успях да отворя прозореца.",
+                                              "en":  "I couldn\u0027t get the window open."
+                                          }
+                                      ],
+                         "gif":  "gifs/debate.gif",
+                         "pattern":  "General fact (\u0027ever done?\u0027): Impf | Annulled result (\u0027opened then closed\u0027): Impf | Failed attempt: Impf + не + Pf",
+                         "pitfall_en":  "«Вы чита́ли э́ту кни́гу?» uses Imperfective because it asks whether the experience ever happened, not about a planned deadline.",
+                         "pitfall_bg":  "Общофактичното значение («Вы чита́ли э́ту кни́гу?») и анулираният резултат («Кто открыва́л окно́?») ползват несвършен вид.",
+                         "quick_check":  {
+                                             "prompt_en":  "Ask about a general life experience (\u0027Have you ever watched this film?\u0027)",
+                                             "prompt_bg":  "Попитай за общ житейски опит («Гледали ли сте този филм?»)",
+                                             "sentence_ru":  "Вы когда-нибудь ___ этот фильм?",
+                                             "sentence_stressed":  "Вы когда́-нибудь ___ э́тот фильм?",
+                                             "audio_text":  "Вы когда-нибудь смотрели этот фильм?",
+                                             "options":  [
+                                                             "смотре́ли",
+                                                             "посмотре́ли",
+                                                             "посмо́трите",
+                                                             "смотре́ть"
+                                                         ],
+                                             "correct_option":  "смотре́ли",
+                                             "explanation_en":  "General-fact questions («когда́-нибудь») take Imperfective: смотре́ли.",
+                                             "explanation_bg":  "Въпросите за общ факт («когда́-нибудь») използват несвършен вид: смотре́ли."
+                                         }
+                     },
+                     {
+                         "id":  "impersonal-constructions",
+                         "title":  "Безлични конструкции (нужно, приходится, кажется)",
+                         "title_en":  "Impersonal Constructions (Dative Subject)",
+                         "level":  "B2",
+                         "body":  "Руският широко използва безлични изречения, в които логическият вършител е в дателен падеж: Мне нужно (Трябва ми), Ему нельзя (Не му е позволено), Нам приходится (Налага ни се), Мне кажется (Струва ми се), Мне повезло (Имах късмет). В минало време глаголът приема среден род (было, пришлось, показалось).",
+                         "body_en":  "Russian relies heavily on subjectless constructions where the experiencer takes the dative case: Мне нужно (I need to), Ему нельзя (He must not), Нам приходится (We have to), Мне кажется (It seems to me), Мне повезло (I got lucky). In the past tense, the verb always takes neuter singular (было, пришлось, показалось).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Нам пришлось отложить встречу.",
+                                              "stressed":  "Нам пришло́сь отложи́ть встре́чу.",
+                                              "ipa":  "nam prʲɪˈʂlosʲ ɐtlɐˈʐɨtʲ ˈfstrʲetɕʊ",
+                                              "bg":  "Наложи ни се да отложим срещата.",
+                                              "en":  "We had to postpone the meeting."
+                                          },
+                                          {
+                                              "ru":  "Мне кажется, это разумный компромисс.",
+                                              "stressed":  "Мне ка́жется, э́то разу́мный компроми́сс.",
+                                              "ipa":  "mnʲe ˈkaʐɨtsə ˈɛtə rɐˈzumnɨj kəmprɐˈmʲis",
+                                              "bg":  "Струва ми се, че това е разумен компромис.",
+                                              "en":  "It seems to me this is a reasonable compromise."
+                                          }
+                                      ],
+                         "gif":  "gifs/health.gif",
+                         "pattern":  "Dative person + neuter/impersonal predicate: Мне хо́лодно · Нам пришло́сь · Ему́ удало́сь · Мне ка́жется",
+                         "pitfall_en":  "No Nominative subject! Even with plural «нам» (us), past tense stays neuter singular: «Нам пришло́сь», NOT *пришли.",
+                         "pitfall_bg":  "Безличните глаголи нямат подлог в именителен падеж и в минало време са винаги в среден род: «пришло́сь», «удало́сь».",
+                         "quick_check":  {
+                                             "prompt_en":  "Complete \u0027We didn\u0027t feel like sleeping\u0027 with Dative + neuter impersonal",
+                                             "prompt_bg":  "Довърши безличната конструкция в минало време",
+                                             "sentence_ru":  "Мне не ___ уходить так рано.",
+                                             "sentence_stressed":  "Мне не ___ уходи́ть так ра́но.",
+                                             "audio_text":  "Мне не хотелось уходить так рано.",
+                                             "options":  [
+                                                             "хоте́лось",
+                                                             "хоте́л",
+                                                             "хоте́ла",
+                                                             "хоте́ли"
+                                                         ],
+                                             "correct_option":  "хоте́лось",
+                                             "explanation_en":  "Impersonal reflexive «мне хоте́лось» (I felt like) always takes neuter -ось in the past.",
+                                             "explanation_bg":  "Безличната конструкция «мне не хоте́лось» е винаги в среден род (-ось)."
+                                         }
+                     },
+                     {
+                         "id":  "discourse-markers",
+                         "title":  "Дискурсивни маркери и свързващи думи",
+                         "title_en":  "C1 Discourse Markers \u0026 Logical Connectors",
+                         "level":  "C1",
+                         "gif":  "gifs/rhetoric.gif",
+                         "body":  "Владеенето на С1 личи по естествените логически връзки: тем не менее (въпреки това), однако / впрочем (обаче / впрочем), следовательно (следователно), более того (нещо повече), вопреки (+ дат. — въпреки), отнюдь не (съвсем не), между тем (междувременно). Вметнатите думи (к счастью, по-видимому, на мой взгляд) винаги се отделят със запетаи.",
+                         "body_en":  "C1 fluency shines through precise logical connectors: тем не менее (nevertheless), впрочем (then again / however), следовательно (consequently), более того (moreover), вопреки + dative (contrary to), отнюдь не (by no means), между тем (meanwhile). Parenthetical introducers (на мой взгляд, по-видимому) are always set off by commas.",
+                         "examples":  [
+                                          {
+                                              "ru":  "Тем не менее, аргумент заслуживает внимания.",
+                                              "stressed":  "Тем не ме́нее, аргуме́нт заслу́живает внима́ния.",
+                                              "ipa":  "tʲem nʲɪ ˈmʲenʲɪjɪ ɐrɡʊˈmʲent zɐˈsluʐɨvəjɪt vnʲɪˈmanʲɪjə",
+                                              "bg":  "Въпреки това аргументът заслужава внимание.",
+                                              "en":  "Nevertheless, the argument merits attention."
+                                          },
+                                          {
+                                              "ru":  "Вопреки ожиданиям, проект окупился за год.",
+                                              "stressed":  "Вопреки́ ожида́ниям, прое́кт окупи́лся за год.",
+                                              "ipa":  "vəprʲɪˈkʲi ɐʐɨˈdanʲɪjəm prɐˈɛkt ɐkʊˈpʲilsʲə zə ɡot",
+                                              "bg":  "Въпреки очакванията проектът се изплати за година.",
+                                              "en":  "Contrary to expectations, the project broke even within a year."
+                                          }
+                                      ],
+                         "pattern":  "Contrast: тем не ме́нее · вме́сте с тем · напро́тив | Cause/Result: всле́дствие э́того · та́ким о́бразом | Governance: вопреки́/согла́сно + Dat",
+                         "pitfall_en":  "«Тем не ме́нее» and «та́ким о́бразом» anchor C1 logic; «вопреки́» takes Dative, NOT Genitive.",
+                         "pitfall_bg":  "«Вопреки́» и «благодаря́» изискват дателен падеж, а «всле́дствие» — родителен падеж.",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the formal connector meaning \u0027nevertheless / nonetheless\u0027",
+                                             "prompt_bg":  "Избери академичния съюз със значение «въпреки това»",
+                                             "sentence_ru":  "Задача сложная; ___, мы справимся.",
+                                             "sentence_stressed":  "Зада́ча сло́жная; ___, мы спра́вимся.",
+                                             "audio_text":  "Задача сложная; тем не менее, мы справимся.",
+                                             "options":  [
+                                                             "тем не ме́нее",
+                                                             "всле́дствие э́того",
+                                                             "та́ким о́бразом",
+                                                             "наприме́р"
+                                                         ],
+                                             "correct_option":  "тем не ме́нее",
+                                             "explanation_en":  "«Тем не ме́нее» introduces a strong concession/contrast (\u0027nevertheless\u0027).",
+                                             "explanation_bg":  "«Тем не ме́нее» въвежда противопоставяне («въпреки това»)."
+                                         }
+                     },
+                     {
+                         "id":  "register-style",
+                         "title":  "Стилистични регистри и канцелярит",
+                         "title_en":  "Stylistic Registers (Colloquial, Neutral, Literary, Official)",
+                         "level":  "C1",
+                         "body":  "Една и съща мисъл звучи коренно различно според регистъра: разговорен (Короче, не вышло), неутрален (В итоге не получилось), книжен (Попытка не увенчалась успехом) и официално-делови (Реализация не представилась возможной). Овладяването на С1 означава да разпознавате и превключвате регистрите без стилистичен дисонанс.",
+                         "body_en":  "The same idea shifts dramatically across Russian registers: colloquial (Короче, не вышло — Long story short, it didn\u0027t work), neutral (В итоге не получилось), literary (Попытка не увенчалась успехом — The attempt was not crowned with success), and official/bureaucratic (Реализация не представилась возможной). C1 mastery means reading and switching registers effortlessly.",
+                         "examples":  [
+                                          {
+                                              "ru":  "В соответствии с условиями договора...",
+                                              "stressed":  "В соотве́тствии с усло́виями догово́ра...",
+                                              "ipa":  "f sɐɐtˈvʲetstvʲɪjɪ s ʊˈslovʲɪjəmʲɪ dəɡɐˈvorə",
+                                              "bg":  "В съответствие с условията на договора...",
+                                              "en":  "In accordance with the terms of the contract..."
+                                          },
+                                          {
+                                              "ru":  "Попытка не увенчалась успехом.",
+                                              "stressed":  "Попы́тка не увенча́лась успе́хом.",
+                                              "ipa":  "pɐˈpɨtkə nʲɪ ʊvʲɪnˈtɕaləsʲ ʊˈspʲexəm",
+                                              "bg":  "Опитът не се увенча с успех.",
+                                              "en":  "The attempt was unsuccessful (literary)."
+                                          }
+                                      ],
+                         "gif":  "gifs/rhetoric.gif",
+                         "pattern":  "Colloquial (разгово́рный) · Neutral (нейтра́льный) · Literary (кни́жный) · Official/Legal (официа́льно-делово́й)",
+                         "pitfall_en":  "Don\u0027t mix official «канцеляри́т» (осуществля́ть, подлежа́ть) into casual chat — or slang into diplomatic/legal writing.",
+                         "pitfall_bg":  "Избягвай смесването на канцеляризми («осуществля́ть», «в це́лях») с разговорна реч.",
+                         "quick_check":  {
+                                             "prompt_en":  "Which phrase belongs to official/legal Russian (\u0027takes effect\u0027)?",
+                                             "prompt_bg":  "Кой израз принадлежи на официално-деловия стил («влиза в сила»)?",
+                                             "sentence_ru":  "Новый закон ___ с первого января.",
+                                             "sentence_stressed":  "Но́вый зако́н ___ с пе́рвого января́.",
+                                             "audio_text":  "Новый закон вступает в силу с первого января.",
+                                             "options":  [
+                                                             "вступа́ет в си́лу",
+                                                             "начина́ет рабо́тать кру́то",
+                                                             "запуска́ется на ура́",
+                                                             "идёт в ход кое-ка́к"
+                                                         ],
+                                             "correct_option":  "вступа́ет в си́лу",
+                                             "explanation_en":  "«Вступа́ть в си́лу» (enter into force) is the standard official/legal Russian collocation.",
+                                             "explanation_bg":  "«Вступа́ть в си́лу» е точният официално-делови термин за закони и договори."
+                                         }
+                     },
+                     {
+                         "id":  "word-formation-prefixes",
+                         "title":  "Словообразуване и глаголни представки",
+                         "title_en":  "Advanced Word Formation \u0026 Verb Prefixes",
+                         "level":  "C1",
+                         "body":  "Представките носят точни значения, които позволяват да разбирате непознати думи: пере- (отново или прекомерно: переделать, переоценить), недо- (недостатъчно: недооценить, недопонять), раз- (интензивност или разединение: разобраться, раскритиковать), вы- (изчерпателност: выучить, выработать), за- (начало или прекаляване: заработаться).",
+                         "body_en":  "Russian prefixes unlock thousands of unfamiliar words on sight: пере- (redo or overdo: переосмыслить, переоценить), недо- (insufficiently: недооценить, недопонять), раз- (thoroughness or dispersal: разобраться, раскритиковать), вы- (extraction/completion: выработать), and за-...-ся (getting carried away: зачитаться, заработаться).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Мы недооценили масштаб задачи.",
+                                              "stressed":  "Мы недооцени́ли масшта́б зада́чи.",
+                                              "ipa":  "mɨ nʲɪdəɐtsɨˈnʲilʲɪ mɐʂˈtap zɐˈdatɕɪ",
+                                              "bg":  "Подценихме мащаба на задачата.",
+                                              "en":  "We underestimated the scale of the task."
+                                          },
+                                          {
+                                              "ru":  "Нужно переосмыслить наш подход.",
+                                              "stressed":  "Ну́жно переосмы́слить наш подхо́д.",
+                                              "ipa":  "ˈnuʐnə pʲɪrʲɪɐˈsmɨslʲɪtʲ naʂ pɐtˈxot",
+                                              "bg":  "Трябва да преосмислим нашия подход.",
+                                              "en":  "We need to rethink our approach."
+                                          }
+                                      ],
+                         "gif":  "gifs/science.gif",
+                         "pattern":  "пере- (over/re-) · недо- (under-/short of) · до- (finish up to) · раз-/рас- (apart/intensify) · при- (attach/slightly)",
+                         "pitfall_en":  "«Недо-» is one indivisible prefix meaning \u0027insufficiently\u0027 (недооцени́ть = underestimate), distinct from «не до-» (didn\u0027t finish).",
+                         "pitfall_bg":  "Представката «недо-» означава непълнота (недооцени́ть, недоспа́ть), противоположно на «пере-».",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the verb meaning \u0027to overestimate\u0027 (excessive action)",
+                                             "prompt_bg":  "Избери глагола със значение «надценя» (излишък)",
+                                             "sentence_ru":  "Не стоит ___ свои силы.",
+                                             "sentence_stressed":  "Не сто́ит ___ свои́ си́лы.",
+                                             "audio_text":  "Не стоит переоценивать свои силы.",
+                                             "options":  [
+                                                             "переоце́нивать",
+                                                             "недооце́нивать",
+                                                             "приоце́нивать",
+                                                             "дооце́нивать"
+                                                         ],
+                                             "correct_option":  "переоце́нивать",
+                                             "explanation_en":  "Prefix «пере-» expresses excess (переоце́нивать = overestimate, переплати́ть = overpay).",
+                                             "explanation_bg":  "Представката «пере-» изразява превишаване на мярката: переоце́нивать."
+                                         }
+                     },
+                     {
+                         "id":  "ellipsis-word-order",
+                         "title":  "Експресивен словоред, инверсия и елипса",
+                         "title_en":  "Expressive Word Order, Inversion \u0026 Ellipsis",
+                         "level":  "C1",
+                         "body":  "В напредналия руски словоредът следва „тема → рема“ (познато → ново). Инверсията (поставяне на глагола пред подлога или на прилагателното след съществителното) придава поетичност, ирония или акцент: „Хорош совет!“, „Дней пять прошло“. Елипсата изпуска подразбиращия се глагол и поставя тире: „Я — за, он — против“.",
+                         "body_en":  "Advanced Russian orders sentences by information structure (known topic → new focus). Inversion adds emphasis, irony, or approximate numbers: «дней пять» (about five days), «Хорош совет!» (Great advice, sarcastically!). Ellipsis omits obvious verbs and marks the pause with an em-dash: «Я — за, он — против.»",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я — за, а коллеги — против.",
+                                              "stressed":  "Я — за, а колле́ги — про́тив.",
+                                              "ipa":  "ja za a kɐˈlʲeɡʲɪ ˈprotʲɪf",
+                                              "bg":  "Аз съм „за“, а колегите — „против“.",
+                                              "en":  "I\u0027m in favor, while my colleagues are against."
+                                          },
+                                          {
+                                              "ru":  "Прошло дней десять, прежде чем пришёл ответ.",
+                                              "stressed":  "Прошло́ дней де́сять, пре́жде чем пришёл отве́т.",
+                                              "ipa":  "prɐˈʂlo dnʲej ˈdʲesʲɪtʲ ˈprʲeʐdʲɪ tɕem prʲɪˈʂol ɐtˈvʲet",
+                                              "bg":  "Минаха около десет дни, преди да дойде отговорът.",
+                                              "en":  "About ten days passed before the reply arrived."
+                                          }
+                                      ],
+                         "gif":  "gifs/proverbs.gif",
+                         "pattern":  "Proverbial \u0026 conversational ellipsis drops obvious verbs (marked by a dash «—»): Я — домо́й! · Ти́ше е́дешь — да́льше бу́дешь.",
+                         "pitfall_en":  "In Russian, omitting motion/speech verbs with a dash («Он — в крик!», «Я — в магази́н») sounds vivid and native, not broken.",
+                         "pitfall_bg":  "Елипсата с тире («Я — домо́й», «Она́ — в слёзы») придава динамика и естественост на руската реч.",
+                         "quick_check":  {
+                                             "prompt_en":  "What implied verb is naturally omitted in «Он — напра́во, я — нале́во»?",
+                                             "prompt_bg":  "Какъв глагол е естествено изпуснат в «Он — напра́во, я — нале́во»?",
+                                             "sentence_ru":  "Он — направо, я — налево.",
+                                             "sentence_stressed":  "Он — напра́во, я — нале́во.",
+                                             "audio_text":  "Он — направо, я — налево.",
+                                             "options":  [
+                                                             "went / turned (пошёл)",
+                                                             "bought (купи́л)",
+                                                             "slept (спал)",
+                                                             "forgot (забы́л)"
+                                                         ],
+                                             "correct_option":  "went / turned (пошёл)",
+                                             "explanation_en":  "Russian frequently omits motion verbs in paired contrast clauses, replacing the verb with a pause/dash.",
+                                             "explanation_bg":  "В контрастни елиптични изречения глаголът за движение се изпуска и се замества с тире."
+                                         }
+                     },
+                     {
+                         "id":  "particles-nuance",
+                         "title":  "Модални частици (же, ведь, разве, неужели)",
+                         "title_en":  "Modal Particles (же, ведь, разве, неужели, -то/-нибудь)",
+                         "level":  "C1",
+                         "body":  "Частиците правят руската реч жива и автентична: же подчертава настоятелност или очевидност (Я же говорил!), ведь напомня общоизвестен факт (Ведь это важно), разве и неужели изразяват съмнение или силно учудване. Неопределителните -то (конкретно, но неизвестно) и -нибудь (който и да е) променят смисъла: кто-то звонил vs. позвони кому-нибудь.",
+                         "body_en":  "Modal particles give Russian its emotional precision: же adds urgency or \u0027obviously\u0027 (Я же говорил! — I told you so!), ведь appeals to shared knowledge (\u0027after all\u0027), and разве / неужели express disbelief or astonishment (\u0027really?!\u0027). Also master -то (specific unknown: кто-то звонил) vs. -нибудь (any non-specific: позвони кому-нибудь).",
+                         "examples":  [
+                                          {
+                                              "ru":  "Я же тебя предупреждал!",
+                                              "stressed":  "Я же тебя́ предупрежда́л!",
+                                              "ipa":  "ja ʐɨ tʲɪˈbʲa prʲɪdʊprʲɪʐˈdal",
+                                              "bg":  "Нали те предупредих!",
+                                              "en":  "I did warn you!"
+                                          },
+                                          {
+                                              "ru":  "Неужели вы не слышали об этом?",
+                                              "stressed":  "Неуже́ли вы не слы́шали об э́том?",
+                                              "ipa":  "nʲɪʊˈʐɛlʲɪ vɨ nʲɪ ˈslɨʂəlʲɪ ɐp ˈɛtəm",
+                                              "bg":  "Нима не сте чули за това?",
+                                              "en":  "Could it really be that you haven\u0027t heard about this?"
+                                          }
+                                      ],
+                         "gif":  "gifs/idioms.gif",
+                         "pattern":  "ведь (after all / you know) · же (emphasis / \u0027but!\u0027) · ра́зве (really?) · неуже́ли (can it really be?!) · -то (specific unknown) vs -нибудь (any)",
+                         "pitfall_en":  "«Кто́-то» = a specific person (I just don\u0027t know who: Кто́-то стучи́т). «Кто́-нибудь» = anyone at all (Позови́ кого́-нибудь).",
+                         "pitfall_bg":  "«Кто́-то» = конкретен, но неизвестен човек; «кто́-нибудь» = който и да е (при въпрос/заповед/бъдеще).",
+                         "quick_check":  {
+                                             "prompt_en":  "Choose the right indefinite pronoun for \u0027Call ANYONE to help!\u0027",
+                                             "prompt_bg":  "Избери правилното неопределително местоимение («когото и да е»)",
+                                             "sentence_ru":  "Позови ___ на помощь!",
+                                             "sentence_stressed":  "Позови́ ___ на по́мощь!",
+                                             "audio_text":  "Позови кого-нибудь на помощь!",
+                                             "options":  [
+                                                             "кого́-нибудь",
+                                                             "кого́-то",
+                                                             "никого́",
+                                                             "не́кого"
+                                                         ],
+                                             "correct_option":  "кого́-нибудь",
+                                             "explanation_en":  "Requests, imperatives, and future hypotheticals (\u0027any\u0027) take -нибудь: кого́-нибудь.",
+                                             "explanation_bg":  "При молби и повелителни изречения («когото и да е») се използва -нибудь: кого́-нибудь."
+                                         }
+                     }
+                 ]
+}

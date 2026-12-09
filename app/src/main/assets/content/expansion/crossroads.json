@@ -1,0 +1,1297 @@
+[
+    {
+        "id":  "crossroad-a1-a2",
+        "order":  1,
+        "from_level":  "A1",
+        "unlocks_level":  "A2",
+        "title":  "Crossroad 1 · Survival Essentials",
+        "title_ru":  "Перекрёсток 1: Базовый минимум A1 → A2",
+        "subtitle_en":  "Prove you know essential Cyrillic reading, polite greetings, self-introduction, prices, directions, and core A1 sentences to unlock A2.",
+        "subtitle_bg":  "Докажи, че знаеш базовите поздрави, представяне, цени, посоки и основни A1 изречения, за да отключиш ниво A2.",
+        "pass_threshold_percent":  80,
+        "essentials":  [
+                           "Cyrillic reading \u0026 false-friend letters",
+                           "Greetings, politeness \u0026 introductions",
+                           "Asking prices, time \u0026 directions",
+                           "Core present tense \u0026 noun gender"
+                       ],
+        "challenges":  [
+                           {
+                               "id":  "cr1_01",
+                               "kind":  "WORD",
+                               "prompt_ru":  "Здравствуйте!",
+                               "prompt_stressed":  "Здра́вствуйте!",
+                               "prompt_en":  "Choose the right meaning \u0026 register of this essential greeting",
+                               "prompt_bg":  "Избери точното значение и регистър на този основен поздрав",
+                               "audio_text":  "Здравствуйте!",
+                               "options":  [
+                                               "Hello (formal / polite)",
+                                               "Goodbye (informal)",
+                                               "Good night",
+                                               "Excuse me"
+                                           ],
+                               "correct_option":  "Hello (formal / polite)",
+                               "essential_note_en":  "«Здра́вствуйте» is the standard polite Russian greeting for strangers, elders, and formal situations.",
+                               "essential_note_bg":  "«Здра́вствуйте» е стандартният учтив руски поздрав за непознати и официални ситуации.",
+                               "related_lesson_id":  "rus07-a1-greetings",
+                               "related_grammar_id":  "alphabet"
+                           },
+                           {
+                               "id":  "cr1_02",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ зовут Анна.",
+                               "prompt_stressed":  "___ зову́т А́нна.",
+                               "prompt_en":  "Complete the essential self-introduction sentence",
+                               "prompt_bg":  "Довърши основното изречение за представяне",
+                               "audio_text":  "Меня зовут Анна.",
+                               "options":  [
+                                               "Я",
+                                               "Меня́",
+                                               "Мне",
+                                               "Мой"
+                                           ],
+                               "correct_option":  "Меня́",
+                               "essential_note_en":  "Russian literally says \u0027They call me Anna\u0027: «Меня́ зову́т…» (Accusative of «я»).",
+                               "essential_note_bg":  "На руски буквално се казва «Наричат ме Анна»: «Меня́ зову́т…» (винителен падеж).",
+                               "related_lesson_id":  "rus07-a1-greetings",
+                               "related_grammar_id":  "pronouns-personal"
+                           },
+                           {
+                               "id":  "cr1_03",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this essential survival phrase and choose its meaning",
+                               "prompt_bg":  "Чуй тази основна фраза за оцеляване и избери значението ѝ",
+                               "audio_text":  "Извините, я не понимаю. Повторите, пожалуйста.",
+                               "options":  [
+                                               "Excuse me, I don\u0027t understand. Please repeat.",
+                                               "Thank you, everything is very clear.",
+                                               "Excuse me, where is the train station?",
+                                               "Please give me the bill."
+                                           ],
+                               "correct_option":  "Excuse me, I don\u0027t understand. Please repeat.",
+                               "essential_note_en":  "«Извини́те, я не понима́ю. Повтори́те, пожа́луйста.» is indispensable in any real Russian conversation.",
+                               "essential_note_bg":  "«Извини́те, я не понима́ю. Повтори́те, пожа́луйста.» е задължителна фраза във всеки реален разговор.",
+                               "related_lesson_id":  "rus07-a1-greetings",
+                               "related_grammar_id":  "verbs-present"
+                           },
+                           {
+                               "id":  "cr1_04",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Сколько это стоит?",
+                               "prompt_stressed":  "Ско́лько э́то сто́ит?",
+                               "prompt_en":  "What are you asking with this phrase?",
+                               "prompt_bg":  "Какво питаш с тази фраза?",
+                               "audio_text":  "Сколько это стоит?",
+                               "options":  [
+                                               "How much does this cost?",
+                                               "What time is it?",
+                                               "Where is this located?",
+                                               "How long does it take?"
+                                           ],
+                               "correct_option":  "How much does this cost?",
+                               "essential_note_en":  "«Ско́лько э́то сто́ит?» is the core shopping question every Russian learner must know automatically.",
+                               "essential_note_bg":  "«Ско́лько э́то сто́ит?» е основният въпрос при пазаруване, който трябва да знаеш автоматично.",
+                               "related_lesson_id":  "rus07-a1-shopping",
+                               "related_grammar_id":  "numerals"
+                           },
+                           {
+                               "id":  "cr1_05",
+                               "kind":  "WORD",
+                               "prompt_ru":  "ресторан",
+                               "prompt_stressed":  "рестора́н",
+                               "prompt_en":  "Cyrillic false-friend check: how does «рестора́н» read and what does it mean?",
+                               "prompt_bg":  "Проверка на кирилицата: какво означава «рестора́н»?",
+                               "audio_text":  "ресторан",
+                               "options":  [
+                                               "restaurant (restoran)",
+                                               "passport (pasport)",
+                                               "pharmacy (apteka)",
+                                               "ticket (bilet)"
+                                           ],
+                               "correct_option":  "restaurant (restoran)",
+                               "essential_note_en":  "Watch Cyrillic look-alikes: Р = R, С = S, Н = N — so «рестора́н» is pronounced \u0027restoran\u0027.",
+                               "essential_note_bg":  "Внимавай с буквите: Р = R, С = S, Н = N — «рестора́н» се чете \u0027ресторан\u0027.",
+                               "related_lesson_id":  "rus07-a1-food",
+                               "related_grammar_id":  "alphabet"
+                           },
+                           {
+                               "id":  "cr1_06",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Это ___ сумка, а это ___ ключ.",
+                               "prompt_stressed":  "Э́то ___ су́мка, а э́то ___ клю́ч.",
+                               "prompt_en":  "Match possessive pronouns to feminine (су́мка) and masculine (ключ) nouns",
+                               "prompt_bg":  "Съгласувай притежателните местоимения с женски (су́мка) и мъжки род (ключ)",
+                               "audio_text":  "Это моя сумка, а это мой ключ.",
+                               "options":  [
+                                               "моя́ / мой",
+                                               "мой / моя́",
+                                               "моё / мои́",
+                                               "моя́ / моё"
+                                           ],
+                               "correct_option":  "моя́ / мой",
+                               "essential_note_en":  "Nouns ending in -а/-я are typically feminine (моя́ су́мка); consonant endings are masculine (мой ключ).",
+                               "essential_note_bg":  "Съществителните на -а/-я обикновено са женски род (моя́ су́мка), а на съгласна — мъжки (мой ключ).",
+                               "related_lesson_id":  "rus07-a1-people",
+                               "related_grammar_id":  "gender"
+                           },
+                           {
+                               "id":  "cr1_07",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Где находится метро?",
+                               "prompt_stressed":  "Где нахо́дится метро́?",
+                               "prompt_en":  "Choose the accurate translation",
+                               "prompt_bg":  "Избери точния превод",
+                               "audio_text":  "Где находится метро?",
+                               "options":  [
+                                               "Where is the metro located?",
+                                               "When does the metro close?",
+                                               "How much is a metro ticket?",
+                                               "Is the metro fast?"
+                                           ],
+                               "correct_option":  "Where is the metro located?",
+                               "essential_note_en":  "«Где нахо́дится…?» works for finding any place: metro, hotel, bank, hospital, or museum.",
+                               "essential_note_bg":  "«Где нахо́дится…?» служи за намиране на всяко място: метро, хотел, банка, аптека.",
+                               "related_lesson_id":  "rus07-a1-travel",
+                               "related_grammar_id":  "word-order"
+                           },
+                           {
+                               "id":  "cr1_08",
+                               "kind":  "WORD",
+                               "prompt_ru":  "налево · прямо · направо",
+                               "prompt_stressed":  "нале́во · пря́мо · напра́во",
+                               "prompt_en":  "Essential street directions in order",
+                               "prompt_bg":  "Основни посоки на движение по ред",
+                               "audio_text":  "налево, прямо, направо",
+                               "options":  [
+                                               "left · straight · right",
+                                               "right · back · left",
+                                               "up · straight · down",
+                                               "near · far · here"
+                                           ],
+                               "correct_option":  "left · straight · right",
+                               "essential_note_en":  "«Нале́во» (left), «пря́мо» (straight), «напра́во» (right) — essential for understanding directions immediately.",
+                               "essential_note_bg":  "«Нале́во» (наляво), «пря́мо» (направо/право), «напра́во» (надясно) — задължителни за ориентация.",
+                               "related_lesson_id":  "rus07-a1-travel",
+                               "related_grammar_id":  "word-order"
+                           },
+                           {
+                               "id":  "cr1_09",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Я немного ___ по-русски.",
+                               "prompt_stressed":  "Я немно́го ___ по-ру́сски.",
+                               "prompt_en":  "Choose the correct 1st-person present form of «говори́ть»",
+                               "prompt_bg":  "Избери правилната форма за 1 л. ед.ч. на «говори́ть»",
+                               "audio_text":  "Я немного говорю по-русски.",
+                               "options":  [
+                                               "говорю́",
+                                               "говори́шь",
+                                               "говори́т",
+                                               "говори́ть"
+                                           ],
+                               "correct_option":  "говорю́",
+                               "essential_note_en":  "«Я говорю́ по-ру́сски» (I speak Russian) is a core survival sentence and models -ить conjugation.",
+                               "essential_note_bg":  "«Я говорю́ по-ру́сски» е основно изречение и показва спрежението на глаголите на -ить.",
+                               "related_lesson_id":  "rus07-a1-greetings",
+                               "related_grammar_id":  "verbs-present"
+                           },
+                           {
+                               "id":  "cr1_10",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this everyday time question",
+                               "prompt_bg":  "Чуй този ежедневен въпрос за часа",
+                               "audio_text":  "Скажите, пожалуйста, который сейчас час?",
+                               "options":  [
+                                               "Could you tell me what time it is now?",
+                                               "What day of the week is it today?",
+                                               "When does the lesson start?",
+                                               "How old are you?"
+                                           ],
+                               "correct_option":  "Could you tell me what time it is now?",
+                               "essential_note_en":  "«Кото́рый сейча́с час?» (or «Ско́лько сейча́с вре́мени?») is how Russians ask the time.",
+                               "essential_note_bg":  "«Кото́рый сейча́с час?» (или «Ско́лько сейча́с вре́мени?») е стандартният въпрос за часа.",
+                               "related_lesson_id":  "rus07-a1-numbers-time",
+                               "related_grammar_id":  "numerals"
+                           },
+                           {
+                               "id":  "cr1_11",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Мне, пожалуйста, чашку кофе и счёт.",
+                               "prompt_stressed":  "Мне, пожа́луйста, ча́шку ко́фе и счёт.",
+                               "prompt_en":  "What is the customer asking for?",
+                               "prompt_bg":  "Какво поръчва клиентът?",
+                               "audio_text":  "Мне, пожалуйста, чашку кофе и счёт.",
+                               "options":  [
+                                               "A cup of coffee and the bill, please.",
+                                               "A glass of water and the menu, please.",
+                                               "Two teas without sugar, please.",
+                                               "Breakfast and a spoon, please."
+                                           ],
+                               "correct_option":  "A cup of coffee and the bill, please.",
+                               "essential_note_en":  "«Мне, пожа́луйста…» + «счёт» (the bill) is the most natural way to order and pay in Russian cafés.",
+                               "essential_note_bg":  "«Мне, пожа́луйста…» + «счёт» (сметката) е най-естественият начин да поръчаш и платиш.",
+                               "related_lesson_id":  "rus07-a1-food",
+                               "related_grammar_id":  "case-nominative"
+                           },
+                           {
+                               "id":  "cr1_12",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Одна книга, две ___, пять книг.",
+                               "prompt_stressed":  "Одна́ кни́га, две ___, пять книг.",
+                               "prompt_en":  "Count 1–2–5 correctly in Russian",
+                               "prompt_bg":  "Преброй правилно 1–2–5 на руски",
+                               "audio_text":  "Одна книга, две книги, пять книг.",
+                               "options":  [
+                                               "кни́ги",
+                                               "кни́га",
+                                               "кни́гу",
+                                               "книг"
+                                           ],
+                               "correct_option":  "кни́ги",
+                               "essential_note_en":  "Russian counting rule: 1 = Nominative (одна́ кни́га), 2–4 = Genitive singular (две кни́ги), 5+ = Genitive plural (пять книг).",
+                               "essential_note_bg":  "Правило за броене: 1 = именителен, 2–4 = родителен ед.ч. (две кни́ги), 5+ = родителен мн.ч. (пять книг).",
+                               "related_lesson_id":  "rus07-a1-numbers-time",
+                               "related_grammar_id":  "number"
+                           }
+                       ]
+    },
+    {
+        "id":  "crossroad-a2-b1",
+        "order":  2,
+        "from_level":  "A2",
+        "unlocks_level":  "B1",
+        "title":  "Crossroad 2 · Everyday Russian \u0026 Cases",
+        "title_ru":  "Перекрёсток 2: Падежи и повседневная речь A2 → B1",
+        "subtitle_en":  "Prove command of all 6 Russian cases in real sentences, past/future tenses, and basic verb aspect to unlock B1.",
+        "subtitle_bg":  "Докажи владеенето на шестте руски падежа в реални изречения, минало/бъдеще време и вида на глагола, за да отключиш B1.",
+        "pass_threshold_percent":  80,
+        "essentials":  [
+                           "Genitive of absence (нет + Gen)",
+                           "Dative needs \u0026 feelings (мне нужно / нравится)",
+                           "Prepositional location vs. Accusative direction",
+                           "Instrumental case, past tense \u0026 verb aspect"
+                       ],
+        "challenges":  [
+                           {
+                               "id":  "cr2_01",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Извините, у меня сейчас нет ___ (время).",
+                               "prompt_stressed":  "Извини́те, у меня́ сейча́с нет ___ (вре́мя).",
+                               "prompt_en":  "Use Genitive after «нет»",
+                               "prompt_bg":  "Използвай родителен падеж след «нет»",
+                               "audio_text":  "Извините, у меня сейчас нет времени.",
+                               "options":  [
+                                               "вре́мени",
+                                               "вре́мя",
+                                               "вре́менем",
+                                               "вре́менах"
+                                           ],
+                               "correct_option":  "вре́мени",
+                               "essential_note_en":  "«У меня́ нет + Genitive» is one of the highest-frequency Russian structures: вре́мя → вре́мени.",
+                               "essential_note_bg":  "«У меня́ нет + родителен падеж» е една от най-честите руски конструкции: вре́мя → вре́мени.",
+                               "related_lesson_id":  "rus07-a2-routines",
+                               "related_grammar_id":  "case-genitive"
+                           },
+                           {
+                               "id":  "cr2_02",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ нужно купить билет завтра.",
+                               "prompt_stressed":  "___ ну́жно купи́ть биле́т за́втра.",
+                               "prompt_en":  "Choose the Dative subject for expressing need",
+                               "prompt_bg":  "Избери дателен падеж за изразяване на необходимост",
+                               "audio_text":  "Мне нужно купить билет завтра.",
+                               "options":  [
+                                               "Мне",
+                                               "Я",
+                                               "Меня́",
+                                               "Мной"
+                                           ],
+                               "correct_option":  "Мне",
+                               "essential_note_en":  "Necessity and likes take Dative: «Мне ну́жно…» (I need to…), «Мне нра́вится…» (I like…).",
+                               "essential_note_bg":  "За необходимост и харесване се ползва дателен падеж: «Мне ну́жно…», «Мне нра́вится…».",
+                               "related_lesson_id":  "rus07-a2-work",
+                               "related_grammar_id":  "case-dative"
+                           },
+                           {
+                               "id":  "cr2_03",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Она живёт в ___ (Москва), но завтра едет в ___ (Казань).",
+                               "prompt_stressed":  "Она́ живёт в ___ (Москва́), но за́втра е́дет в ___ (Каза́нь).",
+                               "prompt_en":  "Distinguish static location (Prepositional) from destination (Accusative)",
+                               "prompt_bg":  "Различи местоположение (предложен) от посока (винителен)",
+                               "audio_text":  "Она живёт в Москве, но завтра едет в Казань.",
+                               "options":  [
+                                               "Москве́ / Каза́нь",
+                                               "Москву́ / Каза́ни",
+                                               "Москвы́ / Каза́нь",
+                                               "Москве́ / Каза́ни"
+                                           ],
+                               "correct_option":  "Москве́ / Каза́нь",
+                               "essential_note_en":  "Где? (location) → Prepositional (в Москве́). Куда́? (direction) → Accusative (в Каза́нь).",
+                               "essential_note_bg":  "Где? (местоположение) → предложен (в Москве́). Куда́? (посока) → винителен (в Каза́нь).",
+                               "related_lesson_id":  "rus07-a2-home",
+                               "related_grammar_id":  "case-prepositional"
+                           },
+                           {
+                               "id":  "cr2_04",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Я пью чай с ___ (лимон) и иду в кино с ___ (друг).",
+                               "prompt_stressed":  "Я пью чай с ___ (лимо́н) и иду́ в кино́ с ___ (друг).",
+                               "prompt_en":  "Use Instrumental case after «с» (with)",
+                               "prompt_bg":  "Използвай творителен падеж след предлога «с»",
+                               "audio_text":  "Я пью чай с лимоном и иду в кино с другом.",
+                               "options":  [
+                                               "лимо́ном / дру́гом",
+                                               "лимо́на / дру́га",
+                                               "лимо́ну / дру́гу",
+                                               "лимо́не / дру́ге"
+                                           ],
+                               "correct_option":  "лимо́ном / дру́гом",
+                               "essential_note_en":  "Preposition «с» (with) requires Instrumental: masculine nouns take -ом/-ем (с лимо́ном, с дру́гом).",
+                               "essential_note_bg":  "Предлогът «с» изисква творителен падеж: мъжки род приема -ом/-ем (с лимо́ном, с дру́гом).",
+                               "related_lesson_id":  "rus07-a2-routines",
+                               "related_grammar_id":  "case-instrumental"
+                           },
+                           {
+                               "id":  "cr2_05",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this essential health sentence and choose the right meaning",
+                               "prompt_bg":  "Чуй това важно изречение за здраве и избери значението му",
+                               "audio_text":  "У меня болит голова и высокая температура.",
+                               "options":  [
+                                               "I have a headache and a high fever.",
+                                               "My throat hurts and I have a cold.",
+                                               "I need to buy vitamins at the pharmacy.",
+                                               "I feel much better today."
+                                           ],
+                               "correct_option":  "I have a headache and a high fever.",
+                               "essential_note_en":  "Russian expresses pain with «У меня́ боли́т + Nominative» (head, throat, stomach) or «боля́т» for plural.",
+                               "essential_note_bg":  "Болката на руски се изразява с «У меня́ боли́т + именителен» (голова́, го́рло, живо́т).",
+                               "related_lesson_id":  "rus07-a2-health",
+                               "related_grammar_id":  "cases-intro"
+                           },
+                           {
+                               "id":  "cr2_06",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Вчера я долго ___ письмо, и наконец его ___.",
+                               "prompt_stressed":  "Вчера́ я до́лго ___ письмо́, и наконе́ц его́ ___.",
+                               "prompt_en":  "Choose Imperfective (process) then Perfective (completed result)",
+                               "prompt_bg":  "Избери несвършен вид (процес) и после свършен вид (резултат)",
+                               "audio_text":  "Вчера я долго писал письмо, и наконец его написал.",
+                               "options":  [
+                                               "писа́л / написа́л",
+                                               "написа́л / писа́л",
+                                               "пишу́ / напишу́",
+                                               "писа́л / пи́шет"
+                                           ],
+                               "correct_option":  "писа́л / написа́л",
+                               "essential_note_en":  "Process/duration («до́лго») takes Imperfective (писа́л); completed result («наконе́ц») takes Perfective (написа́л).",
+                               "essential_note_bg":  "Продължителният процес («до́лго») е в несвършен вид (писа́л), а завършеният резултат — в свършен (написа́л).",
+                               "related_lesson_id":  "rus07-a2-past",
+                               "related_grammar_id":  "verb-aspect"
+                           },
+                           {
+                               "id":  "cr2_07",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Как добраться до вокзала?",
+                               "prompt_stressed":  "Как добра́ться до вокза́ла?",
+                               "prompt_en":  "What essential question is this?",
+                               "prompt_bg":  "Какъв основен въпрос е това?",
+                               "audio_text":  "Как добраться до вокзала?",
+                               "options":  [
+                                               "How do I get to the train station?",
+                                               "When does the train arrive at the station?",
+                                               "Is the train station open at night?",
+                                               "Where can I buy a ticket at the station?"
+                                           ],
+                               "correct_option":  "How do I get to the train station?",
+                               "essential_note_en":  "«Как добра́ться до + Genitive?» is the idiomatic Russian way to ask \u0027How do I get to…?\u0027",
+                               "essential_note_bg":  "«Как добра́ться до + родителен?» е естественият начин да попиташ «Как да стигна до…?».",
+                               "related_lesson_id":  "rus07-a2-routines",
+                               "related_grammar_id":  "case-genitive"
+                           },
+                           {
+                               "id":  "cr2_08",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Завтра я ___ работать из дома.",
+                               "prompt_stressed":  "За́втра я ___ рабо́тать из до́ма.",
+                               "prompt_en":  "Form the compound Imperfective future tense",
+                               "prompt_bg":  "Образувай бъдеще време на глагол от несвършен вид",
+                               "audio_text":  "Завтра я буду работать из дома.",
+                               "options":  [
+                                               "бу́ду",
+                                               "бу́дет",
+                                               "был",
+                                               "стать"
+                                           ],
+                               "correct_option":  "бу́ду",
+                               "essential_note_en":  "Imperfective future is formed with conjugated «быть» (бу́ду, бу́дешь, бу́дет…) + Imperfective infinitive.",
+                               "essential_note_bg":  "Бъдеще време на несвършен вид се образува с «быть» (бу́ду, бу́дешь…) + инфинитив.",
+                               "related_lesson_id":  "rus07-a2-work",
+                               "related_grammar_id":  "verbs-future"
+                           },
+                           {
+                               "id":  "cr2_09",
+                               "kind":  "WORD",
+                               "prompt_ru":  "никогда · нигде · никто",
+                               "prompt_stressed":  "никогда́ · нигде́ · никто́",
+                               "prompt_en":  "Essential Russian negative words in order",
+                               "prompt_bg":  "Основни отрицателни думи по ред",
+                               "audio_text":  "никогда, нигде, никто",
+                               "options":  [
+                                               "never · nowhere · nobody",
+                                               "always · everywhere · everyone",
+                                               "sometimes · somewhere · someone",
+                                               "nothing · nowhere · never"
+                                           ],
+                               "correct_option":  "never · nowhere · nobody",
+                               "essential_note_en":  "Russian uses double negation: «Никто́ ничего́ не зна́ет» (Nobody knows anything) — always keep «не» before the verb!",
+                               "essential_note_bg":  "Руският използва двойно отрицание: «Никто́ ничего́ не зна́ет» — «не» пред глагола е задължително!",
+                               "related_lesson_id":  "rus07-a2-past",
+                               "related_grammar_id":  "negation"
+                           },
+                           {
+                               "id":  "cr2_10",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Сегодня теплее? Нет, вчера было ___ (холодный), чем сегодня.",
+                               "prompt_stressed":  "Сего́дня тепле́е? Нет, вчера́ бы́ло ___ (холо́дный), чем сего́дня.",
+                               "prompt_en":  "Choose the short comparative form of «холо́дный»",
+                               "prompt_bg":  "Избери сравнителната степен на «холо́дный»",
+                               "audio_text":  "Вчера было холоднее, чем сегодня.",
+                               "options":  [
+                                               "холодне́е",
+                                               "холо́днее",
+                                               "хо́лодно",
+                                               "са́мый холо́дный"
+                                           ],
+                               "correct_option":  "холодне́е",
+                               "essential_note_en":  "Short comparatives end in -ее (тепле́е, холодне́е, быстре́е) and pair with «чем» (than).",
+                               "essential_note_bg":  "Сравнителната степен на -ее (тепле́е, холодне́е) се комбинира с «чем» (отколкото).",
+                               "related_lesson_id":  "rus07-a2-weather",
+                               "related_grammar_id":  "comparison"
+                           },
+                           {
+                               "id":  "cr2_11",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this everyday sentence about past plans",
+                               "prompt_bg":  "Чуй това ежедневно изречение за минали събития",
+                               "audio_text":  "На прошлых выходных мы ездили за город.",
+                               "options":  [
+                                               "Last weekend we went out of town.",
+                                               "Next weekend we will stay in the city.",
+                                               "Every weekend we walk in the park.",
+                                               "Yesterday we worked in the office."
+                                           ],
+                               "correct_option":  "Last weekend we went out of town.",
+                               "essential_note_en":  "«На про́шлых выходны́х» (last weekend) + «е́здили за́ город» (went out of town by transport) is classic everyday A2 Russian.",
+                               "essential_note_bg":  "«На про́шлых выходны́х» (миналата седмица/уикенд) + «е́здили за́ город» е класическа ежедневна реч.",
+                               "related_lesson_id":  "rus07-a2-past",
+                               "related_grammar_id":  "verbs-past"
+                           },
+                           {
+                               "id":  "cr2_12",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Вчера вечером она ___ дома и смотрела фильм.",
+                               "prompt_stressed":  "Вчера́ ве́чером она́ ___ до́ма и смотре́ла фильм.",
+                               "prompt_en":  "Match past tense verb gender to feminine «она́»",
+                               "prompt_bg":  "Съгласувай миналото време по женски род с «она́»",
+                               "audio_text":  "Вчера вечером она была дома и смотрела фильм.",
+                               "options":  [
+                                               "была́",
+                                               "был",
+                                               "бы́ло",
+                                               "бы́ли"
+                                           ],
+                               "correct_option":  "была́",
+                               "essential_note_en":  "Russian past tense agrees in gender/number, not person: он был, она́ была́, оно́ бы́ло, они́ бы́ли.",
+                               "essential_note_bg":  "Миналото време на руски се съгласува по род и число: он был, она́ была́, оно́ бы́ло, они́ бы́ли.",
+                               "related_lesson_id":  "rus07-a2-home",
+                               "related_grammar_id":  "verbs-past"
+                           }
+                       ]
+    },
+    {
+        "id":  "crossroad-b1-b2",
+        "order":  3,
+        "from_level":  "B1",
+        "unlocks_level":  "B2",
+        "title":  "Crossroad 3 · Independent Speaker Gate",
+        "title_ru":  "Перекрёсток 3: Уверенная речь B1 → B2",
+        "subtitle_en":  "Prove mastery of verbs of motion, conditionals (если бы / чтобы), relative clauses (который), and opinion connectors to unlock B2.",
+        "subtitle_bg":  "Докажи владеене на глаголите за движение, условното наклонение (если бы / чтобы), «который» и изрази за мнение, за да отключиш B2.",
+        "pass_threshold_percent":  80,
+        "essentials":  [
+                           "Verbs of motion (идти/ходить, ехать/ездить)",
+                           "Conditionals (если бы) \u0026 subjunctive (чтобы)",
+                           "Relative clauses with «который» in any case",
+                           "Debate connectors, reflexives \u0026 polite imperatives"
+                       ],
+        "challenges":  [
+                           {
+                               "id":  "cr3_01",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Обычно я ___ на работу пешком, но прямо сейчас я ___ на встречу.",
+                               "prompt_stressed":  "Обы́чно я ___ на рабо́ту пешко́м, но пря́мо сейча́с я ___ на встре́чу.",
+                               "prompt_en":  "Contrast habitual vs. right-now unidirectional motion",
+                               "prompt_bg":  "Различи обичайно от еднопосочно движение в момента",
+                               "audio_text":  "Обычно я хожу на работу пешком, но прямо сейчас я иду на встречу.",
+                               "options":  [
+                                               "хожу́ / иду́",
+                                               "иду́ / хожу́",
+                                               "е́зжу / е́ду",
+                                               "ходи́л / пошёл"
+                                           ],
+                               "correct_option":  "хожу́ / иду́",
+                               "essential_note_en":  "Habitual/round-trip on foot = ходи́ть (хожу́); single direction right now = идти́ (иду́).",
+                               "essential_note_bg":  "Обичайно/двупосочно движение пеша = ходи́ть (хожу́); еднопосочно в момента = идти́ (иду́).",
+                               "related_lesson_id":  "rus07-b1-motion",
+                               "related_grammar_id":  "verbs-of-motion"
+                           },
+                           {
+                               "id":  "cr3_02",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Если бы у меня ___ больше времени, я бы выучил ещё один язык.",
+                               "prompt_stressed":  "Е́сли бы у меня́ ___ бо́льше вре́мени, я бы вы́учил ещё оди́н язы́к.",
+                               "prompt_en":  "Build an unreal conditional with «е́сли бы»",
+                               "prompt_bg":  "Образувай условно наклонение с «е́сли бы»",
+                               "audio_text":  "Если бы у меня было больше времени, я бы выучил ещё один язык.",
+                               "options":  [
+                                               "бы́ло",
+                                               "есть",
+                                               "бу́дет",
+                                               "быть"
+                                           ],
+                               "correct_option":  "бы́ло",
+                               "essential_note_en":  "Hypothetical conditionals always pair «бы» with the past-tense form: «Е́сли бы у меня́ бы́ло…».",
+                               "essential_note_bg":  "Условното наклонение винаги съчетава частицата «бы» с минало време: «Е́сли бы у меня́ бы́ло…».",
+                               "related_lesson_id":  "rus07-b1-plans",
+                               "related_grammar_id":  "conditionals-by"
+                           },
+                           {
+                               "id":  "cr3_03",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Я хочу, чтобы ты ___ мне правду.",
+                               "prompt_stressed":  "Я хочу́, что́бы ты ___ мне пра́вду.",
+                               "prompt_en":  "Use the required verb form after «что́бы» with two different subjects",
+                               "prompt_bg":  "Избери правилната форма след «что́бы» при два различни подлога",
+                               "audio_text":  "Я хочу, чтобы ты сказал мне правду.",
+                               "options":  [
+                                               "сказа́л",
+                                               "ска́жешь",
+                                               "сказа́ть",
+                                               "говори́шь"
+                                           ],
+                               "correct_option":  "сказа́л",
+                               "essential_note_en":  "When subject A wants subject B to do something, «что́бы» ALWAYS triggers the past-tense form (сказа́л).",
+                               "essential_note_bg":  "Когато подлог А иска от подлог Б да направи нещо, след «что́бы» винаги стои минало време (сказа́л).",
+                               "related_lesson_id":  "rus07-b1-relationships",
+                               "related_grammar_id":  "conditionals-by"
+                           },
+                           {
+                               "id":  "cr3_04",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Это фильм, о ___ все сейчас говорят.",
+                               "prompt_stressed":  "Э́то фильм, о ___ все сейча́с говоря́т.",
+                               "prompt_en":  "Decline «кото́рый» (masculine + Prepositional after «о»)",
+                               "prompt_bg":  "Склони «кото́рый» (мъжки род + предложен падеж след «о»)",
+                               "audio_text":  "Это фильм, о котором все сейчас говорят.",
+                               "options":  [
+                                               "кото́ром",
+                                               "кото́рый",
+                                               "кото́рого",
+                                               "кото́рой"
+                                           ],
+                               "correct_option":  "кото́ром",
+                               "essential_note_en":  "«Кото́рый» takes gender/number from its noun (фильм → masc. sg.) and case from its role in the clause (о + Prep → кото́ром).",
+                               "essential_note_bg":  "«Кото́рый» взима род/число от съществителното (фильм) и падеж от подчиненото изречение (о кото́ром).",
+                               "related_lesson_id":  "rus07-b1-culture",
+                               "related_grammar_id":  "relative-kotoryy"
+                           },
+                           {
+                               "id":  "cr3_05",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "С одной стороны… но с другой стороны…",
+                               "prompt_stressed":  "С одно́й стороны́… но с друго́й стороны́…",
+                               "prompt_en":  "What discourse function does this essential B1 pair perform?",
+                               "prompt_bg":  "Каква роля изпълнява тази важна B1 двойка изрази?",
+                               "audio_text":  "С одной стороны, но с другой стороны.",
+                               "options":  [
+                                               "On the one hand… on the other hand…",
+                                               "First of all… and finally…",
+                                               "Not only… but also…",
+                                               "As soon as… immediately…"
+                                           ],
+                               "correct_option":  "On the one hand… on the other hand…",
+                               "essential_note_en":  "Essential for expressing balanced opinions in Russian conversation and ТРКИ-1 speaking tasks.",
+                               "essential_note_bg":  "Задължителна конструкция за балансирано изразяване на мнение в разговори и изпити.",
+                               "related_lesson_id":  "rus07-b1-opinions",
+                               "related_grammar_id":  "word-order"
+                           },
+                           {
+                               "id":  "cr3_06",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ на плохую погоду, мы не отменили поездку.",
+                               "prompt_stressed":  "___ на плоху́ю пого́ду, мы не отмени́ли пое́здку.",
+                               "prompt_en":  "Choose the essential concession preposition (\u0027despite\u0027)",
+                               "prompt_bg":  "Избери правилния предлог за отстъпка («въпреки»)",
+                               "audio_text":  "Несмотря на плохую погоду, мы не отменили поездку.",
+                               "options":  [
+                                               "Несмотря́",
+                                               "Потому́",
+                                               "Благодаря́",
+                                               "Поэ́тому"
+                                           ],
+                               "correct_option":  "Несмотря́",
+                               "essential_note_en":  "«Несмотря́ на + Accusative» (despite) and «несмотря́ на то, что…» (even though) are indispensable B1 connectors.",
+                               "essential_note_bg":  "«Несмотря́ на + винителен» (въпреки) и «несмотря́ на то, что…» са ключови B1 съюзи.",
+                               "related_lesson_id":  "rus07-b1-opinions",
+                               "related_grammar_id":  "case-accusative"
+                           },
+                           {
+                               "id":  "cr3_07",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this core conversational sentence",
+                               "prompt_bg":  "Чуй това ключово разговорно изречение",
+                               "audio_text":  "Дело в том, что у меня изменились планы.",
+                               "options":  [
+                                               "The thing is, my plans have changed.",
+                                               "The problem is, I forgot my password.",
+                                               "In fact, everything went according to plan.",
+                                               "It seems to me that we are already late."
+                                           ],
+                               "correct_option":  "The thing is, my plans have changed.",
+                               "essential_note_en":  "«Де́ло в том, что…» (The thing is that…) is one of the most natural ways Russians introduce an explanation.",
+                               "essential_note_bg":  "«Де́ло в том, что…» (Работата е там, че…) е най-естественият начин за въвеждане на обяснение.",
+                               "related_lesson_id":  "rus07-b1-plans",
+                               "related_grammar_id":  "word-order"
+                           },
+                           {
+                               "id":  "cr3_08",
+                               "kind":  "WORD",
+                               "prompt_ru":  "заниматься спортом",
+                               "prompt_stressed":  "занима́ться спо́ртом",
+                               "prompt_en":  "What does this essential reflexive verb + Instrumental phrase mean?",
+                               "prompt_bg":  "Какво означава този възвратен глагол + творителен падеж?",
+                               "audio_text":  "заниматься спортом",
+                               "options":  [
+                                               "to do sports / work out",
+                                               "to watch sports on TV",
+                                               "to give up sports",
+                                               "to talk about sports"
+                                           ],
+                               "correct_option":  "to do sports / work out",
+                               "essential_note_en":  "«Занима́ться + Instrumental» (спо́ртом, му́зыкой, ру́сским языко́м) is a core reflexive verb every B1 speaker needs.",
+                               "essential_note_bg":  "«Занима́ться + творителен падеж» (спо́ртом, ру́сским языко́м) е основен възвратен глагол за B1.",
+                               "related_lesson_id":  "rus07-b1-relationships",
+                               "related_grammar_id":  "reflexive-verbs"
+                           },
+                           {
+                               "id":  "cr3_09",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Пожалуйста, не ___ об этой встрече!",
+                               "prompt_stressed":  "Пожа́луйста, не ___ об э́той встре́че!",
+                               "prompt_en":  "Choose the polite plural/formal imperative (\u0027don\u0027t forget\u0027)",
+                               "prompt_bg":  "Избери учтивата повелителна форма («не забравяйте»)",
+                               "audio_text":  "Пожалуйста, не забудьте об этой встрече!",
+                               "options":  [
+                                               "забу́дьте",
+                                               "забы́ли",
+                                               "забу́дете",
+                                               "забыва́ть"
+                                           ],
+                               "correct_option":  "забу́дьте",
+                               "essential_note_en":  "Polite imperative adds -те: «скажи́те», «покажи́те», «не забу́дьте». Negative warning uses Perfective here.",
+                               "essential_note_bg":  "Учтивата повелителна форма добавя -те: «скажи́те», «покажи́те», «не забу́дьте».",
+                               "related_lesson_id":  "rus07-b1-tech",
+                               "related_grammar_id":  "imperative"
+                           },
+                           {
+                               "id":  "cr3_10",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Поезд ___ в Москву через два часа.",
+                               "prompt_stressed":  "По́езд ___ в Москву́ че́рез два часа́.",
+                               "prompt_en":  "Choose the prefixed motion verb meaning \u0027arrives (by transport)\u0027",
+                               "prompt_bg":  "Избери глагола за движение с представка за «пристига (с транспорт)»",
+                               "audio_text":  "Поезд приезжает в Москву через два часа.",
+                               "options":  [
+                                               "приезжа́ет",
+                                               "уезжа́ет",
+                                               "перехо́дит",
+                                               "выхо́дит"
+                                           ],
+                               "correct_option":  "приезжа́ет",
+                               "essential_note_en":  "Motion prefixes are essential in Russian: при- = arrive (приезжа́ет), у- = leave (уезжа́ет), вы- = exit, пере- = cross.",
+                               "essential_note_bg":  "Представките за движение са ключови: при- = пристигам, у- = заминавам, вы- = излизам, пере- = пресичам.",
+                               "related_lesson_id":  "rus07-b1-motion",
+                               "related_grammar_id":  "verbs-of-motion"
+                           },
+                           {
+                               "id":  "cr3_11",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "По моему мнению, это лучшее решение.",
+                               "prompt_stressed":  "По моему́ мне́нию, э́то лу́чшее реше́ние.",
+                               "prompt_en":  "Translate this essential opinion opener",
+                               "prompt_bg":  "Преведи този основен израз за изказване на мнение",
+                               "audio_text":  "По моему мнению, это лучшее решение.",
+                               "options":  [
+                                               "In my opinion, this is the best decision.",
+                                               "As far as I remember, that was a mistake.",
+                                               "To my surprise, nobody agreed with us.",
+                                               "In other words, there is no solution."
+                                           ],
+                               "correct_option":  "In my opinion, this is the best decision.",
+                               "essential_note_en":  "«По моему́ мне́нию» (or «По-мо́ему») + Dative lets you state any viewpoint cleanly and idiomatically.",
+                               "essential_note_bg":  "«По моему́ мне́нию» (или «По-мо́ему») е стандартният начин да изразиш позиция.",
+                               "related_lesson_id":  "rus07-b1-opinions",
+                               "related_grammar_id":  "case-dative"
+                           },
+                           {
+                               "id":  "cr3_12",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this everyday digital-life sentence",
+                               "prompt_bg":  "Чуй това съвременно изречение за технологиите",
+                               "audio_text":  "Я отправил тебе ссылку, проверь сообщения.",
+                               "options":  [
+                                               "I sent you the link, check your messages.",
+                                               "I deleted the file, send it to me again.",
+                                               "My phone battery died during the call.",
+                                               "Can you share the Wi-Fi password?"
+                                           ],
+                               "correct_option":  "I sent you the link, check your messages.",
+                               "essential_note_en":  "«Отпра́вить ссы́лку» (send a link) and «прове́рить сообще́ния» (check messages) are daily modern Russian essentials.",
+                               "essential_note_bg":  "«Отпра́вить ссы́лку» (изпратя линк) и «прове́рить сообще́ния» са част от ежедневния модерен руски.",
+                               "related_lesson_id":  "rus07-b1-tech",
+                               "related_grammar_id":  "imperative"
+                           }
+                       ]
+    },
+    {
+        "id":  "crossroad-b2-c1",
+        "order":  4,
+        "from_level":  "B2",
+        "unlocks_level":  "C1",
+        "title":  "Crossroad 4 · Fluency, Nuance \u0026 Idioms",
+        "title_ru":  "Перекрёсток 4: Беглость и нюансы B2 → C1",
+        "subtitle_en":  "Prove command of participles, verbal adverbs (деепричастия), impersonal dative constructions, hedging, and core Russian idioms to unlock C1.",
+        "subtitle_bg":  "Докажи владеене на причастия, деепричастия, безлични конструкции и основни руски идиоми, за да отключиш C1.",
+        "pass_threshold_percent":  80,
+        "essentials":  [
+                           "Verbal adverbs (деепричастия) \u0026 participles",
+                           "Impersonal dative (пришлось, удалось, кажется)",
+                           "Core everyday Russian idioms",
+                           "Business negotiation \u0026 nuanced hedging"
+                       ],
+        "challenges":  [
+                           {
+                               "id":  "cr4_01",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ переговоры, стороны подписали контракт.",
+                               "prompt_stressed":  "___ перегово́ры, сто́роны подписа́ли контра́кт.",
+                               "prompt_en":  "Choose the perfective verbal adverb (\u0027having completed\u0027)",
+                               "prompt_bg":  "Избери деепричастието от свършен вид («след като приключиха»)",
+                               "audio_text":  "Завершив переговоры, стороны подписали контракт.",
+                               "options":  [
+                                               "Заверши́в",
+                                               "Заверша́я",
+                                               "Завершённый",
+                                               "Заверши́ть"
+                                           ],
+                               "correct_option":  "Заверши́в",
+                               "essential_note_en":  "A completed action preceding the main verb uses a perfective verbal adverb (-в/-вши): «Заверши́в перегово́ры…».",
+                               "essential_note_bg":  "Завършено предходно действие изисква деепричастие от свършен вид на -в: «Заверши́в перегово́ры…».",
+                               "related_lesson_id":  "rus07-b2-business",
+                               "related_grammar_id":  "gerunds-deeprichastie"
+                           },
+                           {
+                               "id":  "cr4_02",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Нам ___ отложить запуск проекта на две недели.",
+                               "prompt_stressed":  "Нам ___ отложи́ть за́пуск прое́кта на две неде́ли.",
+                               "prompt_en":  "Choose the impersonal past verb meaning \u0027we had to\u0027",
+                               "prompt_bg":  "Избери безличния глагол в минало време със значение «наложи ни се»",
+                               "audio_text":  "Нам пришлось отложить запуск проекта на две недели.",
+                               "options":  [
+                                               "пришло́сь",
+                                               "пришёл",
+                                               "пришли́",
+                                               "прихо́дится"
+                                           ],
+                               "correct_option":  "пришло́сь",
+                               "essential_note_en":  "Impersonal dative verbs («пришло́сь», «удало́сь») always stay neuter singular in the past regardless of «нам».",
+                               "essential_note_bg":  "Безличните глаголи с дателен падеж («пришло́сь», «удало́сь») винаги са в среден род ед.ч. в минало време.",
+                               "related_lesson_id":  "rus07-b2-business",
+                               "related_grammar_id":  "impersonal-constructions"
+                           },
+                           {
+                               "id":  "cr4_03",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Что вы имеете в виду?",
+                               "prompt_stressed":  "Что вы име́ете в виду́?",
+                               "prompt_en":  "What does this indispensable Russian idiom mean?",
+                               "prompt_bg":  "Какво означава този незаменим руски идиом?",
+                               "audio_text":  "Что вы имеете в виду?",
+                               "options":  [
+                                               "What do you mean?",
+                                               "What are you looking at?",
+                                               "What do you remember?",
+                                               "What did you decide?"
+                                           ],
+                               "correct_option":  "What do you mean?",
+                               "essential_note_en":  "«Име́ть в виду́» (to mean / to keep in mind) is used constantly by native speakers in every register.",
+                               "essential_note_bg":  "«Име́ть в виду́» (имам предвид) се използва непрекъснато от носителите на езика.",
+                               "related_lesson_id":  "rus07-b2-idioms",
+                               "related_grammar_id":  "case-prepositional"
+                           },
+                           {
+                               "id":  "cr4_04",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Предложение уже ___ советом директоров.",
+                               "prompt_stressed":  "Предложе́ние уже́ ___ сове́том директоро́в.",
+                               "prompt_en":  "Choose the short past passive participle agreeing with neuter «предложе́ние»",
+                               "prompt_bg":  "Избери краткото страдателно причастие в среден род за «предложе́ние»",
+                               "audio_text":  "Предложение уже одобрено советом директоров.",
+                               "options":  [
+                                               "одо́брено",
+                                               "одо́брен",
+                                               "одо́брена",
+                                               "одо́брив"
+                                           ],
+                               "correct_option":  "одо́брено",
+                               "essential_note_en":  "Short passive participles carry the passive voice in Russian: утверждён (m), утверждена́ (f), одо́брено (n), при́няты (pl).",
+                               "essential_note_bg":  "Кратките страдателни причастия изразяват страдателен залог: одо́брен (м), одо́брена (ж), одо́брено (ср).",
+                               "related_lesson_id":  "rus07-b2-business",
+                               "related_grammar_id":  "participles-passive"
+                           },
+                           {
+                               "id":  "cr4_05",
+                               "kind":  "WORD",
+                               "prompt_ru":  "само собой разумеется",
+                               "prompt_stressed":  "само́ собо́й разуме́ется",
+                               "prompt_en":  "Choose the exact idiomatic meaning",
+                               "prompt_bg":  "Избери точното идиоматично значение",
+                               "audio_text":  "само собой разумеется",
+                               "options":  [
+                                               "it goes without saying",
+                                               "it is completely out of the question",
+                                               "at first glance",
+                                               "to make a long story short"
+                                           ],
+                               "correct_option":  "it goes without saying",
+                               "essential_note_en":  "«Само́ собо́й разуме́ется» is a hallmark B2 expression for confirming something obvious in speech or writing.",
+                               "essential_note_bg":  "«Само́ собо́й разуме́ется» (разбира се от само себе си) е типичен B2 израз в устната и писмената реч.",
+                               "related_lesson_id":  "rus07-b2-idioms",
+                               "related_grammar_id":  "reflexive-verbs"
+                           },
+                           {
+                               "id":  "cr4_06",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this nuanced hedging sentence",
+                               "prompt_bg":  "Чуй това нюансирано изречение с уточнение",
+                               "audio_text":  "По большому счёту, вы правы, но есть важный нюанс.",
+                               "options":  [
+                                               "By and large, you are right, but there is an important nuance.",
+                                               "Unfortunately, you are completely wrong about the numbers.",
+                                               "At the end of the day, nobody cares about the details.",
+                                               "Strictly speaking, we have already closed the account."
+                                           ],
+                               "correct_option":  "By and large, you are right, but there is an important nuance.",
+                               "essential_note_en":  "«По большо́му счёту» (by and large / fundamentally) is a staple B2–C1 discourse softener.",
+                               "essential_note_bg":  "«По большо́му счёту» (в крайна сметка / в общи линии) е основен израз за нюансиране.",
+                               "related_lesson_id":  "rus07-b2-nuance",
+                               "related_grammar_id":  "discourse-markers"
+                           },
+                           {
+                               "id":  "cr4_07",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Учёные, ___ это исследование, получили премию.",
+                               "prompt_stressed":  "Учёные, ___ э́то иссле́дование, получи́ли пре́мию.",
+                               "prompt_en":  "Choose the past active participle (\u0027who conducted\u0027)",
+                               "prompt_bg":  "Избери миналото деятелно причастие («провели»)",
+                               "audio_text":  "Учёные, проведшие это исследование, получили премию.",
+                               "options":  [
+                                               "прове́дшие",
+                                               "проведённые",
+                                               "проведя́",
+                                               "прово́дя"
+                                           ],
+                               "correct_option":  "прове́дшие",
+                               "essential_note_en":  "Active participles (-вш-/-ш-) replace «кото́рые + verb» in formal, media, and academic Russian.",
+                               "essential_note_bg":  "Деятелните причастия (-вш-/-ш-) заменят «кото́рые + глагол» в публицистичния и научния стил.",
+                               "related_lesson_id":  "rus07-b2-science",
+                               "related_grammar_id":  "participles-active"
+                           },
+                           {
+                               "id":  "cr4_08",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "во что бы то ни стало",
+                               "prompt_stressed":  "во что́ бы то ни ста́ло",
+                               "prompt_en":  "What does this high-frequency Russian idiom mean?",
+                               "prompt_bg":  "Какво означава този често срещан руски идиом?",
+                               "audio_text":  "во что бы то ни стало",
+                               "options":  [
+                                               "at all costs / no matter what",
+                                               "whatever happens next",
+                                               "all of a sudden",
+                                               "just in case"
+                                           ],
+                               "correct_option":  "at all costs / no matter what",
+                               "essential_note_en":  "«Во что́ бы то ни ста́ло» (at all costs) is an essential fixed construction using the particle «ни».",
+                               "essential_note_bg":  "«Во что́ бы то ни ста́ло» (на всяка цена) е устойчив израз с частицата «ни».",
+                               "related_lesson_id":  "rus07-b2-idioms",
+                               "related_grammar_id":  "negation"
+                           },
+                           {
+                               "id":  "cr4_09",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Ему ___ решить задачу за пять минут.",
+                               "prompt_stressed":  "Ему́ ___ реши́ть зада́чу за пять мину́т.",
+                               "prompt_en":  "Choose the impersonal verb meaning \u0027he managed / succeeded\u0027",
+                               "prompt_bg":  "Избери безличния глагол със значение «успя»",
+                               "audio_text":  "Ему удалось решить задачу за пять минут.",
+                               "options":  [
+                                               "удало́сь",
+                                               "успе́л",
+                                               "уда́лся",
+                                               "уда́чный"
+                                           ],
+                               "correct_option":  "удало́сь",
+                               "essential_note_en":  "«Кому́-то удало́сь + infinitive» (someone managed to…) takes a Dative subject — a signature B2 structure.",
+                               "essential_note_bg":  "«Кому́-то удало́сь + инфинитив» (някой успя да…) изисква дателен падеж.",
+                               "related_lesson_id":  "rus07-b2-storytelling",
+                               "related_grammar_id":  "impersonal-constructions"
+                           },
+                           {
+                               "id":  "cr4_10",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "— Кто открывал окно? В комнате холодно!",
+                               "prompt_stressed":  "— Кто открыва́л окно́? В ко́мнате хо́лодно!",
+                               "prompt_en":  "The window is now closed again. Why is Imperfective «открыва́л» used here?",
+                               "prompt_bg":  "Прозорецът вече е затворен. Защо тук е използван несвършеният вид «открыва́л»?",
+                               "audio_text":  "Кто открывал окно? В комнате холодно!",
+                               "options":  [
+                                               "Annulled result: it was opened and later closed again",
+                                               "It is still wide open right now",
+                                               "Someone opens it every single morning",
+                                               "It is a polite request to open it"
+                                           ],
+                               "correct_option":  "Annulled result: it was opened and later closed again",
+                               "essential_note_en":  "Advanced aspect rule: Perfective («Кто откры́л окно́?») implies the window is STILL open; Imperfective («Кто открыва́л окно́?») implies the result was reversed!",
+                               "essential_note_bg":  "Тънкост на вида: свършен вид («Кто откры́л?») значи прозорецът още е отворен; несвършен («Кто открыва́л?») значи е бил отворен и после затворен.",
+                               "related_lesson_id":  "rus07-b2-nuance",
+                               "related_grammar_id":  "aspect-advanced"
+                           },
+                           {
+                               "id":  "cr4_11",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "В конечном счёте, всё зависит от качества.",
+                               "prompt_stressed":  "В коне́чном счёте, всё зави́сит от ка́чества.",
+                               "prompt_en":  "Choose the accurate translation",
+                               "prompt_bg":  "Избери точния превод",
+                               "audio_text":  "В конечном счёте, всё зависит от качества.",
+                               "options":  [
+                                               "Ultimately, everything depends on quality.",
+                                               "In the final bill, quality is not included.",
+                                               "At first sight, everything looks high-quality.",
+                                               "As a rule, quality comes after price."
+                                           ],
+                               "correct_option":  "Ultimately, everything depends on quality.",
+                               "essential_note_en":  "«В коне́чном счёте» (ultimately / in the final analysis) + «зави́сеть от + Genitive» are core B2 debating tools.",
+                               "essential_note_bg":  "«В коне́чном счёте» (в крайна сметка) + «зави́сеть от + родителен» са основни изрази за аргументация.",
+                               "related_lesson_id":  "rus07-b2-society",
+                               "related_grammar_id":  "discourse-markers"
+                           },
+                           {
+                               "id":  "cr4_12",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this everyday idiom in context",
+                               "prompt_bg":  "Чуй този ежедневен идиом в контекст",
+                               "audio_text":  "Я тут совершенно ни при чём!",
+                               "options":  [
+                                               "I have absolutely nothing to do with this!",
+                                               "I don\u0027t have anything left with me!",
+                                               "I completely agree with every word!",
+                                               "I had no choice in the matter!"
+                                           ],
+                               "correct_option":  "I have absolutely nothing to do with this!",
+                               "essential_note_en":  "«Быть ни при чём» (to have nothing to do with it / not be at fault) is an essential everyday Russian idiom.",
+                               "essential_note_bg":  "«Быть ни при чём» (нямам нищо общо с това) е широко използван разговорен идиом.",
+                               "related_lesson_id":  "rus07-b2-idioms",
+                               "related_grammar_id":  "negation"
+                           }
+                       ]
+    },
+    {
+        "id":  "crossroad-c1-mastery",
+        "order":  5,
+        "from_level":  "C1",
+        "unlocks_level":  null,
+        "title":  "Crossroad 5 · C1 Mastery Summit",
+        "title_ru":  "Перекрёсток 5: Вершина C1 — Свободное владение",
+        "subtitle_en":  "Earn the Rus07 C1 Mastery Seal by proving command of academic discourse, official governance, modal particles, prefixes, and Russian proverbs.",
+        "subtitle_bg":  "Спечели знака за майсторство C1, като докажеш владеене на академичен стил, управление на предлози, модални частици и пословици.",
+        "pass_threshold_percent":  80,
+        "essentials":  [
+                           "C1 prepositions + case (вопреки, согласно, благодаря)",
+                           "Modal particles (ведь, же, разве, неужели)",
+                           "Official/legal register \u0026 discourse connectors",
+                           "Prefix nuance (недо-/пере-) \u0026 Russian proverbs"
+                       ],
+        "challenges":  [
+                           {
+                               "id":  "cr5_01",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Вопреки ___ (прогнозы), эксперимент прошёл успешно.",
+                               "prompt_stressed":  "Вопреки́ ___ (прогно́зы), экспериме́нт прошёл успе́шно.",
+                               "prompt_en":  "Choose the case governed by C1 preposition «вопреки́»",
+                               "prompt_bg":  "Избери падежа след предлога «вопреки́»",
+                               "audio_text":  "Вопреки прогнозам, эксперимент прошёл успешно.",
+                               "options":  [
+                                               "прогно́зам",
+                                               "прогно́зов",
+                                               "прогно́зами",
+                                               "прогно́зах"
+                                           ],
+                               "correct_option":  "прогно́зам",
+                               "essential_note_en":  "«Вопреки́», «согла́сно», and «благодаря́» ALWAYS govern the Dative case — even native speakers watch this rule carefully.",
+                               "essential_note_bg":  "«Вопреки́», «согла́сно» и «благодаря́» винаги изискват дателен падеж (прогно́зам).",
+                               "related_lesson_id":  "rus07-c1-rhetoric",
+                               "related_grammar_id":  "discourse-markers"
+                           },
+                           {
+                               "id":  "cr5_02",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Документ подлежит ___ (рассмотрение) в тридцать дней.",
+                               "prompt_stressed":  "Докуме́нт подлежи́т ___ (рассмотре́ние) в три́дцать дней.",
+                               "prompt_en":  "Use the official verb «подлежа́ть» + required case",
+                               "prompt_bg":  "Използвай официалния глагол «подлежа́ть» с правилния падеж",
+                               "audio_text":  "Документ подлежит рассмотрению в тридцать дней.",
+                               "options":  [
+                                               "рассмотре́нию",
+                                               "рассмотре́ния",
+                                               "рассмотре́нием",
+                                               "рассмотре́нии"
+                                           ],
+                               "correct_option":  "рассмотре́нию",
+                               "essential_note_en":  "«Подлежа́ть + Dative» (be subject to review, appeal, payment) is core legal and executive Russian.",
+                               "essential_note_bg":  "«Подлежа́ть + дателен падеж» (подлежи на разглеждане) е ключова официално-делова формула.",
+                               "related_lesson_id":  "rus07-c1-legal-formal",
+                               "related_grammar_id":  "register-style"
+                           },
+                           {
+                               "id":  "cr5_03",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ не каждое решение лежало на поверхности.",
+                               "prompt_stressed":  "___ не ка́ждое реше́ние лежа́ло на пове́рхности.",
+                               "prompt_en":  "Choose the literary negation marker meaning \u0027by no means\u0027",
+                               "prompt_bg":  "Избери книжната частица със значение «съвсем не / далеч не»",
+                               "audio_text":  "Отнюдь не каждое решение лежало на поверхности.",
+                               "options":  [
+                                               "Отню́дь",
+                                               "Вряд",
+                                               "Разве",
+                                               "Неуже́ли"
+                                           ],
+                               "correct_option":  "Отню́дь",
+                               "essential_note_en":  "«Отню́дь не» (by no means / far from) is an unmistakable C1 rhetorical precision tool.",
+                               "essential_note_bg":  "«Отню́дь не» (съвсем не / далеч не) е характерен книжен и риторичен маркер за C1.",
+                               "related_lesson_id":  "rus07-c1-rhetoric",
+                               "related_grammar_id":  "particles-nuance"
+                           },
+                           {
+                               "id":  "cr5_04",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "___ ты действительно не слышал об этом?!",
+                               "prompt_stressed":  "___ ты действи́тельно не слы́шал об э́том?!",
+                               "prompt_en":  "Choose the modal particle expressing strong disbelief (\u0027Really?! Can it be?!\u0027)",
+                               "prompt_bg":  "Избери модалната частица за силно недоверие и изненада («Нима?!»)",
+                               "audio_text":  "Неужели ты действительно не слышал об этом?!",
+                               "options":  [
+                                               "Неуже́ли",
+                                               "Ведь",
+                                               "Пусть",
+                                               "Лишь"
+                                           ],
+                               "correct_option":  "Неуже́ли",
+                               "essential_note_en":  "«Неуже́ли» expresses strong surprise/disbelief (\u0027Really?!\u0027), stronger than «ра́зве» (\u0027is it really…?\u0027).",
+                               "essential_note_bg":  "«Неуже́ли» изразява силно учудване/недоверие («Нима наистина?!»).",
+                               "related_lesson_id":  "rus07-c1-irony-style",
+                               "related_grammar_id":  "particles-nuance"
+                           },
+                           {
+                               "id":  "cr5_05",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Я ___ тебя предупреждал!",
+                               "prompt_stressed":  "Я ___ тебя́ предупрежда́л!",
+                               "prompt_en":  "Insert the particle meaning \u0027after all / you know\u0027 to appeal to shared knowledge",
+                               "prompt_bg":  "Постави частицата със значение «та нали / все пак»",
+                               "audio_text":  "Я ведь тебя предупреждал!",
+                               "options":  [
+                                               "ведь",
+                                               "ли",
+                                               "бы",
+                                               "ни"
+                                           ],
+                               "correct_option":  "ведь",
+                               "essential_note_en":  "«Ведь» (after all / you know) is one of the defining particles of authentic native-level Russian speech.",
+                               "essential_note_bg":  "«Ведь» (та нали) е една от най-важните частици за естествена руска реч на ниво C1.",
+                               "related_lesson_id":  "rus07-c1-irony-style",
+                               "related_grammar_id":  "particles-nuance"
+                           },
+                           {
+                               "id":  "cr5_06",
+                               "kind":  "WORD",
+                               "prompt_ru":  "тем не менее · вследствие этого",
+                               "prompt_stressed":  "тем не ме́нее · всле́дствие э́того",
+                               "prompt_en":  "Translate these two essential C1 academic connectors in order",
+                               "prompt_bg":  "Преведи тези два ключови C1 академични съюза по ред",
+                               "audio_text":  "тем не менее, вследствие этого",
+                               "options":  [
+                                               "nevertheless · consequently",
+                                               "furthermore · otherwise",
+                                               "for instance · in contrast",
+                                               "provided that · as long as"
+                                           ],
+                               "correct_option":  "nevertheless · consequently",
+                               "essential_note_en":  "«Тем не ме́нее» (nevertheless) and «всле́дствие э́того» (as a consequence of this) anchor C1 essays and presentations.",
+                               "essential_note_bg":  "«Тем не ме́нее» (въпреки това) и «всле́дствие э́того» (вследствие на това) структурират C1 аргументация.",
+                               "related_lesson_id":  "rus07-c1-rhetoric",
+                               "related_grammar_id":  "discourse-markers"
+                           },
+                           {
+                               "id":  "cr5_07",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Команда ___ сложность рынка и потеряла время.",
+                               "prompt_stressed":  "Кома́нда ___ сло́жность ры́нка и потеря́ла вре́мя.",
+                               "prompt_en":  "Choose the prefix-nuance verb meaning \u0027underestimated\u0027",
+                               "prompt_bg":  "Избери глагола с представка със значение «подцени»",
+                               "audio_text":  "Команда недооценила сложность рынка и потеряла время.",
+                               "options":  [
+                                               "недооцени́ла",
+                                               "переоцени́ла",
+                                               "обесце́нила",
+                                               "расцени́ла"
+                                           ],
+                               "correct_option":  "недооцени́ла",
+                               "essential_note_en":  "Prefix «недо-» means falling short of a norm (недооцени́ть = underestimate, недоспа́ть = undersleep), opposite of «пере-».",
+                               "essential_note_bg":  "Представката «недо-» изразява недостатъчност (недооцени́ть = подценя), противоположно на «пере-».",
+                               "related_lesson_id":  "rus07-c1-diplomacy",
+                               "related_grammar_id":  "word-formation-prefixes"
+                           },
+                           {
+                               "id":  "cr5_08",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Тише едешь — дальше будешь.",
+                               "prompt_stressed":  "Ти́ше е́дешь — да́льше бу́дешь.",
+                               "prompt_en":  "What does this classic Russian proverb advise?",
+                               "prompt_bg":  "Какво съветва тази класическа руска пословица?",
+                               "audio_text":  "Тише едешь — дальше будешь.",
+                               "options":  [
+                                               "Slow and steady wins the race (more haste, less speed).",
+                                               "Speak quietly if you want to be heard.",
+                                               "Never travel without checking the road first.",
+                                               "The earlier you leave, the sooner you arrive."
+                                           ],
+                               "correct_option":  "Slow and steady wins the race (more haste, less speed).",
+                               "essential_note_en":  "Every educated Russian speaker knows «Ти́ше е́дешь — да́льше бу́дешь» — cultural fluency is part of C1.",
+                               "essential_note_bg":  "«Ти́ше е́дешь — да́льше бу́дешь» (Бързата работа — срам за майстора) е част от културния минимум за C1.",
+                               "related_lesson_id":  "rus07-c1-proverbs",
+                               "related_grammar_id":  "ellipsis-word-order"
+                           },
+                           {
+                               "id":  "cr5_09",
+                               "kind":  "LISTENING",
+                               "prompt_ru":  "",
+                               "prompt_stressed":  "",
+                               "prompt_en":  "Listen to this diplomatic executive statement",
+                               "prompt_bg":  "Чуй това дипломатично изказване",
+                               "audio_text":  "Мы готовы пойти навстречу при условии взаимных уступок.",
+                               "options":  [
+                                               "We are ready to meet halfway on condition of mutual concessions.",
+                                               "We refuse to negotiate until all demands are withdrawn.",
+                                               "We have already signed the final version without changes.",
+                                               "We suggest postponing the summit until next autumn."
+                                           ],
+                               "correct_option":  "We are ready to meet halfway on condition of mutual concessions.",
+                               "essential_note_en":  "«Пойти́ навстре́чу» (meet halfway) + «при усло́вии + Genitive» (on condition of) are signature C1 diplomacy phrases.",
+                               "essential_note_bg":  "«Пойти́ навстре́чу» (направя крачка насреща) + «при усло́вии + родителен» са ключови дипломатически изрази.",
+                               "related_lesson_id":  "rus07-c1-diplomacy",
+                               "related_grammar_id":  "register-style"
+                           },
+                           {
+                               "id":  "cr5_10",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Вряд ли это решение ___ общее одобрение.",
+                               "prompt_stressed":  "Вряд ли э́то реше́ние ___ о́бщее одобре́ние.",
+                               "prompt_en":  "Choose the idiomatic collocation (\u0027gain / receive approval\u0027)",
+                               "prompt_bg":  "Избери точната словосъчетателна форма («получи одобрение»)",
+                               "audio_text":  "Вряд ли это решение получит общее одобрение.",
+                               "options":  [
+                                               "полу́чит",
+                                               "сде́лает",
+                                               "возьмёт",
+                                               "даст"
+                                           ],
+                               "correct_option":  "полу́чит",
+                               "essential_note_en":  "«Вряд ли» (hardly / unlikely) + «получи́ть одобре́ние» (gain approval) demonstrates C1 collocation precision.",
+                               "essential_note_bg":  "«Вряд ли» (едва ли) + «получи́ть одобре́ние» показва точна съчетаемост на ниво C1.",
+                               "related_lesson_id":  "rus07-c1-philosophy",
+                               "related_grammar_id":  "particles-nuance"
+                           },
+                           {
+                               "id":  "cr5_11",
+                               "kind":  "PHRASE",
+                               "prompt_ru":  "Вместе с тем нельзя не признать его заслуг.",
+                               "prompt_stressed":  "Вме́сте с тем нельзя́ не призна́ть его́ заслу́г.",
+                               "prompt_en":  "Translate this high-register rhetorical concession",
+                               "prompt_bg":  "Преведи тази академична отстъпка",
+                               "audio_text":  "Вместе с тем нельзя не признать его заслуг.",
+                               "options":  [
+                                               "At the same time, one cannot fail to acknowledge his merits.",
+                                               "Together with him, nobody wanted to admit the mistake.",
+                                               "Therefore, his achievements should not be mentioned.",
+                                               "In contrast, his contribution was barely noticeable."
+                                           ],
+                               "correct_option":  "At the same time, one cannot fail to acknowledge his merits.",
+                               "essential_note_en":  "Double-negative litotes «нельзя́ не призна́ть» (one cannot help but admit) + «вме́сте с тем» is peak C1 Russian style.",
+                               "essential_note_bg":  "«Нельзя́ не призна́ть» (не може да не се признае) + «вме́сте с тем» е класически C1 академичен стил.",
+                               "related_lesson_id":  "rus07-c1-philosophy",
+                               "related_grammar_id":  "discourse-markers"
+                           },
+                           {
+                               "id":  "cr5_12",
+                               "kind":  "SENTENCE",
+                               "prompt_ru":  "Согласно ___ (договор), отгрузка производится ежемесячно.",
+                               "prompt_stressed":  "Согла́сно ___ (догово́р), отгру́зка произво́дится ежеме́сячно.",
+                               "prompt_en":  "Apply C1 official case governance for «согла́сно» (\u0027according to\u0027)",
+                               "prompt_bg":  "Приложи правилното падежно управление на «согла́сно»",
+                               "audio_text":  "Согласно договору, отгрузка производится ежемесячно.",
+                               "options":  [
+                                               "догово́ру",
+                                               "догово́ра",
+                                               "догово́ром",
+                                               "догово́ре"
+                                           ],
+                               "correct_option":  "догово́ру",
+                               "essential_note_en":  "«Согла́сно + Dative» (согла́сно догово́ру, согла́сно пра́вилам) — using Genitive here is a classic error even among native speakers.",
+                               "essential_note_bg":  "«Согла́сно + дателен падеж» (согла́сно догово́ру) — грешката с родителен падеж е честа дори сред носители на езика.",
+                               "related_lesson_id":  "rus07-c1-legal-formal",
+                               "related_grammar_id":  "register-style"
+                           }
+                       ]
+    }
+]

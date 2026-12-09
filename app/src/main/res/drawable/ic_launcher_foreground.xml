@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher foreground for Rus07. Geometric Cyrillic letter "Я" in white on the
+  dark-blue adaptive-icon background, centered in the 108dp safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M75,28 L75,80 L64,80 L64,58 L56,58 L44,80 L32,80 L45,57.2 C38.5,55.2 35,49.8 35,43 C35,34.4 41.8,28 51,28 Z M64,37 L52,37 C48.5,37 46,39.7 46,43 C46,46.3 48.5,49 52,49 L64,49 Z" />
+</vector>
