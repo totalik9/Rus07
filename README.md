@@ -63,11 +63,18 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 ## Installation (Android 13+)
 
 1. Open the **[Latest Release](https://github.com/totalik9/Rus07/releases/latest)**.
-2. Download **`rus07-2.1-debug.apk`** (signed and ready to install directly on Android 13+ / API 33+).
+2. Download **`rus07-2.1-release.apk`** (signed with APK Signature Schemes v2 + v3, ready to install directly on Android 13+ / API 33+).
 3. Allow installation from your browser or file manager if prompted.
 4. For the best Russian pronunciation, verify a Russian (`ru-RU`) offline voice is installed under **Settings → Russian speech → TTS settings**.
 
-*(Developers wanting to sign with their own production keystore can use `rus07-2.1-release-unsigned.apk` or build from source below.)*
+**Release Signing Certificate SHA-256:**
+```text
+10:5D:C5:C5:AA:10:4A:34:63:BE:0E:BC:99:55:81:F5:37:C4:81:4C:A0:97:51:6F:DD:8A:5A:CB:01:0B:73:55
+```
+
+### Release Signing (Developers)
+
+`app/build.gradle.kts` automatically signs `assembleRelease` when either a gitignored local `keystore.properties` file or `RUS07_KEYSTORE_PATH` / `RUS07_KEYSTORE_PASSWORD` / `RUS07_KEY_ALIAS` / `RUS07_KEY_PASSWORD` environment variables are provided. Without them, release builds stay unsigned so contributors and PR CI runs build cleanly out of the box.
 
 ---
 

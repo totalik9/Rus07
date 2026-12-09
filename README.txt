@@ -8,11 +8,12 @@ built with Jetpack Compose, Material 3, Hilt, Android on-device Text-to-Speech
 Quick start
 -----------
 
-1. Build the debug APK (requires JDK 17 and Android SDK Platform 35):
-       gradlew :app:assembleDebug
-2. Run unit tests (A1-C1 asset/GIF integrity, 6 quiz modes, SRS, Case Lab):
+1. Build the signed release APK (requires JDK 17, Android SDK Platform 35, and local keystore.properties or RUS07_KEYSTORE_* env vars):
+       gradlew :app:assembleRelease
+2. Run unit tests (28 tests covering A1-C1 assets/GIFs, Crossroads, morphology, SRS, quizzes):
        gradlew :app:testDebugUnitTest
-3. The debug APK lands at:
+3. The APKs land at:
+       app/build/outputs/apk/release/rus07-<versionName>-release.apk
        app/build/outputs/apk/debug/rus07-<versionName>-debug.apk
 4. Sideload onto an Android 13+ device with a Russian (`ru-RU`) TTS voice
    installed (Settings -> Russian speech -> TTS settings).

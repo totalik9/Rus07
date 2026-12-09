@@ -12,10 +12,13 @@ captures/
 
 # Local machine configuration & secrets
 local.properties
+keystore.properties
 .env
 .env.*
 *.jks
 *.keystore
+*.p12
+*.pfx
 google-services.json
 
 # IDE files
