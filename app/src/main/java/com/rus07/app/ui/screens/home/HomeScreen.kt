@@ -3,7 +3,6 @@ package com.rus07.app.ui.screens.home
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -29,8 +28,10 @@ import androidx.compose.material.icons.filled.Abc
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
@@ -40,6 +41,8 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material.icons.filled.WorkspacePremium
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -63,8 +66,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.rus07.app.data.CrossroadProgression
 import com.rus07.app.data.NativeLanguageMode
+import com.rus07.app.data.NextLessonStep
 import com.rus07.app.data.model.CefrLevel
-import com.rus07.app.data.model.Lesson
 import com.rus07.app.data.model.Phrase
 import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.LevelBadge
@@ -72,6 +75,7 @@ import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.components.TtsWarningBanner
 import com.rus07.app.ui.theme.RusAmber
 import com.rus07.app.ui.theme.RusRoyalGold
+import com.rus07.app.ui.theme.RusSuccessLight
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.theme.RusViolet
 import com.rus07.app.ui.util.LangType
@@ -123,6 +127,16 @@ fun HomeScreen(
             )
         }
 
+        state.nextStep?.let { step ->
+            item(span = { GridItemSpan(2) }) {
+                NextLessonHeroTile(
+                    step = step,
+                    onOpenLesson = onLessonClick,
+                    onOpenCrossroad = { id -> onCrossroadsClick(id, null) }
+                )
+            }
+        }
+
         item(span = { GridItemSpan(2) }) {
             val reviewTitle = if (state.dueReviewCount > 0) {
                 "Due for spaced review (${state.dueReviewCount})"
@@ -138,41 +152,33 @@ fun HomeScreen(
                 icon = Icons.Filled.AutoAwesome,
                 title = reviewTitle,
                 subtitle = reviewSub,
-                containerColor = if (state.dueReviewCount > 0) RusAmber else MaterialTheme.colorScheme.primaryContainer,
-                contentColor = if (state.dueReviewCount > 0) Color.White else MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = if (state.dueReviewCount > 0) RusAmber else MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = if (state.dueReviewCount > 0) Color.White else MaterialTheme.colorScheme.onSecondaryContainer,
                 onClick = onReviewClick
             )
         }
 
-        state.continueLesson?.let { lesson ->
+        if (state.nextStep !is NextLessonStep.TakeCrossroad) {
             item(span = { GridItemSpan(2) }) {
-                ContinueLessonTile(
-                    lesson = lesson,
-                    mastered = state.continueLessonMastered,
-                    onClick = { onLessonClick(lesson.id) }
+                val nextId = state.nextCrossroadId
+                val nextLabel = nextId?.let { CrossroadProgression.shortLabel(it) }
+                ActionTile(
+                    icon = Icons.AutoMirrored.Filled.AltRoute,
+                    title = if (nextLabel != null) {
+                        "Next pit stop: $nextLabel Crossroad"
+                    } else {
+                        "All 5 Crossroads passed · C1 Summit"
+                    },
+                    subtitle = if (nextLabel != null) {
+                        "${state.passedCrossroads.size}/5 passed · Pass essential words & sentences to unlock the next level (or test up fast)"
+                    } else {
+                        "Every mandatory CEFR gate unlocked · Review or retake any Crossroad"
+                    },
+                    containerColor = if (nextLabel != null) RusAmber else MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = if (nextLabel != null) Color.White else MaterialTheme.colorScheme.onSecondaryContainer,
+                    onClick = { onCrossroadsClick(null, null) }
                 )
             }
-        }
-
-        item(span = { GridItemSpan(2) }) {
-            val nextId = state.nextCrossroadId
-            val nextLabel = nextId?.let { CrossroadProgression.shortLabel(it) }
-            ActionTile(
-                icon = Icons.AutoMirrored.Filled.AltRoute,
-                title = if (nextLabel != null) {
-                    "Next pit stop: $nextLabel Crossroad"
-                } else {
-                    "All 5 Crossroads passed · C1 Summit"
-                },
-                subtitle = if (nextLabel != null) {
-                    "${state.passedCrossroads.size}/5 passed · Pass essential words & sentences to unlock the next level (or test up fast)"
-                } else {
-                    "Every mandatory CEFR gate unlocked · Review or retake any Crossroad"
-                },
-                containerColor = if (nextLabel != null) RusAmber else MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = if (nextLabel != null) Color.White else MaterialTheme.colorScheme.onSecondaryContainer,
-                onClick = { onCrossroadsClick(null, null) }
-            )
         }
 
         item(span = { GridItemSpan(2) }) {
@@ -465,72 +471,221 @@ private fun HeaderTile(
 }
 
 @Composable
-private fun ContinueLessonTile(
-    lesson: Lesson,
-    mastered: Int,
-    onClick: () -> Unit
+private fun NextLessonHeroTile(
+    step: NextLessonStep,
+    onOpenLesson: (String) -> Unit,
+    onOpenCrossroad: (String) -> Unit
 ) {
-    val total = lesson.phrases.size
-    Surface(
-        onClick = onClick,
-        color = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
-        shape = TileShape,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (lesson.gif.isNotBlank()) {
-                AnimatedGifView(
-                    assetPath = lesson.gif,
-                    contentDescription = lesson.title,
-                    animate = true,
-                    modifier = Modifier.size(48.dp)
-                )
+    when (step) {
+        is NextLessonStep.NextLesson -> {
+            val lesson = step.lesson
+            val total = step.totalPhrases
+            val progress = if (total > 0) step.masteredCount.toFloat() / total.toFloat() else 0f
+            val eyebrow = if (step.isInProgress) {
+                "CONTINUE LESSON · ${lesson.cefr.code} (${step.indexInLevel} OF ${step.totalInLevel})"
             } else {
-                Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    shape = TileShape,
-                    modifier = Modifier.size(44.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                "NEXT LESSON · ${lesson.cefr.code} (${step.indexInLevel} OF ${step.totalInLevel})"
+            }
+            val buttonLabel = if (step.isInProgress) "Continue lesson" else "Start next lesson"
+
+            Surface(
+                onClick = { onOpenLesson(lesson.id) },
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                shape = TileShape,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (lesson.gif.isNotBlank()) {
+                            AnimatedGifView(
+                                assetPath = lesson.gif,
+                                contentDescription = lesson.title,
+                                animate = true,
+                                modifier = Modifier.size(50.dp)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = eyebrow,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                LevelBadge(
+                                    text = lesson.cefr.code,
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            }
+                            Text(
+                                text = lesson.title,
+                                style = MaterialTheme.typography.titleLarge,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 3.dp)
+                            )
+                            Text(
+                                text = "${step.masteredCount} of $total phrases learned",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                                modifier = Modifier.padding(top = 2.dp)
+                            )
+                        }
+                    }
+
+                    if (step.isInProgress) {
+                        Spacer(Modifier.height(10.dp))
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.16f),
+                            strokeCap = StrokeCap.Butt,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp)
+                                .clip(TileShape)
+                        )
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = { onOpenLesson(lesson.id) },
+                        shape = TileShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp)
+                    ) {
+                        Icon(
+                            Icons.Filled.PlayArrow,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(buttonLabel, style = MaterialTheme.typography.labelLarge)
+                        Spacer(Modifier.width(6.dp))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
                     }
                 }
             }
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = if (mastered > 0) "CONTINUE LEARNING" else "START NEXT TOPIC",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    LevelBadge(text = lesson.cefr.code)
-                }
-                Text(
-                    text = lesson.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp)
-                )
-                Text(
-                    text = "$mastered of $total phrases learned",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        }
+
+        is NextLessonStep.TakeCrossroad -> {
+            val label = CrossroadProgression.shortLabel(step.crossroadId)
+            val unlockCopy = if (step.unlocksLevel != null) {
+                "Pass 12 essentials (80%+) to unlock ${step.unlocksLevel.code} lessons"
+            } else {
+                "Pass the final C1 Summit to earn your Mastery Seal"
             }
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowForward,
-                contentDescription = "Open lesson",
-                tint = MaterialTheme.colorScheme.primary
-            )
+            Surface(
+                onClick = { onOpenCrossroad(step.crossroadId) },
+                color = RusAmber.copy(alpha = 0.14f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                border = BorderStroke(1.5.dp, RusAmber),
+                shape = TileShape,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Filled.Flag,
+                            contentDescription = null,
+                            tint = RusAmber,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = "ALL ${step.fromLevel.code} LESSONS COMPLETE · NEXT STEP",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = RusAmber
+                        )
+                    }
+                    Text(
+                        text = "Take $label Crossroad",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    Text(
+                        text = unlockCopy,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = { onOpenCrossroad(step.crossroadId) },
+                        shape = TileShape,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = RusAmber,
+                            contentColor = Color.White
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp)
+                    ) {
+                        Text(
+                            text = if (step.unlocksLevel != null) {
+                                "Unlock ${step.unlocksLevel.code} lessons"
+                            } else {
+                                "Start C1 Summit"
+                            },
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        NextLessonStep.CourseComplete -> {
+            Surface(
+                color = RusSuccessLight.copy(alpha = 0.14f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                border = BorderStroke(1.5.dp, RusSuccessLight),
+                shape = TileShape,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        tint = RusSuccessLight,
+                        modifier = Modifier.size(28.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "ALL A1–C1 LESSONS MASTERED",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = RusSuccessLight
+                        )
+                        Text(
+                            text = "Keep your Russian sharp with spaced review & mastery exams.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                    }
+                }
+            }
         }
     }
 }

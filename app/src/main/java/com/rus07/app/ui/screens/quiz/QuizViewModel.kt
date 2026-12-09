@@ -5,10 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.rus07.app.audio.AudioEngine
 import com.rus07.app.data.ContentRepository
 import com.rus07.app.data.ExpansionRepository
+import com.rus07.app.data.LessonProgression
 import com.rus07.app.data.NativeLanguageMode
+import com.rus07.app.data.NextLessonStep
 import com.rus07.app.data.SpeechSpeed
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.data.model.CefrLevel
+import com.rus07.app.data.model.Lesson
 import com.rus07.app.data.model.Phrase
 import com.rus07.app.ui.util.RussianText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -67,7 +70,9 @@ data class QuizState(
     val isLoading: Boolean = true,
     val mode: QuizMode = QuizMode.RU_TO_EN,
     val scope: QuizScope = QuizScope.ALL,
+    val lessonId: String? = null,
     val lessonTitle: String? = null,
+    val nextStep: NextLessonStep? = null,
     val questions: List<QuizQuestion> = emptyList(),
     val currentIndex: Int = 0,
     val correctCount: Int = 0,
@@ -294,6 +299,7 @@ class QuizViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val internalState = MutableStateFlow(QuizState())
+    private val loadedLessons = MutableStateFlow<List<Lesson>>(emptyList())
     private val correctTargets = mutableListOf<String>()
     private val missedTargets = mutableListOf<String>()
     private var activeLessonId: String? = null
@@ -301,10 +307,20 @@ class QuizViewModel @Inject constructor(
 
     val state: StateFlow<QuizState> = combine(
         internalState,
+        loadedLessons,
         progressRepo.progress,
         audio.playingText
-    ) { quiz, progress, playingText ->
+    ) { quiz, lessons, progress, playingText ->
+        val nextStep = quiz.lessonId?.let { id ->
+            LessonProgression.nextStepAfter(
+                allLessons = lessons,
+                currentLessonId = id,
+                masteredPhrases = progress.masteredPhrases,
+                passedCrossroads = progress.passedCrossroads
+            )
+        }
         quiz.copy(
+            nextStep = nextStep,
             showTransliteration = progress.showTransliteration,
             showStressMarks = progress.showStressMarks,
             nativeLanguageMode = progress.nativeLanguageMode,
@@ -356,6 +372,7 @@ class QuizViewModel @Inject constructor(
         missedTargets.clear()
         viewModelScope.launch {
             val pack = repo.packAsync()
+            loadedLessons.value = pack.lessons
             val allLessonTagged = pack.lessons.flatMap { l ->
                 l.phrases.map { p -> TaggedQuizItem(phrase = p, level = l.cefr) }
             }
@@ -438,6 +455,7 @@ class QuizViewModel @Inject constructor(
                 isLoading = false,
                 mode = mode,
                 scope = scope,
+                lessonId = lesson?.id ?: activeLessonId,
                 lessonTitle = title,
                 questions = questions
             )

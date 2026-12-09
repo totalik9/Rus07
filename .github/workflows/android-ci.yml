@@ -27,7 +27,7 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Run unit tests (28 tests)
+      - name: Run unit tests (35 tests)
         run: ./gradlew testDebugUnitTest --console=plain
 
       - name: Run release vital lint

@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -669,7 +670,12 @@ fun FlashcardDeck(
     nativeLanguageMode: NativeLanguageMode = NativeLanguageMode.BOTH,
     onReviewResult: ((target: String, remembered: Boolean) -> Unit)? = null,
     onSpeakPractice: ((Phrase) -> Unit)? = null,
-    fallbackGif: String = ""
+    fallbackGif: String = "",
+    primaryNextLabel: String? = null,
+    onPrimaryNext: (() -> Unit)? = null,
+    secondaryActionLabel: String? = null,
+    onSecondaryAction: (() -> Unit)? = null,
+    exitLabel: String = "Back"
 ) {
     if (phrases.isEmpty()) {
         EmptyStateView(
@@ -729,20 +735,68 @@ fun FlashcardDeck(
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Button(
-                onClick = {
-                    queue = phrases.shuffled()
-                    revealed = false
-                    masteredThisSession = 0
-                    requeuedCount = 0
-                    dragOffsetX = 0f
-                },
-                shape = TileShape,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Shuffle & practice again")
+            if (primaryNextLabel != null && onPrimaryNext != null) {
+                Button(
+                    onClick = onPrimaryNext,
+                    shape = TileShape,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                ) {
+                    Text(primaryNextLabel)
+                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+            }
+            if (secondaryActionLabel != null && onSecondaryAction != null) {
+                FilledTonalButton(
+                    onClick = onSecondaryAction,
+                    shape = TileShape,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(46.dp)
+                ) {
+                    Text(secondaryActionLabel)
+                }
+                Spacer(Modifier.height(10.dp))
+            }
+            if (primaryNextLabel != null && onPrimaryNext != null) {
+                OutlinedButton(
+                    onClick = {
+                        queue = phrases.shuffled()
+                        revealed = false
+                        masteredThisSession = 0
+                        requeuedCount = 0
+                        dragOffsetX = 0f
+                    },
+                    shape = TileShape,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Shuffle & practice again")
+                }
+            } else {
+                Button(
+                    onClick = {
+                        queue = phrases.shuffled()
+                        revealed = false
+                        masteredThisSession = 0
+                        requeuedCount = 0
+                        dragOffsetX = 0f
+                    },
+                    shape = TileShape,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Shuffle & practice again")
+                }
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
@@ -750,7 +804,7 @@ fun FlashcardDeck(
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Back")
+                Text(exitLabel)
             }
         }
         return

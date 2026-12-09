@@ -9,7 +9,9 @@ import com.rus07.app.data.ContentRepository
 import com.rus07.app.data.CrossroadProgression
 import com.rus07.app.data.ExpansionRepository
 import com.rus07.app.data.GrammarRepository
+import com.rus07.app.data.LessonProgression
 import com.rus07.app.data.NativeLanguageMode
+import com.rus07.app.data.NextLessonStep
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.data.model.CefrLevel
 import com.rus07.app.data.model.Lesson
@@ -57,6 +59,7 @@ data class HomeState(
     val highestUnlockedLevel: CefrLevel = CefrLevel.A1,
     val nextCrossroadId: String? = CrossroadProgression.A1_TO_A2,
     val levels: List<LevelInfo> = emptyList(),
+    val nextStep: NextLessonStep? = null,
     val continueLesson: Lesson? = null,
     val continueLessonMastered: Int = 0,
     val dailyPhrase: Phrase? = null,
@@ -113,17 +116,14 @@ class HomeViewModel @Inject constructor(
                 )
             }
 
-            val unlockedLessons = content.lessons.filter {
-                CrossroadProgression.isLevelUnlocked(it.cefr, progress.passedCrossroads)
-            }
-            val continueLesson = unlockedLessons.firstOrNull { it.id == progress.lastLessonId }
-                ?: unlockedLessons.firstOrNull { lesson ->
-                    lesson.phrases.any { it.target !in progress.masteredPhrases }
-                }
-                ?: unlockedLessons.firstOrNull()
-                ?: content.lessons.firstOrNull()
-
-            val continueMastered = continueLesson?.phrases?.count { it.target in progress.masteredPhrases } ?: 0
+            val nextStep = LessonProgression.recommendedNextStep(
+                allLessons = content.lessons,
+                lastLessonId = progress.lastLessonId,
+                masteredPhrases = progress.masteredPhrases,
+                passedCrossroads = progress.passedCrossroads
+            )
+            val continueLesson = (nextStep as? NextLessonStep.NextLesson)?.lesson
+            val continueMastered = (nextStep as? NextLessonStep.NextLesson)?.masteredCount ?: 0
 
             val today = LocalDate.now()
             val dailyPhrase = if (allPhrases.isNotEmpty()) {
@@ -156,6 +156,7 @@ class HomeViewModel @Inject constructor(
                 highestUnlockedLevel = CrossroadProgression.highestUnlockedLevel(progress.passedCrossroads),
                 nextCrossroadId = CrossroadProgression.nextRequiredCrossroadId(progress.passedCrossroads),
                 levels = levels,
+                nextStep = nextStep,
                 continueLesson = continueLesson,
                 continueLessonMastered = continueMastered,
                 dailyPhrase = dailyPhrase,

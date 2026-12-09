@@ -2,6 +2,19 @@
 
 All notable changes to **Rus07** are documented in this file.
 
+## [2.2] — 2026-12-09
+
+### Added
+- **Guided Next-Lesson Rail (A1 → C1 + Crossroads):**
+  - **Home Hero Card:** Elevated the learner's next lesson to a prominent primary card directly below the top header with a full-width **Start next lesson → / Continue lesson →** CTA, auto-advancing past completed lessons and pointing straight to the next Crossroad Pit Stop once all 6 topics in a level are mastered.
+  - **In-Lesson Completion Banner & Footer:** Added a green **Lesson complete · Next →** banner when all phrases in a topic are mastered, plus an **Up Next** footer card (`Next lesson →`, `Quiz this lesson first`, `← Previous`) that seamlessly transitions to the Crossroad Pit Stop after the final topic of each CEFR level.
+  - **Flashcard & Lesson Quiz Handoff:** Added a primary **Next lesson →** (or **Take Crossroad →**) button to both the Flashcard Deck and Lesson Quiz completion screens, and renamed the lesson quiz return button from "Back to Home" to **Back to lesson**.
+  - **Topics Tab `NEXT UP` Highlight:** Highlighted the learner's active next topic (or next Crossroad Pit Stop) with a **`NEXT UP`** badge and primary accent border.
+- **Unit Tests:** Added `LessonProgressionTest` covering first-time start, partial-lesson resume, auto-advance past completed lessons, level-end Crossroad handoff, previous-lesson navigation, and C1 Summit completion (`35` unit tests total).
+
+### Changed
+- Bumped Android version to `versionCode = 4`, `versionName = "2.2"`.
+
 ## [2.1] — 2026-12-09
 
 ### Added

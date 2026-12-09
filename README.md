@@ -9,7 +9,7 @@
 
 **Rus07** is a 100% offline-first Russian language mastery app for Android 13+ built with **Jetpack Compose**, **Material 3**, **Hilt**, on-device **Russian TTS (`ru-RU`)**, on-device **SpeechRecognizer**, and native **`ImageDecoder` animated GIFs**. No accounts, no subscriptions, no tracking, and zero network requirement.
 
-> **[Download the latest APK (v2.1) from GitHub Releases →](https://github.com/totalik9/Rus07/releases/latest)**
+> **[Download the latest APK (v2.2) from GitHub Releases →](https://github.com/totalik9/Rus07/releases/latest)**
 
 ---
 
@@ -63,7 +63,7 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 ## Installation (Android 13+)
 
 1. Open the **[Latest Release](https://github.com/totalik9/Rus07/releases/latest)**.
-2. Download **`rus07-2.1-release.apk`** (signed with APK Signature Schemes v2 + v3, ready to install directly on Android 13+ / API 33+).
+2. Download **`rus07-2.2-release.apk`** (signed with APK Signature Schemes v2 + v3, ready to install directly on Android 13+ / API 33+).
 3. Allow installation from your browser or file manager if prompted.
 4. For the best Russian pronunciation, verify a Russian (`ru-RU`) offline voice is installed under **Settings → Russian speech → TTS settings**.
 
@@ -92,10 +92,10 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 # Run release vital lint
 ./gradlew lintVitalRelease
 
-# Build Debug APK -> app/build/outputs/apk/debug/rus07-2.1-debug.apk
+# Build Debug APK -> app/build/outputs/apk/debug/rus07-2.2-debug.apk
 ./gradlew assembleDebug
 
-# Build Release APK -> app/build/outputs/apk/release/rus07-2.1-release.apk
+# Build Release APK -> app/build/outputs/apk/release/rus07-2.2-release.apk
 ./gradlew assembleRelease
 ```
 

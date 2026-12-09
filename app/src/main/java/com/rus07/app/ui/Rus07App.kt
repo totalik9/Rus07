@@ -193,7 +193,17 @@ fun Rus07App() {
                     lessonId = entry.arguments?.getString("lessonId").orEmpty(),
                     onBack = { nav.popBackStack() },
                     onQuizLesson = { id -> nav.navigate(Routes.quiz(id)) },
-                    onOpenGrammarSection = { secId -> nav.navigate(Routes.grammar(secId)) }
+                    onOpenGrammarSection = { secId -> nav.navigate(Routes.grammar(secId)) },
+                    onOpenLesson = { nextId ->
+                        nav.navigate(Routes.lesson(nextId)) {
+                            popUpTo(Routes.LESSON_PLAYER) { inclusive = true }
+                        }
+                    },
+                    onOpenCrossroad = { crId ->
+                        nav.navigate(Routes.crossroads(id = crId)) {
+                            popUpTo(Routes.LESSON_PLAYER) { inclusive = true }
+                        }
+                    }
                 )
             }
             composable(Routes.EXPANSION) {
@@ -220,7 +230,17 @@ fun Rus07App() {
                 QuizScreen(
                     initialLessonId = entry.arguments?.getString("lessonId"),
                     initialDictLevel = entry.arguments?.getString("dictLevel"),
-                    onBack = { nav.popBackStack() }
+                    onBack = { nav.popBackStack() },
+                    onOpenLesson = { nextId ->
+                        nav.navigate(Routes.lesson(nextId)) {
+                            popUpTo(Routes.LESSON_PLAYER) { inclusive = true }
+                        }
+                    },
+                    onOpenCrossroad = { crId ->
+                        nav.navigate(Routes.crossroads(id = crId)) {
+                            popUpTo(Routes.LESSON_PLAYER) { inclusive = true }
+                        }
+                    }
                 )
             }
             composable(

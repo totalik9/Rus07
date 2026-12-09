@@ -51,12 +51,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rus07.app.data.ContentRepository
 import com.rus07.app.data.CrossroadProgression
+import com.rus07.app.data.LessonProgression
+import com.rus07.app.data.NextLessonStep
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.data.model.CefrLevel
 import com.rus07.app.data.model.Lesson
 import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.CompactSearchBar
 import com.rus07.app.ui.components.EmptyStateView
+import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
 import com.rus07.app.ui.theme.RusRoyalGold
@@ -76,7 +79,8 @@ import javax.inject.Inject
 data class LessonsUiState(
     val lessons: List<Lesson> = emptyList(),
     val masteredPhrases: Set<String> = emptySet(),
-    val passedCrossroads: Map<String, Int> = emptyMap()
+    val passedCrossroads: Map<String, Int> = emptyMap(),
+    val nextStep: NextLessonStep? = null
 )
 
 @HiltViewModel
@@ -93,7 +97,13 @@ class LessonsViewModel @Inject constructor(
         LessonsUiState(
             lessons = lessons,
             masteredPhrases = progress.masteredPhrases,
-            passedCrossroads = progress.passedCrossroads
+            passedCrossroads = progress.passedCrossroads,
+            nextStep = LessonProgression.recommendedNextStep(
+                allLessons = lessons,
+                lastLessonId = progress.lastLessonId,
+                masteredPhrases = progress.masteredPhrases,
+                passedCrossroads = progress.passedCrossroads
+            )
         )
     }.stateIn(
         scope = viewModelScope,
@@ -180,6 +190,9 @@ fun LessonsScreen(
                 }
             }
 
+            val nextLessonId = (uiState.nextStep as? NextLessonStep.NextLesson)?.lesson?.id
+            val nextCrossroadId = (uiState.nextStep as? NextLessonStep.TakeCrossroad)?.crossroadId
+
             var totalMatches = 0
             levelsToShow.forEach { level ->
                 val levelLessons = uiState.lessons
@@ -216,6 +229,7 @@ fun LessonsScreen(
                             lesson = lesson,
                             masteredCount = masteredCount,
                             unlocked = levelUnlocked,
+                            isNextUp = levelUnlocked && lesson.id == nextLessonId,
                             onClick = {
                                 if (levelUnlocked) {
                                     onLessonClick(lesson.id)
@@ -235,6 +249,7 @@ fun LessonsScreen(
                                 fromLevel = level,
                                 passedPercent = passedPct,
                                 attemptable = attemptable,
+                                isNextUp = crossroadId == nextCrossroadId,
                                 onClick = {
                                     if (attemptable) {
                                         onOpenCrossroads(crossroadId, null)
@@ -328,6 +343,7 @@ private fun CrossroadPitStopCard(
     fromLevel: CefrLevel,
     passedPercent: Int?,
     attemptable: Boolean,
+    isNextUp: Boolean = false,
     onClick: () -> Unit
 ) {
     val passed = passedPercent != null
@@ -381,11 +397,23 @@ private fun CrossroadPitStopCard(
                 modifier = Modifier.size(26.dp)
             )
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "PIT STOP · CROSSROAD $label",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = accent
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (isNextUp && !passed) {
+                        LevelBadge(
+                            text = "NEXT UP",
+                            containerColor = RusAmber,
+                            contentColor = Color.White
+                        )
+                    }
+                    Text(
+                        text = "PIT STOP · CROSSROAD $label",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = accent
+                    )
+                }
                 Text(
                     text = when {
                         passed -> "Passed ($passedPercent%) · Essentials verified"
@@ -410,6 +438,7 @@ private fun LessonRowCard(
     lesson: Lesson,
     masteredCount: Int,
     unlocked: Boolean,
+    isNextUp: Boolean = false,
     onClick: () -> Unit
 ) {
     val total = lesson.phrases.size
@@ -418,11 +447,19 @@ private fun LessonRowCard(
 
     Surface(
         onClick = onClick,
-        color = if (unlocked) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        color = when {
+            !unlocked -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+            isNextUp -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.32f)
+            else -> MaterialTheme.colorScheme.surface
+        },
         contentColor = if (unlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         border = BorderStroke(
-            width = 1.dp,
-            color = if (completed) RusSuccessLight.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
+            width = if (isNextUp) 1.5.dp else 1.dp,
+            color = when {
+                isNextUp -> MaterialTheme.colorScheme.primary
+                completed -> RusSuccessLight.copy(alpha = 0.5f)
+                else -> MaterialTheme.colorScheme.outlineVariant
+            }
         ),
         shape = TileShape,
         modifier = Modifier.fillMaxWidth()
@@ -443,6 +480,14 @@ private fun LessonRowCard(
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
+                    if (isNextUp) {
+                        LevelBadge(
+                            text = if (masteredCount > 0) "CONTINUE · NEXT UP" else "NEXT UP",
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = lesson.title,
@@ -470,7 +515,7 @@ private fun LessonRowCard(
                 Icon(
                     imageVector = if (unlocked) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Filled.Lock,
                     contentDescription = if (unlocked) "Open topic" else "Locked topic",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (isNextUp) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 

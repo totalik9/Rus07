@@ -10,7 +10,7 @@ Quick start
 
 1. Build the signed release APK (requires JDK 17, Android SDK Platform 35, and local keystore.properties or RUS07_KEYSTORE_* env vars):
        gradlew :app:assembleRelease
-2. Run unit tests (28 tests covering A1-C1 assets/GIFs, Crossroads, morphology, SRS, quizzes):
+2. Run unit tests (35 tests covering A1-C1 assets/GIFs, lesson progression, Crossroads, morphology, SRS, quizzes):
        gradlew :app:testDebugUnitTest
 3. The APKs land at:
        app/build/outputs/apk/release/rus07-<versionName>-release.apk

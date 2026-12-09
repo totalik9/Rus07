@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
@@ -69,6 +70,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.rus07.app.data.CrossroadProgression
+import com.rus07.app.data.NextLessonStep
 import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.EmptyStateView
 import com.rus07.app.ui.components.PillShape
@@ -85,6 +88,8 @@ fun QuizScreen(
     onBack: () -> Unit,
     initialLessonId: String? = null,
     initialDictLevel: String? = null,
+    onOpenLesson: (String) -> Unit = {},
+    onOpenCrossroad: (String) -> Unit = {},
     vm: QuizViewModel = hiltViewModel()
 ) {
     LaunchedEffect(initialLessonId, initialDictLevel) {
@@ -130,6 +135,14 @@ fun QuizScreen(
                     onSpeak = vm::speak,
                     onRetryMissed = vm::retryMissed,
                     onRestart = { vm.startNewQuiz() },
+                    onOpenLesson = { id ->
+                        vm.stopAudio()
+                        onOpenLesson(id)
+                    },
+                    onOpenCrossroad = { id ->
+                        vm.stopAudio()
+                        onOpenCrossroad(id)
+                    },
                     onBack = onBack,
                     modifier = Modifier.padding(padding)
                 )
@@ -794,6 +807,8 @@ private fun ResultView(
     onSpeak: (String) -> Unit,
     onRetryMissed: () -> Unit,
     onRestart: () -> Unit,
+    onOpenLesson: (String) -> Unit,
+    onOpenCrossroad: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -907,6 +922,49 @@ private fun ResultView(
 
         item(key = "result_actions") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                when (val step = state.nextStep) {
+                    is NextLessonStep.NextLesson -> {
+                        Button(
+                            onClick = { onOpenLesson(step.lesson.id) },
+                            shape = TileShape,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                        ) {
+                            Text("Next lesson: ${step.lesson.title}")
+                            Spacer(Modifier.width(8.dp))
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                    is NextLessonStep.TakeCrossroad -> {
+                        val crLabel = CrossroadProgression.shortLabel(step.crossroadId)
+                        Button(
+                            onClick = { onOpenCrossroad(step.crossroadId) },
+                            shape = TileShape,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = RusAmber,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                        ) {
+                            Text("Take $crLabel Crossroad")
+                            Spacer(Modifier.width(8.dp))
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                    else -> Unit
+                }
+
                 if (state.mistakes.isNotEmpty()) {
                     Button(
                         onClick = onRetryMissed,
@@ -921,16 +979,30 @@ private fun ResultView(
                         Text("Retry missed (${state.mistakes.size})")
                     }
                 }
-                Button(
-                    onClick = onRestart,
-                    shape = TileShape,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                ) {
-                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("New quiz")
+                if (state.nextStep is NextLessonStep.NextLesson || state.nextStep is NextLessonStep.TakeCrossroad) {
+                    FilledTonalButton(
+                        onClick = onRestart,
+                        shape = TileShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Quiz this lesson again")
+                    }
+                } else {
+                    Button(
+                        onClick = onRestart,
+                        shape = TileShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                    ) {
+                        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("New quiz")
+                    }
                 }
                 OutlinedButton(
                     onClick = onBack,
@@ -939,7 +1011,7 @@ private fun ResultView(
                         .fillMaxWidth()
                         .height(48.dp)
                 ) {
-                    Text("Back to Home")
+                    Text(if (state.lessonId != null) "Back to lesson" else "Back to Home")
                 }
             }
         }
