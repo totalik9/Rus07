@@ -29,6 +29,7 @@ import androidx.lifecycle.viewModelScope
 import com.rus07.app.audio.AudioEngine
 import com.rus07.app.audio.SpeakingPracticeSheet
 import com.rus07.app.data.ContentRepository
+import com.rus07.app.data.CrossroadProgression
 import com.rus07.app.data.ExpansionRepository
 import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.SpeechSpeed
@@ -90,14 +91,16 @@ class ReviewViewModel @Inject constructor(
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
-            val corePhrases = contentRepo.pack().allPhrases()
+            val pack = contentRepo.pack()
+            val corePhrases = pack.allPhrases()
             val dialoguePhrases = runCatching { expansionRepo.phrases() }.getOrDefault(emptyList()).map {
                 Phrase(en = it.en, target = it.target, stressed = it.stressed, transliteration = it.transliteration, bg = it.bg)
             }
             val wordPhrases = runCatching { expansionRepo.words() }.getOrDefault(emptyList()).map {
                 Phrase(en = it.en, target = it.target, stressed = it.stressed, transliteration = it.transliteration, bg = it.definitionBg)
             }
-            val byTarget = (corePhrases + dialoguePhrases + wordPhrases).associateBy { it.target }
+            // Core phrases listed last so richer lesson phrases (with GIFs & register) take precedence
+            val byTarget = (wordPhrases + dialoguePhrases + corePhrases).associateBy { it.target }
 
             val progress = progressRepo.progress.value
             val dueTargets = progress.dueReviewTargets()
@@ -106,9 +109,13 @@ class ReviewViewModel @Inject constructor(
             if (duePhrases.isNotEmpty()) {
                 sessionPhrases.value = Triple(true, true, duePhrases)
             } else {
-                // Warm-up deck: pick up to 10 unmastered core phrases (or shuffled core if all mastered)
-                val unmastered = corePhrases.filter { it.target !in progress.masteredPhrases }
-                val warmUp = (if (unmastered.isNotEmpty()) unmastered else corePhrases).shuffled().take(10)
+                // Warm-up deck: restrict to unlocked CEFR levels so beginners aren't hit with B2/C1 phrases
+                val unlockedPhrases = pack.lessons
+                    .filter { CrossroadProgression.isLevelUnlocked(it.cefr, progress.passedCrossroads) }
+                    .flatMap { it.phrases }
+                    .ifEmpty { corePhrases }
+                val unmastered = unlockedPhrases.filter { it.target !in progress.masteredPhrases }
+                val warmUp = (if (unmastered.isNotEmpty()) unmastered else unlockedPhrases).shuffled().take(10)
                 sessionPhrases.value = Triple(true, false, warmUp)
             }
         }

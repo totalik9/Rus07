@@ -166,7 +166,8 @@
           "transliteration": "drug",
           "stressed": "Друг",
           "bg": "Приятел",
-          "gif": "gifs/people.gif"
+          "gif": "gifs/people.gif",
+          "bg_contrast": "⚠ RU «друг» = приятел · БГ «друг» = RU «другой»"
         }
       ],
       "gif": "gifs/people.gif",
@@ -250,7 +251,8 @@
           "transliteration": "kotoryy chas?",
           "stressed": "Кото́рый час?",
           "bg": "Колко е часът?",
-          "gif": "gifs/time.gif"
+          "gif": "gifs/time.gif",
+          "bg_contrast": "БГ «часът» (член) → в RU няма определителен член"
         }
       ],
       "gif": "gifs/time.gif",
@@ -335,7 +337,8 @@
           "target": "Счёт, пожалуйста",
           "transliteration": "schyot, pozhaluysta",
           "stressed": "Счёт, пожа́луйста",
-          "bg": "Сметката, моля"
+          "bg": "Сметката, моля",
+          "bg_contrast": "БГ «сметката» (член) → в RU няма определителен член"
         }
       ],
       "gif": "gifs/food.gif",
@@ -377,7 +380,8 @@
           "target": "Как добраться до…?",
           "transliteration": "kak dobrat'sya do…?",
           "stressed": "Как добра́ться до…?",
-          "bg": "Как да стигна до…?"
+          "bg": "Как да стигна до…?",
+          "bg_contrast": "БГ «да стигна» → RU инфинитив (без «да»)"
         },
         {
           "en": "Left",
@@ -393,7 +397,8 @@
           "transliteration": "napravo",
           "stressed": "Напра́во",
           "bg": "Надясно",
-          "gif": "gifs/dir_right.gif"
+          "gif": "gifs/dir_right.gif",
+          "bg_contrast": "⚠ RU «направо» = надясно · БГ «направо» = RU «прямо»"
         },
         {
           "en": "Straight ahead",
@@ -401,7 +406,8 @@
           "transliteration": "pryamo",
           "stressed": "Пря́мо",
           "bg": "Направо / Право напред",
-          "gif": "gifs/dir_straight.gif"
+          "gif": "gifs/dir_straight.gif",
+          "bg_contrast": "⚠ RU «прямо» = направо/напред (не «направо» = надясно)"
         },
         {
           "en": "Stop",
@@ -464,7 +470,8 @@
           "target": "Я возьму это",
           "transliteration": "ya voz'mu eto",
           "stressed": "Я возьму́ э́то",
-          "bg": "Ще взема това"
+          "bg": "Ще взема това",
+          "bg_contrast": "БГ «ще взема» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "Cash",
@@ -591,7 +598,8 @@
           "target": "На выходных",
           "transliteration": "na vykhodnykh",
           "stressed": "На выходны́х",
-          "bg": "През уикенда"
+          "bg": "През уикенда",
+          "bg_contrast": "БГ «уикенда» (член) → в RU няма определителен член"
         }
       ],
       "gif": "gifs/routines.gif",
@@ -661,7 +669,8 @@
           "target": "Я отправлю письмо",
           "transliteration": "ya otpravlyu pis'mo",
           "stressed": "Я отпра́влю письмо́",
-          "bg": "Ще изпратя имейл"
+          "bg": "Ще изпратя имейл",
+          "bg_contrast": "БГ «ще изпратя» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "The deadline",
@@ -705,7 +714,8 @@
           "transliteration": "u menya bolit golova",
           "stressed": "У меня́ боли́т голова́",
           "bg": "Боли ме главата",
-          "gif": "gifs/health.gif"
+          "gif": "gifs/health.gif",
+          "bg_contrast": "БГ «главата» (член) → в RU няма определителен член"
         },
         {
           "en": "I have a fever",
@@ -719,7 +729,8 @@
           "target": "Мне нужен врач",
           "transliteration": "mne nuzhen vrach",
           "stressed": "Мне ну́жен врач",
-          "bg": "Имам нужда от лекар"
+          "bg": "Имам нужда от лекар",
+          "bg_contrast": "⚠ RU «врач» = лекар · БГ «врач» = знахар/магьосник"
         },
         {
           "en": "The pharmacy",
@@ -782,7 +793,8 @@
           "transliteration": "khoroshaya pogoda",
           "stressed": "Хоро́шая пого́да",
           "bg": "Хубаво време",
-          "gif": "gifs/weather.gif"
+          "gif": "gifs/weather.gif",
+          "bg_contrast": "⚠ RU «погода» = време (метеорологично)"
         },
         {
           "en": "It's raining",
@@ -867,7 +879,8 @@
           "transliteration": "moya kvartira",
           "stressed": "Моя́ кварти́ра",
           "bg": "Моят апартамент",
-          "gif": "gifs/home.gif"
+          "gif": "gifs/home.gif",
+          "bg_contrast": "⚠ RU «квартира» = апартамент (дори собствен)"
         },
         {
           "en": "The kitchen",
@@ -909,14 +922,16 @@
           "target": "Стол",
           "transliteration": "stol",
           "stressed": "Стол",
-          "bg": "Маса"
+          "bg": "Маса",
+          "bg_contrast": "⚠ RU «стол» = маса · БГ «стол» = RU «стул»"
         },
         {
           "en": "The chair",
           "target": "Стул",
           "transliteration": "stul",
           "stressed": "Стул",
-          "bg": "Стол"
+          "bg": "Стол",
+          "bg_contrast": "⚠ RU «стул» = стол · БГ «стол» (маса в RU = «стол»)"
         },
         {
           "en": "The lamp",
@@ -959,7 +974,8 @@
           "target": "Я ходил в кино",
           "transliteration": "ya khodil v kino",
           "stressed": "Я ходи́л в кино́",
-          "bg": "Ходих на кино"
+          "bg": "Ходих на кино",
+          "bg_contrast": "БГ «на кино» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "I met a friend",
@@ -987,14 +1003,16 @@
           "target": "На прошлой неделе",
           "transliteration": "na proshloy nedele",
           "stressed": "На про́шлой неде́ле",
-          "bg": "Миналата седмица"
+          "bg": "Миналата седмица",
+          "bg_contrast": "БГ «миналата» (член) → в RU няма определителен член"
         },
         {
           "en": "Last summer",
           "target": "Прошлым летом",
           "transliteration": "proshlym letom",
           "stressed": "Про́шлым ле́том",
-          "bg": "Миналото лято"
+          "bg": "Миналото лято",
+          "bg_contrast": "БГ «миналото» (член) → в RU няма определителен член"
         },
         {
           "en": "I bought…",
@@ -1050,7 +1068,8 @@
           "stressed": "Я не со́всем с э́тим согла́сен",
           "transliteration": "ya ne sovsem s etim soglasen",
           "bg": "Не съм съвсем съгласен с това",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «с това» → RU творителен падеж"
         },
         {
           "en": "On the one hand, it's convenient",
@@ -1074,7 +1093,8 @@
           "stressed": "Мне ка́жется, сто́ит попро́бовать",
           "transliteration": "mne kazhetsya, stoit poprobovat'",
           "bg": "Струва ми се, че си заслужава да опитаме",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да опитаме» → RU инфинитив (без «да») · БГ «струва се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Everything depends on the situation",
@@ -1082,7 +1102,8 @@
           "stressed": "Всё зави́сит от ситуа́ции",
           "transliteration": "vsyo zavisit ot situatsii",
           "bg": "Всичко зависи от ситуацията",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «ситуацията» (член) → в RU няма определителен член"
         },
         {
           "en": "That's a good question",
@@ -1114,7 +1135,8 @@
           "stressed": "Дава́й обсу́дим дета́ли",
           "transliteration": "davay obsudim detali",
           "bg": "Хайде да обсъдим детайлите",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да обсъдим» → RU инфинитив (без «да») · БГ «детайлите» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1144,7 +1166,8 @@
           "stressed": "Мы е́дем в го́ры на выходны́е",
           "transliteration": "my yedem v gory na vykhodnye",
           "bg": "Отиваме на планина за уикенда",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «уикенда» (член) → в RU няма определителен член"
         },
         {
           "en": "The train arrived without delay",
@@ -1152,7 +1175,8 @@
           "stressed": "По́езд прие́хал без опозда́ния",
           "transliteration": "poyezd priyekhal bez opozdaniya",
           "bg": "Влакът пристигна без закъснение",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «влакът» (член) → в RU няма определителен член"
         },
         {
           "en": "He left yesterday evening",
@@ -1168,7 +1192,8 @@
           "stressed": "Перейди́те доро́гу на светофо́ре",
           "transliteration": "pereydite dorogu na svetofore",
           "bg": "Пресечете улицата на светофара",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «улицата» (член) → в RU няма определителен член"
         },
         {
           "en": "I dropped by the shop on the way",
@@ -1176,7 +1201,8 @@
           "stressed": "Я зашёл в магази́н по пути́",
           "transliteration": "ya zashyol v magazin po puti",
           "bg": "Отбих се в магазина по пътя",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «магазина» (член) → в RU няма определителен член"
         },
         {
           "en": "The plane departs in an hour",
@@ -1184,7 +1210,8 @@
           "stressed": "Самолёт вылета́ет че́рез час",
           "transliteration": "samolyot vyletayet cherez chas",
           "bg": "Самолетът излита след час",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "⚠ RU «через» = през / след (време) · БГ «чрез» = RU «через/путём» · БГ «самолетът» (член) → в RU няма определителен член"
         },
         {
           "en": "We strolled through the city center",
@@ -1192,7 +1219,8 @@
           "stressed": "Мы прошлись по це́нтру го́рода",
           "transliteration": "my proshlis' po tsentru goroda",
           "bg": "Разходихме се из центъра на града",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «на града» → RU род./дат. падеж (без «на») · БГ «центъра» (член) → в RU няма определителен член"
         },
         {
           "en": "Where do I need to get off?",
@@ -1200,7 +1228,8 @@
           "stressed": "Где ну́жно выходи́ть?",
           "transliteration": "gde nuzhno vykhodit'?",
           "bg": "Къде трябва да сляза?",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да сляза» → RU инфинитив (без «да»)"
         },
         {
           "en": "I got home in half an hour",
@@ -1238,7 +1267,8 @@
           "stressed": "Не пережива́й, всё нала́дится",
           "transliteration": "ne perezhivay, vsyo naladitsya",
           "bg": "Не се притеснявай, всичко ще се оправи",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «ще оправи» → RU бъдеще време (без «ще») · БГ «притеснявай се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Sorry, I didn't mean to hurt you",
@@ -1246,7 +1276,8 @@
           "stressed": "Прости́, я не хоте́л тебя́ оби́деть",
           "transliteration": "prosti, ya ne khotel tebya obidet'",
           "bg": "Извинявай, не исках да те обидя",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да обидя» → RU инфинитив (без «да»)"
         },
         {
           "en": "He and I have been friends for a long time",
@@ -1254,7 +1285,8 @@
           "stressed": "Мы с ним давно́ дру́жим",
           "transliteration": "my s nim davno druzhim",
           "bg": "С него сме приятели отдавна",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «с него» → RU творителен падеж"
         },
         {
           "en": "I miss my family",
@@ -1262,7 +1294,8 @@
           "stressed": "Я скуча́ю по семье́",
           "transliteration": "ya skuchayu po sem'ye",
           "bg": "Липсва ми семейството",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «семейството» (член) → в RU няма определителен член"
         },
         {
           "en": "Thank you for the support",
@@ -1270,7 +1303,8 @@
           "stressed": "Спаси́бо за подде́ржку",
           "transliteration": "spasibo za podderzhku",
           "bg": "Благодаря за подкрепата",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «подкрепата» (член) → в RU няма определителен член"
         },
         {
           "en": "We quickly found common ground",
@@ -1294,7 +1328,8 @@
           "stressed": "Мне неловко об э́том проси́ть",
           "transliteration": "mne nelovko ob etom prosit'",
           "bg": "Неудобно ми е да моля за това",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "⚠ RU «просить» = моля · БГ «прося» = прося милостиня · БГ «да моля» → RU инфинитив (без «да»)"
         },
         {
           "en": "Take care of yourself!",
@@ -1324,7 +1359,8 @@
           "transliteration": "u menya razryadilsya telefon",
           "bg": "Батерията на телефона ми падна",
           "register": "Neutral",
-          "gif": "gifs/tech.gif"
+          "gif": "gifs/tech.gif",
+          "bg_contrast": "БГ «на телефона» → RU род./дат. падеж (без «на») · БГ «батерията» (член) → в RU няма определителен член"
         },
         {
           "en": "The internet is lagging today",
@@ -1332,7 +1368,8 @@
           "stressed": "Интерне́т сего́дня тормози́т",
           "transliteration": "internet segodnya tormozit",
           "bg": "Интернетът днес бави",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «интернетът» (член) → в RU няма определителен член"
         },
         {
           "en": "Send me the link, please",
@@ -1340,7 +1377,8 @@
           "stressed": "Пришли́ мне ссы́лку, пожа́луйста",
           "transliteration": "prishli mne ssylku, pozhaluysta",
           "bg": "Изпрати ми линка, моля",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «линка» (член) → в RU няма определителен член"
         },
         {
           "en": "I need to update the app",
@@ -1348,7 +1386,8 @@
           "stressed": "Ну́жно обнови́ть приложе́ние",
           "transliteration": "nuzhno obnovit' prilozheniye",
           "bg": "Трябва да обновя приложението",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да обновя» → RU инфинитив (без «да») · БГ «приложението» (член) → в RU няма определителен член"
         },
         {
           "en": "I work remotely from home",
@@ -1372,7 +1411,8 @@
           "stressed": "Я забы́л паро́ль от акка́унта",
           "transliteration": "ya zabyl parol' ot akkaunta",
           "bg": "Забравих паролата за акаунта си",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «паролата» (член) → в RU няма определителен член"
         },
         {
           "en": "Save a backup copy",
@@ -1388,7 +1428,8 @@
           "stressed": "Созвони́мся по видеосвя́зи",
           "transliteration": "sozvonimsya po videosvyazi",
           "bg": "Ще се чуем по видеовръзка",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «ще чуем» → RU бъдеще време (без «ще») · БГ «чуем се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "This service works offline",
@@ -1434,7 +1475,8 @@
           "stressed": "Сюже́т оказался неожида́нным",
           "transliteration": "syuzhet okazalsya neozhidannym",
           "bg": "Сюжетът се оказа неочакван",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «сюжетът» (член) → в RU няма определителен член · БГ «оказа се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "We bought tickets to the theater",
@@ -1450,7 +1492,8 @@
           "stressed": "Вы́ставка откры́та до конца́ ме́сяца",
           "transliteration": "vystavka otkryta do kontsa mesyatsa",
           "bg": "Изложбата е отворена до края на месеца",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «на месеца» → RU род./дат. падеж (без «на») · БГ «изложбата» (член) → в RU няма определителен член"
         },
         {
           "en": "The actors performed brilliantly",
@@ -1458,7 +1501,8 @@
           "stressed": "Актёры игра́ли блестя́ще",
           "transliteration": "aktyory igrali blestyashche",
           "bg": "Актьорите играха блестящо",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «актьорите» (член) → в RU няма определителен член"
         },
         {
           "en": "I prefer reading in the original",
@@ -1466,7 +1510,8 @@
           "stressed": "Я предпочита́ю чита́ть в оригина́ле",
           "transliteration": "ya predpochitayu chitat' v originale",
           "bg": "Предпочитам да чета в оригинал",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да чета» → RU инфинитив (без «да»)"
         },
         {
           "en": "Recommend a good series",
@@ -1482,7 +1527,8 @@
           "stressed": "Му́зыка создала́ осо́бую атмосфе́ру",
           "transliteration": "muzyka sozdala osobuyu atmosferu",
           "bg": "Музиката създаде особена атмосфера",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «музиката» (член) → в RU няма определителен член"
         },
         {
           "en": "Classical literature is always relevant",
@@ -1490,7 +1536,8 @@
           "stressed": "Класси́ческая литерату́ра всегда́ актуа́льна",
           "transliteration": "klassicheskaya literatura vsegda aktual'na",
           "bg": "Класическата литература винаги е актуална",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «класическата» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1511,7 +1558,8 @@
           "stressed": "Е́сли бы я знал ра́ньше, я бы пришёл",
           "transliteration": "yesli by ya znal ran'she, ya by prishyol",
           "bg": "Ако бях знаел по-рано, щях да дойда",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да дойда» → RU инфинитив (без «да»)"
         },
         {
           "en": "I dream of speaking Russian fluently",
@@ -1519,7 +1567,8 @@
           "stressed": "Я мечта́ю свобо́дно говори́ть по-ру́сски",
           "transliteration": "ya mechtayu svobodno govorit' po-russki",
           "bg": "Мечтая да говоря руски свободно",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да говоря» → RU инфинитив (без «да»)"
         },
         {
           "en": "Next year we are planning a move",
@@ -1535,7 +1584,8 @@
           "stressed": "Наде́юсь, всё полу́чится",
           "transliteration": "nadeyus', vsyo poluchitsya",
           "bg": "Надявам се всичко да се получи",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да получи» → RU инфинитив (без «да») · БГ «надявам се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "I want you to come with me",
@@ -1543,7 +1593,8 @@
           "stressed": "Я хочу́, что́бы ты пошёл со мной",
           "transliteration": "ya khochu, chtoby ty poshyol so mnoy",
           "bg": "Искам да дойдеш с мен",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да дойдеш» → RU «чтобы» + мин. вр. · БГ «с мен» → RU творителен падеж"
         },
         {
           "en": "I need to set a clear goal",
@@ -1551,7 +1602,8 @@
           "stressed": "Мне ну́жно поста́вить чёткую цель",
           "transliteration": "mne nuzhno postavit' chyotkuyu tsel'",
           "bg": "Трябва да си поставя ясна цел",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да поставя» → RU инфинитив (без «да»)"
         },
         {
           "en": "Weather permitting, we'll go to the park",
@@ -1559,7 +1611,8 @@
           "stressed": "Е́сли пого́да позво́лит, пойдём в парк",
           "transliteration": "yesli pogoda pozvolit, poydyom v park",
           "bg": "Ако времето позволи, ще отидем в парка",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "⚠ RU «погода» = време (метеорологично) · БГ «ще отидем» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "I would gladly take part",
@@ -1567,7 +1620,8 @@
           "stressed": "Я бы с удово́льствием поуча́ствовал",
           "transliteration": "ya by s udovol'stviyem pouchastvoval",
           "bg": "Бих участвал с удоволствие",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «с удоволствие» → RU творителен падеж"
         },
         {
           "en": "This may take several weeks",
@@ -1575,7 +1629,8 @@
           "stressed": "Э́то мо́жет заня́ть не́сколько неде́ль",
           "transliteration": "eto mozhet zanyat' neskol'ko nedel'",
           "bg": "Това може да отнеме няколко седмици",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да отнеме» → RU инфинитив (без «да»)"
         },
         {
           "en": "The main thing is not to give up",
@@ -1583,7 +1638,8 @@
           "stressed": "Главное — не сдава́ться",
           "transliteration": "glavnoye — ne sdavat'sya",
           "bg": "Най-важното е да не се предаваш",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да предаваш» → RU инфинитив (без «да») · БГ «най-важното» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1605,7 +1661,8 @@
           "transliteration": "davayte obsudim klyuchevye usloviya sdelki",
           "bg": "Нека обсъдим ключовите условия на сделката",
           "register": "Formal",
-          "gif": "gifs/business.gif"
+          "gif": "gifs/business.gif",
+          "bg_contrast": "БГ «на сделката» → RU род./дат. падеж (без «на») · БГ «ключовите» (член) → в RU няма определителен член"
         },
         {
           "en": "We need to reduce costs",
@@ -1613,7 +1670,8 @@
           "stressed": "Нам необходи́мо сократи́ть изде́ржки",
           "transliteration": "nam neobkhodimo sokratit' izderzhki",
           "bg": "Необходимо е да намалим разходите",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да намалим» → RU инфинитив (без «да») · БГ «разходите» (член) → в RU няма определителен член"
         },
         {
           "en": "The proposal looks mutually beneficial",
@@ -1621,7 +1679,8 @@
           "stressed": "Предложе́ние вы́глядит взаимовы́годным",
           "transliteration": "predlozheniye vyglyadit vzaimovygodnym",
           "bg": "Предложението изглежда взаимноизгодно",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "⚠ RU «предложение» = изречение И предложение · БГ «предложението» (член) → в RU няма определителен член"
         },
         {
           "en": "The deadlines will have to be revised",
@@ -1629,7 +1688,8 @@
           "stressed": "Сро́ки придётся пересмотре́ть",
           "transliteration": "sroki pridyotsya peresmotret'",
           "bg": "Сроковете ще трябва да бъдат преразгледани",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да преразгледани» → RU инфинитив (без «да») · БГ «ще трябва» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "We are ready to meet halfway",
@@ -1637,7 +1697,8 @@
           "stressed": "Мы гото́вы пойти́ навстре́чу",
           "transliteration": "my gotovy poyti navstrechu",
           "bg": "Готови сме да направим компромис",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да направим» → RU инфинитив (без «да»)"
         },
         {
           "en": "The budget has already been approved by management",
@@ -1645,7 +1706,8 @@
           "stressed": "Бюдже́т уже́ утверждён руково́дством",
           "transliteration": "byudzhet uzhe utverzhdyon rukovodstvom",
           "bg": "Бюджетът вече е утвърден от ръководството",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «бюджетът» (член) → в RU няма определителен член"
         },
         {
           "en": "Who is responsible for project delivery?",
@@ -1653,7 +1715,8 @@
           "stressed": "Кто отвеча́ет за реализа́цию прое́кта?",
           "transliteration": "kto otvechayet za realizatsiyu proyekta?",
           "bg": "Кой отговаря за изпълнението на проекта?",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на проекта» → RU род./дат. падеж (без «на») · БГ «изпълнението» (член) → в RU няма определителен член"
         },
         {
           "en": "The presentation needs refinement",
@@ -1661,7 +1724,8 @@
           "stressed": "Тре́буется дорабо́тать презента́цию",
           "transliteration": "trebuyetsya dorabotat' prezentatsiyu",
           "bg": "Презентацията трябва да се доработи",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да доработи» → RU инфинитив (без «да») · БГ «презентацията» (член) → в RU няма определителен член"
         },
         {
           "en": "We have reached steady growth",
@@ -1677,7 +1741,8 @@
           "stressed": "Подведём ито́ги на́шей встре́чи",
           "transliteration": "podvedyom itogi nashey vstrechi",
           "bg": "Нека обобщим резултатите от срещата ни",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «резултатите» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1706,7 +1771,8 @@
           "stressed": "У́ровень инфля́ции остаётся высо́ким",
           "transliteration": "uroven' inflyatsii ostayotsya vysokim",
           "bg": "Нивото на инфлацията остава високо",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на инфлацията» → RU род./дат. падеж (без «на») · БГ «нивото» (член) → в RU няма определителен член"
         },
         {
           "en": "It's important to verify information sources",
@@ -1714,7 +1780,8 @@
           "stressed": "Ва́жно проверя́ть исто́чники информа́ции",
           "transliteration": "vazhno proveryat' istochniki informatsii",
           "bg": "Важно е да се проверяват източниците на информация",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да проверяват» → RU инфинитив (без «да») · БГ «на информация» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "Protecting the environment is a shared task",
@@ -1722,7 +1789,8 @@
           "stressed": "Защи́та окружа́ющей среды́ — о́бщая зада́ча",
           "transliteration": "zashchita okruzhayushchey sredy — obshchaya zadacha",
           "bg": "Опазването на околната среда е обща задача",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на среда» → RU род./дат. падеж (без «на») · БГ «опазването» (член) → в RU няма определителен член"
         },
         {
           "en": "Public opinion is gradually shifting",
@@ -1730,7 +1798,8 @@
           "stressed": "Обще́ственное мне́ние постепенно меня́ется",
           "transliteration": "obshchestvennoye mneniye postepenno menyayetsya",
           "bg": "Общественото мнение постепенно се променя",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «общественото» (член) → в RU няма определителен член · БГ «променя се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "The reform affects millions of citizens",
@@ -1738,7 +1807,8 @@
           "stressed": "Рефо́рма затра́гивает миллио́ны гра́ждан",
           "transliteration": "reforma zatragivayet milliony grazhdan",
           "bg": "Реформата засяга милиони граждани",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «реформата» (член) → в RU няма определителен член"
         },
         {
           "en": "The article cites compelling facts",
@@ -1746,7 +1816,8 @@
           "stressed": "В ста́тье приво́дятся убеди́тельные фа́кты",
           "transliteration": "v stat'ye privodyatsya ubeditel'nye fakty",
           "bg": "В статията се привеждат убедителни факти",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «статията» (член) → в RU няма определителен член · БГ «привеждат се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Social networks shape the daily agenda",
@@ -1754,7 +1825,8 @@
           "stressed": "Социа́льные се́ти влия́ют на по́вестку дня",
           "transliteration": "sotsial'nye seti vliyayut na povestku dnya",
           "bg": "Социалните мрежи влияят на дневния ред",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «социалните» (член) → в RU няма определителен член"
         },
         {
           "en": "The generation gap is noticeable",
@@ -1762,7 +1834,8 @@
           "stressed": "Разры́в ме́жду поколе́ниями заме́тен",
           "transliteration": "razryv mezhdu pokoleniyami zameten",
           "bg": "Разликата между поколенията е забележима",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «разликата» (член) → в RU няма определителен член"
         },
         {
           "en": "The long-term consequences are still unclear",
@@ -1770,7 +1843,8 @@
           "stressed": "До́лгосрочные после́дствия пока́ неясны́",
           "transliteration": "dolgosrochnye posledstviya poka neyasny",
           "bg": "Дългосрочните последици все още са неясни",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «дългосрочните» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1800,7 +1874,8 @@
           "stressed": "Ни пу́ха ни пера́!",
           "transliteration": "ni pukha ni pera!",
           "bg": "На добър час! / Успех!",
-          "register": "Idiom"
+          "register": "Idiom",
+          "bg_contrast": "БГ «на час» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "Don't pull my leg / don't feed me nonsense",
@@ -1816,7 +1891,8 @@
           "stressed": "Я сего́дня не в свое́й таре́лке",
           "transliteration": "ya segodnya ne v svoyey tarelke",
           "bg": "Днес не съм на себе си",
-          "register": "Idiom"
+          "register": "Idiom",
+          "bg_contrast": "БГ «на себе» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "Stop idling around!",
@@ -1832,7 +1908,8 @@
           "stressed": "Э́то ка́пля в мо́ре",
           "transliteration": "eto kaplya v more",
           "bg": "Това е капка в морето",
-          "register": "Idiom"
+          "register": "Idiom",
+          "bg_contrast": "БГ «морето» (член) → в RU няма определителен член"
         },
         {
           "en": "He knows this city like the back of his hand",
@@ -1840,7 +1917,8 @@
           "stressed": "Он зна́ет э́тот го́род как свои́ пять па́льцев",
           "transliteration": "on znayet etot gorod kak svoi pyat' pal'tsev",
           "bg": "Той познава града като петте си пръста",
-          "register": "Idiom"
+          "register": "Idiom",
+          "bg_contrast": "БГ «града» (член) → в RU няма определителен член"
         },
         {
           "en": "We hit the nail on the head",
@@ -1848,7 +1926,8 @@
           "stressed": "Мы попа́ли в то́чку",
           "transliteration": "my popali v tochku",
           "bg": "Уцелихме право в целта",
-          "register": "Idiom"
+          "register": "Idiom",
+          "bg_contrast": "БГ «целта» (член) → в RU няма определителен член"
         },
         {
           "en": "Don't make a rash decision",
@@ -1864,7 +1943,8 @@
           "stressed": "Де́ло в шля́пе!",
           "transliteration": "delo v shlyape!",
           "bg": "Работата е опечена!",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «работата» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -1885,7 +1965,8 @@
           "stressed": "Вряд ли э́то срабо́тает",
           "transliteration": "vryad li eto srabotayet",
           "bg": "Едва ли това ще проработи",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «ще проработи» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "It's worth noting one important detail",
@@ -1893,7 +1974,8 @@
           "stressed": "Сто́ит отме́тить одну́ ва́жную дета́ль",
           "transliteration": "stoit otmetit' odnu vazhnuyu detal'",
           "bg": "Заслужава си да отбележим един важен детайл",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да отбележим» → RU инфинитив (без «да»)"
         },
         {
           "en": "Most likely, we will make it on time",
@@ -1901,7 +1983,8 @@
           "stressed": "Скоре́е всего́, мы успе́ем в срок",
           "transliteration": "skoreye vsego, my uspeyen v srok",
           "bg": "Най-вероятно ще успеем в срок",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «ще успеем» → RU бъдеще време (без «ще»)"
         },
         {
           "en": "It's not a given that this is the best option",
@@ -1909,7 +1992,8 @@
           "stressed": "Не факт, что э́то лу́чший вариа́нт",
           "transliteration": "ne fakt, chto eto luchshiy variant",
           "bg": "Не е сигурно, че това е най-добрият вариант",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «най-добрият» (член) → в RU няма определителен член"
         },
         {
           "en": "Essentially, we're saying the same thing",
@@ -1925,7 +2009,8 @@
           "stressed": "С э́тим тру́дно поспо́рить",
           "transliteration": "s etim trudno posporit'",
           "bg": "С това е трудно да се спори",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да спори» → RU инфинитив (без «да») · БГ «с това» → RU творителен падеж"
         },
         {
           "en": "Suppose you're right",
@@ -1933,7 +2018,8 @@
           "stressed": "Допу́стим, вы пра́вы",
           "transliteration": "dopustim, vy pravy",
           "bg": "Да допуснем, че сте прав",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «да допуснем» → RU инфинитив (без «да»)"
         },
         {
           "en": "It's possible that plans will change",
@@ -1941,7 +2027,8 @@
           "stressed": "Не исключено́, что пла́ны изме́нятся",
           "transliteration": "ne isklyucheno, chto plany izmenyatsya",
           "bg": "Не е изключено плановете да се променят",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да променят» → RU инфинитив (без «да») · БГ «плановете» (член) → в RU няма определителен член"
         },
         {
           "en": "At first glance everything is simple",
@@ -1957,7 +2044,8 @@
           "stressed": "Е́сли вду́маться, логика здесь есть",
           "transliteration": "yesli vdumat'sya, logika zdes' yest'",
           "bg": "Ако се замислиш, тук има логика",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «замислиш се» → RU слята наставка -ся/-сь"
         }
       ]
     },
@@ -1979,7 +2067,8 @@
           "transliteration": "issledovaniye podtverdilo etu gipotezu",
           "bg": "Изследването потвърди тази хипотеза",
           "register": "Formal",
-          "gif": "gifs/science.gif"
+          "gif": "gifs/science.gif",
+          "bg_contrast": "БГ «изследването» (член) → в RU няма определителен член"
         },
         {
           "en": "The cause-and-effect link is clear",
@@ -1987,7 +2076,8 @@
           "stressed": "Причи́нно-сле́дственная связь очеви́дна",
           "transliteration": "prichinno-sledstvennaya svyaz' ochevidna",
           "bg": "Причинно-следствената връзка е очевидна",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «причинно-следствената» (член) → в RU няма определителен член"
         },
         {
           "en": "Regular repetition strengthens memory",
@@ -1995,7 +2085,8 @@
           "stressed": "Регуля́рное повторе́ние укрепля́ет па́мять",
           "transliteration": "regulyarnoye povtoreniye ukreplyayet pamyat'",
           "bg": "Редовното повторение укрепва паметта",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «редовното» (член) → в RU няма определителен член"
         },
         {
           "en": "The data point to a new trend",
@@ -2003,7 +2094,8 @@
           "stressed": "Да́нные ука́зывают на но́вую тенде́нцию",
           "transliteration": "dannye ukazyvayut na novuyu tendentsiyu",
           "bg": "Данните показват нова тенденция",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «данните» (член) → в RU няма определителен член"
         },
         {
           "en": "The experiment yielded an unexpected result",
@@ -2011,7 +2103,8 @@
           "stressed": "Экспериме́нт дал неожида́нный результа́т",
           "transliteration": "eksperiment dal neozhidannyy rezul'tat",
           "bg": "Експериментът даде неочакван резултат",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «експериментът» (член) → в RU няма определителен член"
         },
         {
           "en": "Don't confuse correlation with causation",
@@ -2019,7 +2112,8 @@
           "stressed": "Не пу́тайте корреля́цию с причи́нностью",
           "transliteration": "ne putayte korrelyatsiyu s prichinnost'yu",
           "bg": "Не бъркайте корелацията с причинността",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «корелацията» (член) → в RU няма определителен член · БГ «с причинността» → RU творителен падеж"
         },
         {
           "en": "Stress affects decision-making",
@@ -2027,7 +2121,8 @@
           "stressed": "Стресс влия́ет на приня́тие реше́ний",
           "transliteration": "stress vliyayet na prinyatiye resheniy",
           "bg": "Стресът влияе върху вземането на решения",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «стресът» (член) → в RU няма определителен член"
         },
         {
           "en": "The conclusions are based on observations",
@@ -2035,7 +2130,8 @@
           "stressed": "Вы́воды основа́ны на наблюде́ниях",
           "transliteration": "vyvody osnovany na nablyudeniyakh",
           "bg": "Изводите се основават на наблюдения",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «изводите» (член) → в RU няма определителен член"
         },
         {
           "en": "Further analysis needs to be conducted",
@@ -2043,7 +2139,8 @@
           "stressed": "Необходимо провести́ дополни́тельный ана́лиз",
           "transliteration": "neobkhodimo provesti dopolnitel'nyy analiz",
           "bg": "Необходимо е да се направи допълнителен анализ",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да направи» → RU инфинитив (без «да»)"
         },
         {
           "en": "Cognitive biases hinder objectivity",
@@ -2051,7 +2148,8 @@
           "stressed": "Когнити́вные искаже́ния меша́ют объекти́вности",
           "transliteration": "kognitivnye iskazheniya meshayut ob'yektivnosti",
           "bg": "Когнитивните изкривявания пречат на обективността",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на обективността» → RU род./дат. падеж (без «на») · БГ «когнитивните» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -2072,7 +2170,8 @@
           "stressed": "Вы́йдя из до́ма, я заме́тил тума́н",
           "transliteration": "vyydya iz doma, ya zametil tuman",
           "bg": "Излизайки от вкъщи, забелязах мъглата",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «мъглата» (член) → в RU няма определителен член"
         },
         {
           "en": "As soon as it got dark, the streetlights came on",
@@ -2080,7 +2179,8 @@
           "stressed": "Как то́лько стемне́ло, зажгли́сь фонари́",
           "transliteration": "kak tol'ko stemnelo, zazhglis' fonari",
           "bg": "Щом се стъмни, уличните лампи светнаха",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «уличните» (член) → в RU няма определителен член · БГ «стъмни се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Meanwhile time was flying swiftly",
@@ -2088,7 +2188,8 @@
           "stressed": "Ме́жду тем вре́мя стреми́тельно лете́ло",
           "transliteration": "mezhdu tem vremya stremitel'no letelo",
           "bg": "Междувременно времето летеше стремително",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «времето» (член) → в RU няма определителен член"
         },
         {
           "en": "Without waiting for an answer, she opened the door",
@@ -2096,7 +2197,8 @@
           "stressed": "Не дожида́ясь отве́та, она́ откры́ла дверь",
           "transliteration": "ne dozhidayas' otveta, ona otkryla dver'",
           "bg": "Без да чака отговор, тя отвори вратата",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «да чака» → RU инфинитив (без «да») · БГ «вратата» (член) → в RU няма определителен член"
         },
         {
           "en": "Suddenly a strange sound rang out",
@@ -2104,7 +2206,8 @@
           "stressed": "Вдруг разда́лся стра́нный звук",
           "transliteration": "vdrug razdalsya strannyy zvuk",
           "bg": "Изведнъж се разнесе странен звук",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «разнесе се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "It turned out the key had been left inside",
@@ -2112,7 +2215,8 @@
           "stressed": "Оказа́лось, что ключ оста́лся внутри́",
           "transliteration": "okazalos', chto klyuch ostalsya vnutri",
           "bg": "Оказа се, че ключът е останал вътре",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «ключът» (член) → в RU няма определителен член · БГ «оказа се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Remembering the meeting, he quickened his pace",
@@ -2120,7 +2224,8 @@
           "stressed": "Вспо́мнив о встре́че, он уско́рил шаг",
           "transliteration": "vspomniv o vstreche, on uskoril shag",
           "bg": "Спомняйки си за срещата, той ускори крачка",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «срещата» (член) → в RU няма определителен член"
         },
         {
           "en": "To our surprise, the hall was packed",
@@ -2128,7 +2233,8 @@
           "stressed": "К на́шему удивле́нию, зал был полон",
           "transliteration": "k nashemu udivleniyu, zal byl polon",
           "bg": "За наша изненада залата беше пълна",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «залата» (член) → в RU няма определителен член"
         },
         {
           "en": "Since then, much has changed",
@@ -2136,7 +2242,8 @@
           "stressed": "С тех пор мно́гое измени́лось",
           "transliteration": "s tekh por mnogoye izmenilos'",
           "bg": "Оттогава много неща се промениха",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «промениха се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "This story stayed in memory for a long time",
@@ -2144,7 +2251,8 @@
           "stressed": "Э́та исто́рия надолго оста́лась в па́мяти",
           "transliteration": "eta istoriya nadolgo ostalas' v pamyati",
           "bg": "Тази история остана дълго в паметта",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «паметта» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -2166,7 +2274,8 @@
           "transliteration": "vopreki raskhozhemu mneniyu, situatsiya slozhneye",
           "bg": "Въпреки разпространеното мнение ситуацията е по-сложна",
           "register": "Formal",
-          "gif": "gifs/rhetoric.gif"
+          "gif": "gifs/rhetoric.gif",
+          "bg_contrast": "БГ «разпространеното» (член) → в RU няма определителен член"
         },
         {
           "en": "It appears advisable to reconsider the strategy",
@@ -2174,7 +2283,8 @@
           "stressed": "Представля́ется целесообра́зным пересмотре́ть страте́гию",
           "transliteration": "predstavlyayetsya tselesoobraznym peresmotret' strategiyu",
           "bg": "Изглежда целесъобразно да преразгледаме стратегията",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да преразгледаме» → RU инфинитив (без «да») · БГ «стратегията» (член) → в RU няма определителен член"
         },
         {
           "en": "This thesis requires clarification",
@@ -2182,7 +2292,8 @@
           "stressed": "Э́тот те́зис нуждается в уточне́нии",
           "transliteration": "etot tezis nuzhdayetsya v utochnenii",
           "bg": "Тази теза се нуждае от уточнение",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «нуждае се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "One must not lose sight of the context",
@@ -2190,7 +2301,8 @@
           "stressed": "Нельзя́ упуска́ть из ви́ду контекст",
           "transliteration": "nel'zya upuskat' iz vidu kontekst",
           "bg": "Не бива да изпускаме от поглед контекста",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да изпускаме» → RU инфинитив (без «да») · БГ «контекста» (член) → в RU няма определителен член"
         },
         {
           "en": "The facts refute the initial assumption",
@@ -2198,7 +2310,8 @@
           "stressed": "Факты опроверга́ют первонача́льное предположе́ние",
           "transliteration": "fakty oprovergayut pervonachal'noye predpolozheniye",
           "bg": "Фактите опровергават първоначалното предположение",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «фактите» (член) → в RU няма определителен член"
         },
         {
           "en": "Nevertheless, the risk remains substantial",
@@ -2206,7 +2319,8 @@
           "stressed": "Тем не ме́нее, риск остаётся значи́тельным",
           "transliteration": "tem ne meneye, risk ostayotsya znachitel'nym",
           "bg": "Въпреки това рискът остава значителен",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «рискът» (член) → в RU няма определителен член"
         },
         {
           "en": "Moreover, this sets a precedent",
@@ -2230,7 +2344,8 @@
           "stressed": "Подо́бное обобще́ние сли́шком упроща́ет карти́ну",
           "transliteration": "podobnoye obobshcheniye slishkom uproshchayet kartinu",
           "bg": "Подобно обобщение твърде опростява картината",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «картината» (член) → в RU няма определителен член"
         },
         {
           "en": "Consequently, we need a comprehensive approach",
@@ -2276,7 +2391,8 @@
           "stressed": "Без труда́ не вы́ловишь и ры́бку из пруда́",
           "transliteration": "bez truda ne vylovish' i rybku iz pruda",
           "bg": "Без труд и рибка от езерото няма да уловиш",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «да уловиш» → RU инфинитив (без «да») · БГ «езерото» (член) → в RU няма определителен член"
         },
         {
           "en": "Things haven't budged an inch (Krylov)",
@@ -2292,7 +2408,8 @@
           "stressed": "Век живи́ — век учи́сь",
           "transliteration": "vek zhivi — vek uchis'",
           "bg": "Човек се учи, докато е жив",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «учи се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Repetition is the mother of learning",
@@ -2300,7 +2417,8 @@
           "stressed": "Повторе́ние — мать уче́ния",
           "transliteration": "povtoreniye — mat' ucheniya",
           "bg": "Повторението е майка на знанието",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «на знанието» → RU род./дат. падеж (без «на») · БГ «повторението» (член) → в RU няма определителен член"
         },
         {
           "en": "All that glitters is not gold",
@@ -2316,7 +2434,8 @@
           "stressed": "Овчи́нка вы́делки не сто́ит",
           "transliteration": "ovchinka vydelki ne stoit",
           "bg": "Не си струва усилията",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «усилията» (член) → в RU няма определителен член"
         },
         {
           "en": "The eyes are afraid, but the hands get it done",
@@ -2324,7 +2443,8 @@
           "stressed": "Глаза́ боя́тся, а ру́ки де́лают",
           "transliteration": "glaza boyatsya, a ruki delayut",
           "bg": "Очите се плашат, но ръцете работят",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «очите» (член) → в RU няма определителен член · БГ «плашат се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Sleep on it (morning is wiser than evening)",
@@ -2332,7 +2452,8 @@
           "stressed": "У́тро ве́чера мудрене́е",
           "transliteration": "utro vechera mudreneye",
           "bg": "Утрото е по-мъдро от вечерта",
-          "register": "Proverb"
+          "register": "Proverb",
+          "bg_contrast": "БГ «утрото» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -2353,7 +2474,8 @@
           "stressed": "В соотве́тствии с де́йствующим законода́тельством",
           "transliteration": "v sootvetstvii s deystvuyushchim zakonodatel'stvom",
           "bg": "В съответствие с действащото законодателство",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «действащото» (член) → в RU няма определителен член"
         },
         {
           "en": "I hereby confirm receipt of the documents",
@@ -2361,7 +2483,8 @@
           "stressed": "Настоя́щим подтвержда́ю получе́ние докуме́нтов",
           "transliteration": "nastoyashchim podtverzhdayu polucheniye dokumentov",
           "bg": "С настоящото потвърждавам получаването на документите",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на документите» → RU род./дат. падеж (без «на») · БГ «настоящото» (член) → в RU няма определителен член"
         },
         {
           "en": "The application is subject to review within ten days",
@@ -2369,7 +2492,8 @@
           "stressed": "Заявле́ние подлежи́т рассмотре́нию в десятидне́вный срок",
           "transliteration": "zayavleniye podlezhit rassmotreniyu v desyatidnevnyy srok",
           "bg": "Заявлението подлежи на разглеждане в десетдневен срок",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на разглеждане» → RU род./дат. падеж (без «на») · БГ «заявлението» (член) → в RU няма определителен член"
         },
         {
           "en": "Due to unforeseen circumstances",
@@ -2377,7 +2501,8 @@
           "stressed": "В си́лу непредви́денных обстоя́тельств",
           "transliteration": "v silu nepredvidennykh obstoyatel'stv",
           "bg": "По силата на непредвидени обстоятелства",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на обстоятелства» → RU род./дат. падеж (без «на») · БГ «силата» (член) → в RU няма определителен член"
         },
         {
           "en": "The parties undertake to maintain confidentiality",
@@ -2385,7 +2510,8 @@
           "stressed": "Сто́роны обязу́ются соблюда́ть конфиденциа́льность",
           "transliteration": "storony obyazuyutsya soblyudat' konfidentsial'nost'",
           "bg": "Страните се задължават да пазят конфиденциалност",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да пазят» → RU инфинитив (без «да») · БГ «страните» (член) → в RU няма определителен член"
         },
         {
           "en": "The contract enters into force upon signing",
@@ -2393,7 +2519,8 @@
           "stressed": "Догово́р вступа́ет в си́лу с моме́нта подписа́ния",
           "transliteration": "dogovor vstupayet v silu s momenta podpisaniya",
           "bg": "Договорът влиза в сила от момента на подписването",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на подписването» → RU род./дат. падеж (без «на») · БГ «договорът» (член) → в RU няма определителен член"
         },
         {
           "en": "We request that this inquiry be reviewed as a priority",
@@ -2401,7 +2528,8 @@
           "stressed": "Про́сим рассмо́треть да́нный запро́с в приорите́тном поря́дке",
           "transliteration": "prosim rassmotret' dannyy zapros v prioritetnom poryadke",
           "bg": "Молим да разгледате това запитване с приоритет",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да разгледате» → RU инфинитив (без «да»)"
         },
         {
           "en": "Penalties are stipulated for non-compliance",
@@ -2409,7 +2537,8 @@
           "stressed": "При несоблюде́нии пра́вил предусмотре́ны са́нкции",
           "transliteration": "pri nesoblyudenii pravil predusmotreny sanktsii",
           "bg": "При неспазване на правилата са предвидени санкции",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «на правилата» → RU род./дат. падеж (без «на») · БГ «правилата» (член) → в RU няма определителен член"
         },
         {
           "en": "The document is duly certified",
@@ -2417,7 +2546,8 @@
           "stressed": "Докуме́нт заве́рен надлежа́щим о́бразом",
           "transliteration": "dokument zaveren nadlezhashchim obrazom",
           "bg": "Документът е заверен по надлежния ред",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «документът» (член) → в RU няма определителен член"
         },
         {
           "en": "Thank you in advance for your cooperation",
@@ -2425,7 +2555,8 @@
           "stressed": "Зара́нее благодарю́ за соде́йствие",
           "transliteration": "zaraneye blagodaryu za sodeystviye",
           "bg": "Предварително благодаря за съдействието",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «съдействието» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -2462,7 +2593,8 @@
           "stressed": "Как ни парадокса́льно, ограниче́ния помогли́",
           "transliteration": "kak ni paradoksal'no, ogranicheniya pomogli",
           "bg": "Колкото и парадоксално да е, ограниченията помогнаха",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «да е» → RU инфинитив (без «да») · БГ «ограниченията» (член) → в RU няма определителен член"
         },
         {
           "en": "Can't complain, everything is going well",
@@ -2470,7 +2602,8 @@
           "stressed": "Грех жа́ловаться, всё идёт хорошо́",
           "transliteration": "grekh zhalovat'sya, vsyo idyot khorosho",
           "bg": "Грях е да се оплаквам, всичко върви добре",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «да оплаквам» → RU инфинитив (без «да») · БГ «оплаквам се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "I told you so!",
@@ -2494,7 +2627,8 @@
           "stressed": "Ничего́ себе́ поворо́т собы́тий!",
           "transliteration": "nichego sebe povorot sobytiy!",
           "bg": "Какъв обрат на събитията!",
-          "register": "Colloquial"
+          "register": "Colloquial",
+          "bg_contrast": "БГ «на събитията» → RU род./дат. падеж (без «на») · БГ «събитията» (член) → в RU няма определителен член"
         },
         {
           "en": "That is perhaps too bold a claim",
@@ -2510,7 +2644,8 @@
           "stressed": "Де́ло да́же не в деньга́х",
           "transliteration": "delo dazhe ne v den'gakh",
           "bg": "Въпросът дори не е в парите",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «въпросът» (член) → в RU няма определителен член"
         },
         {
           "en": "After all, this is precisely what we were aiming for",
@@ -2518,7 +2653,8 @@
           "stressed": "Ведь и́менно э́того мы и добива́лись",
           "transliteration": "ved' imenno etogo my i dobivalis'",
           "bg": "Та нали именно към това се стремяхме",
-          "register": "Neutral"
+          "register": "Neutral",
+          "bg_contrast": "БГ «стремяхме се» → RU слята наставка -ся/-сь"
         }
       ]
     },
@@ -2539,7 +2675,8 @@
           "stressed": "Язы́к формиру́ет на́ше мировоззре́ние",
           "transliteration": "yazyk formiruyet nashe mirovozzreniye",
           "bg": "Езикът формира нашия мироглед",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «езикът» (член) → в RU няма определителен член"
         },
         {
           "en": "A deep contradiction lies within this",
@@ -2547,7 +2684,8 @@
           "stressed": "В э́том кро́ется глубо́кое противоре́чие",
           "transliteration": "v etom kroyetsya glubokoye protivorechiye",
           "bg": "В това се крие дълбоко противоречие",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «крие се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Freedom is inextricably linked to responsibility",
@@ -2555,7 +2693,8 @@
           "stressed": "Свобо́да неразры́вно свя́зана с отве́тственностью",
           "transliteration": "svoboda nerazryvno svyazana s otvetstvennost'yu",
           "bg": "Свободата е неразривно свързана с отговорността",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «свободата» (член) → в RU няма определителен член · БГ «с отговорността» → RU творителен падеж"
         },
         {
           "en": "A moral choice is rarely simple",
@@ -2563,7 +2702,8 @@
           "stressed": "Нра́вственный вы́бор ре́дко быва́ет просты́м",
           "transliteration": "nravstvennyy vybor redko byvayet prostym",
           "bg": "Нравственият избор рядко е прост",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «нравственият» (член) → в RU няма определителен член"
         },
         {
           "en": "Continuity across generations preserves culture",
@@ -2571,7 +2711,8 @@
           "stressed": "Прее́мственность поколе́ний сохраня́ет культу́ру",
           "transliteration": "preyemstvennost' pokoleniy sokhranyayet kul'turu",
           "bg": "Приемствеността между поколенията съхранява културата",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «приемствеността» (член) → в RU няма определителен член"
         },
         {
           "en": "Truth is often born in dialogue",
@@ -2579,7 +2720,8 @@
           "stressed": "И́стина ча́сто рожда́ется в диало́ге",
           "transliteration": "istina chasto rozhdayetsya v dialoge",
           "bg": "Истината често се ражда в диалог",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «истината» (член) → в RU няма определителен член · БГ «ражда се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Rethinking the past helps move forward",
@@ -2587,7 +2729,8 @@
           "stressed": "Переосмысле́ние про́шлого помога́ет идти́ вперёд",
           "transliteration": "pereosmysleniye proshlogo pomogayet idti vperyod",
           "bg": "Преосмислянето на миналото помага да вървим напред",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «да вървим» → RU инфинитив (без «да») · БГ «на миналото» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "Art reflects the spirit of an era",
@@ -2595,7 +2738,8 @@
           "stressed": "Иску́сство отража́ет дух эпо́хи",
           "transliteration": "iskusstvo otrazhayet dukh epokhi",
           "bg": "Изкуството отразява духа на епохата",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «на епохата» → RU род./дат. падеж (без «на») · БГ «изкуството» (член) → в RU няма определителен член"
         },
         {
           "en": "Underestimating the human factor is dangerous",
@@ -2603,7 +2747,8 @@
           "stressed": "Недооцени́ть челове́ческий фа́ктор опа́сно",
           "transliteration": "nedootsenit' chelovecheskiy faktor opasno",
           "bg": "Опасно е да подценим човешкия фактор",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да подценим» → RU инфинитив (без «да») · БГ «човешкия» (член) → в RU няма определителен член"
         },
         {
           "en": "The search for meaning is an eternal literary theme",
@@ -2611,7 +2756,8 @@
           "stressed": "Поиск смы́сла — ве́чная те́ма литерату́ры",
           "transliteration": "poisk smysla — vechnaya tema literatury",
           "bg": "Търсенето на смисъл е вечна тема в литературата",
-          "register": "Literary"
+          "register": "Literary",
+          "bg_contrast": "БГ «на смисъл» → RU род./дат. падеж (без «на») · БГ «търсенето» (член) → в RU няма определителен член"
         }
       ]
     },
@@ -2632,7 +2778,8 @@
           "stressed": "При всём уваже́нии, я вы́нужден возрази́ть",
           "transliteration": "pri vsyom uvazhenii, ya vynuzhden vozrazit'",
           "bg": "С цялото ми уважение, принуден съм да възразя",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да възразя» → RU инфинитив (без «да») · БГ «цялото» (член) → в RU няма определителен член"
         },
         {
           "en": "We managed to reach a consensus",
@@ -2640,7 +2787,8 @@
           "stressed": "Нам удало́сь дости́чь консе́нсуса",
           "transliteration": "nam udalos' dostich' konsensusa",
           "bg": "Успяхме да постигнем консенсус",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да постигнем» → RU инфинитив (без «да»)"
         },
         {
           "en": "We must settle our disagreements amicably",
@@ -2648,7 +2796,8 @@
           "stressed": "Необходимо урегули́ровать разногла́сия мирно",
           "transliteration": "neobkhodimo uregulirovat' raznoglasiya mirno",
           "bg": "Необходимо е да уредим разногласията мирно",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да уредим» → RU инфинитив (без «да») · БГ «разногласията» (член) → в RU няма определителен член"
         },
         {
           "en": "This gives us a strategic advantage",
@@ -2672,7 +2821,8 @@
           "stressed": "Предлага́ю вы́работать сбаланси́рованное реше́ние",
           "transliteration": "predlagayu vyrabotat' sbalansirovannoye resheniye",
           "bg": "Предлагам да изработим балансирано решение",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да изработим» → RU инфинитив (без «да»)"
         },
         {
           "en": "It is crucial to preserve partners' trust",
@@ -2680,7 +2830,8 @@
           "stressed": "Ва́жно сохрани́ть дове́рие партнёров",
           "transliteration": "vazhno sokhranit' doveriye partnyorov",
           "bg": "Важно е да запазим доверието на партньорите",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «да запазим» → RU инфинитив (без «да») · БГ «на партньорите» → RU род./дат. падеж (без «на»)"
         },
         {
           "en": "In a crisis, composure is prized",
@@ -2688,7 +2839,8 @@
           "stressed": "В кри́зисной ситуа́ции це́нится хладнокро́вие",
           "transliteration": "v krizisnoy situatsii tsenitsya khladnokroviye",
           "bg": "В кризисна ситуация се цени хладнокръвието",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «хладнокръвието» (член) → в RU няма определителен член · БГ «цени се» → RU слята наставка -ся/-сь"
         },
         {
           "en": "Let's avoid jumping to hasty conclusions",
@@ -2696,7 +2848,8 @@
           "stressed": "Давайте избежи́м поспе́шных вы́водов",
           "transliteration": "davayte izbezhim pospeshnykh vyvodov",
           "bg": "Нека избегнем прибързаните изводи",
-          "register": "Formal"
+          "register": "Formal",
+          "bg_contrast": "БГ «прибързаните» (член) → в RU няма определителен член"
         },
         {
           "en": "This step opens up new horizons",

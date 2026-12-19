@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.crossroads
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,8 +35,10 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -49,6 +52,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -57,6 +61,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -84,9 +89,8 @@ import com.rus07.app.data.model.Lesson
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusErrorLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.theme.RusRoyalGold
-import com.rus07.app.ui.theme.RusSuccessLight
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.theme.RusViolet
 import com.rus07.app.ui.util.LangType
@@ -290,6 +294,44 @@ fun CrossroadsScreen(
 ) {
     val state by vm.state.collectAsState()
     var autoStarted by rememberSaveable { mutableStateOf(false) }
+    var showExitConfirm by remember { mutableStateOf(false) }
+    val inActiveCrossroad = state.activeCheckpoint != null && !state.finished
+
+    fun handleBackAction() {
+        when {
+            inActiveCrossroad -> showExitConfirm = true
+            state.activeCheckpoint != null -> vm.exitCrossroad()
+            else -> onBack()
+        }
+    }
+
+    BackHandler(enabled = state.activeCheckpoint != null) {
+        handleBackAction()
+    }
+
+    if (showExitConfirm && state.activeCheckpoint != null) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("Leave Crossroad?") },
+            text = { Text("Your progress on this checkpoint will be lost.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        vm.exitCrossroad()
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = RusColors.error)
+                ) {
+                    Text("Leave")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitConfirm = false }) {
+                    Text("Keep going")
+                }
+            }
+        )
+    }
 
     LaunchedEffect(state.isLoading, initialCrossroadId) {
         if (!state.isLoading && !autoStarted && !initialCrossroadId.isNullOrBlank()) {
@@ -318,9 +360,7 @@ fun CrossroadsScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        if (state.activeCheckpoint != null) vm.exitCrossroad() else onBack()
-                    }) {
+                    IconButton(onClick = ::handleBackAction) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
@@ -518,7 +558,7 @@ private fun CrossroadsHub(
                 border = BorderStroke(
                     width = if (isNextActive) 2.dp else 1.dp,
                     color = when {
-                        isPassed -> RusSuccessLight.copy(alpha = 0.65f)
+                        isPassed -> RusColors.success.copy(alpha = 0.65f)
                         isNextActive -> accent
                         else -> MaterialTheme.colorScheme.outlineVariant
                     }
@@ -533,11 +573,11 @@ private fun CrossroadsHub(
                     ) {
                         Surface(
                             color = when {
-                                isPassed -> RusSuccessLight
+                                isPassed -> RusColors.success
                                 isAttemptable -> accent
                                 else -> MaterialTheme.colorScheme.outline
                             },
-                            contentColor = Color.White,
+                            contentColor = if (isPassed) RusColors.onSuccess else Color.White,
                             shape = TileShape,
                             modifier = Modifier.size(40.dp)
                         ) {
@@ -564,7 +604,7 @@ private fun CrossroadsHub(
                                     Text(
                                         text = "✓ Passed $passedPct%",
                                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = RusSuccessLight
+                                        color = RusColors.success
                                     )
                                 } else if (isNextActive) {
                                     Text(
@@ -808,14 +848,14 @@ private fun CrossroadRunnerView(
             val isCorrectOption = option == challenge.correctOption
             val borderColor = when {
                 !answered -> MaterialTheme.colorScheme.outlineVariant
-                isCorrectOption -> RusSuccessLight
-                isSelected -> RusErrorLight
+                isCorrectOption -> RusColors.success
+                isSelected -> RusColors.error
                 else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
             }
             val bgColor = when {
                 !answered -> MaterialTheme.colorScheme.surface
-                isCorrectOption -> RusSuccessLight.copy(alpha = 0.14f)
-                isSelected -> RusErrorLight.copy(alpha = 0.14f)
+                isCorrectOption -> RusColors.success.copy(alpha = 0.14f)
+                isSelected -> RusColors.error.copy(alpha = 0.14f)
                 else -> MaterialTheme.colorScheme.surface
             }
 
@@ -839,9 +879,9 @@ private fun CrossroadRunnerView(
                         modifier = Modifier.weight(1f)
                     )
                     if (answered && isCorrectOption) {
-                        Icon(Icons.Filled.CheckCircle, contentDescription = "Correct", tint = RusSuccessLight)
+                        Icon(Icons.Filled.CheckCircle, contentDescription = "Correct", tint = RusColors.success)
                     } else if (answered && isSelected) {
-                        Icon(Icons.Filled.Close, contentDescription = "Incorrect", tint = RusErrorLight)
+                        Icon(Icons.Filled.Close, contentDescription = "Incorrect", tint = RusColors.error)
                     }
                 }
             }
@@ -850,9 +890,10 @@ private fun CrossroadRunnerView(
         if (answered) {
             item(key = "essential_note") {
                 val gotItRight = state.selectedOption == challenge.correctOption
+                val feedbackColor = if (gotItRight) RusColors.success else RusColors.error
                 Surface(
-                    color = if (gotItRight) RusSuccessLight.copy(alpha = 0.12f) else RusErrorLight.copy(alpha = 0.12f),
-                    border = BorderStroke(1.dp, if (gotItRight) RusSuccessLight else RusErrorLight),
+                    color = feedbackColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, feedbackColor),
                     shape = TileShape,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -860,7 +901,7 @@ private fun CrossroadRunnerView(
                         Text(
                             text = if (gotItRight) "✓ Essential confirmed" else "✗ Essential gap spotted",
                             style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                            color = if (gotItRight) RusSuccessLight else RusErrorLight
+                            color = feedbackColor
                         )
                         Text(
                             text = note,
@@ -911,9 +952,11 @@ private fun CrossroadVerdictView(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "verdict_banner") {
+            val verdictBg = if (passed) RusColors.success else RusColors.error
+            val verdictFg = if (passed) RusColors.onSuccess else RusColors.onError
             Surface(
-                color = if (passed) RusSuccessLight else RusErrorLight,
-                contentColor = Color.White,
+                color = verdictBg,
+                contentColor = verdictFg,
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -942,13 +985,13 @@ private fun CrossroadVerdictView(
                     Text(
                         text = "${state.correctCount} / ${state.totalQuestions} correct (${state.scorePercent}%) · Required: ${state.passThreshold}%",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.92f)
+                        color = verdictFg.copy(alpha = 0.92f)
                     )
                     if (!passed) {
                         Text(
                             text = "Review the missed essentials below — each links straight to its lesson & grammar guide — then try again.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.White.copy(alpha = 0.9f)
+                            color = verdictFg.copy(alpha = 0.9f)
                         )
                     }
                 }
@@ -1020,7 +1063,7 @@ private fun CrossroadVerdictView(
                 Card(
                     shape = TileShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, RusErrorLight.copy(alpha = 0.4f)),
+                    border = BorderStroke(1.dp, RusColors.error.copy(alpha = 0.4f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1046,12 +1089,12 @@ private fun CrossroadVerdictView(
                         Text(
                             text = "Your answer: ${mistake.chosen}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = RusErrorLight
+                            color = RusColors.error
                         )
                         Text(
                             text = "Correct: ${ch.correctOption}",
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                            color = RusSuccessLight
+                            color = RusColors.success
                         )
                         Text(
                             text = note,

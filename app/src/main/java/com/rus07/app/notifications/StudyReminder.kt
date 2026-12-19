@@ -13,6 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.rus07.app.MainActivity
 import com.rus07.app.R
+import com.rus07.app.data.UserProgressRepository
 import java.util.Calendar
 
 object StudyReminderScheduler {
@@ -58,7 +59,7 @@ object StudyReminderScheduler {
         alarmManager.cancel(reminderPendingIntent(context))
     }
 
-    fun showNotificationNow(context: Context) {
+    fun showNotificationNow(context: Context, dueCount: Int = 0) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED
         ) {
@@ -74,10 +75,16 @@ object StudyReminderScheduler {
             launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val bodyText = if (dueCount > 0) {
+            val noun = if (dueCount == 1) "card" else "cards"
+            "You have $dueCount Russian $noun due for review in Rus07."
+        } else {
+            "Take 3 minutes to review your Russian phrases and keep your streak."
+        }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_rus07)
             .setContentTitle("Время учить русский!")
-            .setContentText("Take 3 minutes to review your due Russian phrases in Rus07.")
+            .setContentText(bodyText)
             .setContentIntent(contentIntent)
             .setAutoCancel(true)
             .build()
@@ -99,6 +106,31 @@ object StudyReminderScheduler {
 
 class StudyReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        StudyReminderScheduler.showNotificationNow(context)
+        val snapshot = UserProgressRepository.readReminderSnapshot(context)
+        if (!snapshot.enabled) {
+            StudyReminderScheduler.cancel(context)
+            return
+        }
+        if (snapshot.goalAlreadyMet) {
+            return
+        }
+        StudyReminderScheduler.showNotificationNow(context, dueCount = snapshot.dueCount)
+    }
+}
+
+class StudyReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        val action = intent?.action ?: return
+        if (action != Intent.ACTION_BOOT_COMPLETED &&
+            action != Intent.ACTION_MY_PACKAGE_REPLACED &&
+            action != Intent.ACTION_TIME_CHANGED &&
+            action != Intent.ACTION_TIMEZONE_CHANGED
+        ) {
+            return
+        }
+        val snapshot = UserProgressRepository.readReminderSnapshot(context)
+        if (snapshot.enabled) {
+            StudyReminderScheduler.scheduleDaily(context, snapshot.hour, snapshot.minute)
+        }
     }
 }

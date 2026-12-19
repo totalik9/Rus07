@@ -2,6 +2,7 @@ package com.rus07.app
 
 import com.rus07.app.audio.PronunciationMatcher
 import com.rus07.app.audio.TtsTextSanitizer
+import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.SrsCardState
 import com.rus07.app.data.SrsEngine
 import com.rus07.app.data.StreakCalculator
@@ -110,6 +111,20 @@ class AudioAndStreakTest {
     }
 
     @Test
+    fun srsEngineEnqueueIsIdempotentWithZeroFakeLapses() {
+        val day = 20_500L
+        val queued = SrsEngine.enqueue(null, todayEpochDay = day)
+        assertEquals(0, queued.box)
+        assertEquals(day, queued.dueEpochDay)
+        assertEquals(0, queued.reviews)
+        assertEquals(0, queued.lapses)
+        assertTrue(SrsEngine.isDue(queued, day))
+
+        val existing = SrsCardState(box = 3, dueEpochDay = day + 7, reviews = 4, lapses = 1)
+        assertEquals(existing, SrsEngine.enqueue(existing, todayEpochDay = day))
+    }
+
+    @Test
     fun pronunciationMatcherScoresRussianWords() {
         val exact = PronunciationMatcher.evaluate("Сколько это стоит?", "сколько это стоит")
         assertEquals(100, exact.scorePercent)
@@ -196,5 +211,46 @@ class AudioAndStreakTest {
                 assertTrue(q.correctOption in q.options)
             }
         }
+    }
+
+    @Test
+    fun cefrExamGeneratorHonorsBulgarianNativeLanguageMode() {
+        val lessons = listOf(
+            Lesson(
+                id = "l_a1",
+                title = "A1",
+                level = "A1",
+                phrases = (1..6).map { i ->
+                    Phrase(en = "English phrase $i", bg = "Българска фраза $i", target = "Фраза $i")
+                }
+            )
+        )
+        val words = (1..6).map { i ->
+            WordEntry(en = "English word $i", definitionBg = "Българска дума $i", target = "дума$i", pos = "noun", cefr = "A1")
+        }
+        val readings = listOf(
+            GradedReading(
+                id = "r_a1_1",
+                level = "A1",
+                title = "История",
+                titleEn = "Story",
+                sentences = listOf(ReadingSentence("Текст.", "Текст.", "Text.", "Текст.")),
+                questions = listOf(
+                    ReadingQuestion("Q1?", listOf("A", "B", "C", "D"), correctIndex = 0),
+                    ReadingQuestion("Q2?", listOf("A", "B", "C", "D"), correctIndex = 1)
+                )
+            )
+        )
+        val qs = ExamGenerator.generate(
+            level = CefrLevel.A1,
+            lessons = lessons,
+            words = words,
+            readings = readings,
+            nativeLanguageMode = NativeLanguageMode.BULGARIAN
+        )
+        val vocabQs = qs.filter { it.section == ExamSection.VOCABULARY }
+        val listeningQs = qs.filter { it.section == ExamSection.LISTENING }
+        assertTrue(vocabQs.all { it.correctOption.startsWith("Българска дума") })
+        assertTrue(listeningQs.all { it.correctOption.startsWith("Българска фраза") })
     }
 }

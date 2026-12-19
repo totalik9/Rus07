@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.expansion
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -73,9 +74,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -89,6 +94,8 @@ import com.rus07.app.data.model.CefrLevel
 import com.rus07.app.data.model.Phrase
 import com.rus07.app.data.model.PhraseEntry
 import com.rus07.app.data.model.WordEntry
+import com.rus07.app.ui.components.BgContrastBanner
+import com.rus07.app.ui.components.CognateStatusBadge
 import com.rus07.app.ui.components.CompactSearchBar
 import com.rus07.app.ui.components.EmptyStateView
 import com.rus07.app.ui.components.FlashcardDeck
@@ -96,7 +103,7 @@ import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.PillShape
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.util.DictionaryMorphology
 import com.rus07.app.ui.util.LangType
@@ -104,6 +111,8 @@ import com.rus07.app.ui.util.RussianText
 
 private enum class PosFilter(val label: String, val rawPos: String?) {
     ALL("All", null),
+    FALSE_FRIENDS("⚠ Traps", "false_friends"),
+    COGNATES("Cognates", "cognates"),
     TO_LEARN("To Learn", "to_learn"),
     KNOWN("Known", "known"),
     SAVED("Saved", "saved"),
@@ -157,17 +166,30 @@ fun ExpansionScreen(
     var roleplayHideB by rememberSaveable { mutableStateOf(false) }
     val revealedRoleplayLines = remember { mutableStateMapOf<String, Boolean>() }
 
+    BackHandler(enabled = flashcardDrillWords != null) {
+        vm.stopAudio()
+        flashcardDrillWords = null
+    }
+
     DisposableEffect(Unit) {
         onDispose { vm.stopAudio() }
     }
 
-    val normalized = DictionaryMorphology.normalizeSearch(searchQuery)
-
-    val wordRankMap = remember(state.words) {
-        state.words.mapIndexed { idx, w -> w.target to (idx + 1) }.toMap()
+    var debouncedQuery by remember { mutableStateOf(searchQuery) }
+    LaunchedEffect(searchQuery) {
+        if (searchQuery.isBlank()) {
+            debouncedQuery = ""
+        } else {
+            delay(120L)
+            debouncedQuery = searchQuery
+        }
     }
-    val wordLookupMap = remember(state.words) {
-        state.words.associateBy { DictionaryMorphology.normalizeSearch(it.target) }
+    val normalized = remember(debouncedQuery) { DictionaryMorphology.normalizeSearch(debouncedQuery) }
+    val bgQueryCandidates = remember(normalized) { DictionaryMorphology.bulgarianLemmaCandidates(normalized) }
+
+    val wordLookupMap = state.wordLookupMap
+    val wordRankMap = remember(state.indexedWords) {
+        state.indexedWords.associate { it.word.target to it.rank }
     }
 
     val cefrScopeWords = remember(state.words, cefrFilter) {
@@ -177,33 +199,44 @@ fun ExpansionScreen(
         cefrScopeWords.count { it.target in state.masteredPhrases }
     }
 
-    val filteredWords = remember(
-        state.words,
+    val needsMastered = posFilter == PosFilter.TO_LEARN || posFilter == PosFilter.KNOWN
+    val needsBookmarks = posFilter == PosFilter.SAVED
+    val activeMastered = if (needsMastered) state.masteredPhrases else emptySet()
+    val activeBookmarks = if (needsBookmarks) state.bookmarkedItems else emptySet()
+    val sourceIndexed = if (sortMode == DictSort.ALPHABETICAL) state.indexedWordsAlpha else state.indexedWords
+
+    val filteredWords by produceState(
+        initialValue = sourceIndexed,
+        sourceIndexed,
         cefrFilter,
         posFilter,
-        sortMode,
         rootFilter,
         normalized,
-        state.bookmarkedItems,
-        state.masteredPhrases
+        bgQueryCandidates,
+        activeMastered,
+        activeBookmarks
     ) {
-        val base = state.words.filter { w ->
-            val matchesCefr = cefrFilter == null || w.cefr.equals(cefrFilter, ignoreCase = true)
-            val matchesRoot = rootFilter == null || w.rootFamily == rootFilter
-            val matchesPos = when (posFilter) {
-                PosFilter.ALL -> true
-                PosFilter.TO_LEARN -> w.target !in state.masteredPhrases
-                PosFilter.KNOWN -> w.target in state.masteredPhrases
-                PosFilter.SAVED -> w.target in state.bookmarkedItems
-                PosFilter.ROOTS -> w.rootFamily.isNotBlank()
-                PosFilter.OTHER -> w.pos.lowercase() !in CorePosSet
-                else -> w.pos.equals(posFilter.rawPos, ignoreCase = true)
+        value = withContext(Dispatchers.Default) {
+            sourceIndexed.filter { item ->
+                val w = item.word
+                val matchesCefr = cefrFilter == null || w.cefr.equals(cefrFilter, ignoreCase = true)
+                val matchesRoot = rootFilter == null || w.rootFamily == rootFilter
+                val matchesPos = when (posFilter) {
+                    PosFilter.ALL -> true
+                    PosFilter.FALSE_FRIENDS -> w.isFalseFriend
+                    PosFilter.COGNATES -> w.isCognate
+                    PosFilter.TO_LEARN -> w.target !in activeMastered
+                    PosFilter.KNOWN -> w.target in activeMastered
+                    PosFilter.SAVED -> w.target in activeBookmarks
+                    PosFilter.ROOTS -> w.rootFamily.isNotBlank()
+                    PosFilter.OTHER -> w.pos.lowercase() !in CorePosSet
+                    else -> w.pos.equals(posFilter.rawPos, ignoreCase = true)
+                }
+                val matchesQuery = normalized.isEmpty() ||
+                    item.searchBlob.contains(normalized) ||
+                    (bgQueryCandidates.isNotEmpty() && item.bgLemmaSet.any { it in bgQueryCandidates })
+                matchesCefr && matchesRoot && matchesPos && matchesQuery
             }
-            matchesCefr && matchesRoot && matchesPos && DictionaryMorphology.matchesQuery(w, normalized)
-        }
-        when (sortMode) {
-            DictSort.FREQUENCY -> base
-            DictSort.ALPHABETICAL -> base.sortedBy { DictionaryMorphology.normalizeSearch(it.target) }
         }
     }
 
@@ -448,13 +481,15 @@ fun ExpansionScreen(
                                 ) {
                                     FilledTonalButton(
                                         onClick = {
-                                            val sample = filteredWords.shuffled().take(20).map { w ->
+                                            val sample = filteredWords.shuffled().take(20).map { item ->
+                                                val w = item.word
                                                 Phrase(
                                                     en = w.en,
                                                     target = w.target,
                                                     stressed = w.stressed,
                                                     transliteration = w.transliteration,
                                                     bg = w.definitionBg,
+                                                    bgContrast = if (w.bgContrastNote.isNotBlank()) "⚠ ${w.bgContrastNote}" else "",
                                                     register = w.cefr
                                                 )
                                             }
@@ -559,15 +594,13 @@ fun ExpansionScreen(
                         } else {
                             itemsIndexed(
                                 items = filteredWords,
-                                key = { index, w -> "word_${index}_${w.target}" }
-                            ) { _, word ->
-                                val partner = DictionaryMorphology.extractAspectPartner(word.grammarNote)
-                                val partnerExists = partner != null &&
-                                    DictionaryMorphology.normalizeSearch(partner) in wordLookupMap
+                                key = { index, item -> "word_${index}_${item.word.target}" }
+                            ) { _, item ->
+                                val word = item.word
                                 WordStudyCard(
                                     word = word,
-                                    frequencyRank = wordRankMap[word.target] ?: 0,
-                                    aspectPartner = if (partnerExists) partner else null,
+                                    frequencyRank = item.rank,
+                                    aspectPartner = item.aspectPartner,
                                     showTransliteration = state.showTransliteration,
                                     showStressMarks = state.showStressMarks,
                                     nativeLanguageMode = state.nativeLanguageMode,
@@ -711,7 +744,7 @@ private fun WordStudyCard(
             width = if (isWordPlaying || isExamplePlaying) 2.dp else 1.dp,
             color = when {
                 isWordPlaying || isExamplePlaying -> MaterialTheme.colorScheme.primary
-                isMastered -> RusSuccessLight.copy(alpha = 0.5f)
+                isMastered -> RusColors.success.copy(alpha = 0.5f)
                 else -> MaterialTheme.colorScheme.outlineVariant
             }
         ),
@@ -725,9 +758,9 @@ private fun WordStudyCard(
                 verticalAlignment = Alignment.Top
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         LevelBadge(text = word.cefr)
                         if (frequencyRank > 0) {
@@ -743,6 +776,9 @@ private fun WordStudyCard(
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                             )
+                        }
+                        if (nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                            CognateStatusBadge(word = word)
                         }
                         if (word.ipa.isNotBlank()) {
                             Text(
@@ -790,6 +826,13 @@ private fun WordStudyCard(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp)
+                        )
+                    }
+                    if (word.bgContrastNote.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                        BgContrastBanner(
+                            text = "⚠ ${word.bgContrastNote}",
+                            isWarning = true,
+                            modifier = Modifier.padding(top = 6.dp)
                         )
                     }
                 }
@@ -885,8 +928,8 @@ private fun WordStudyCard(
                 Surface(
                     onClick = onToggleMastered,
                     shape = PillShape,
-                    color = if (isMastered) RusSuccessLight.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = if (isMastered) RusSuccessLight else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (isMastered) RusColors.success.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = if (isMastered) RusColors.success else MaterialTheme.colorScheme.onSurfaceVariant
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -1019,6 +1062,9 @@ private fun WordInspectorSheet(
                         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
+                if (nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                    CognateStatusBadge(word = word)
+                }
                 if (frequencyRank > 0) {
                     Text(
                         text = "Rank #$frequencyRank of $totalWords",
@@ -1061,6 +1107,13 @@ private fun WordInspectorSheet(
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
+                if (word.bgContrastNote.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                    BgContrastBanner(
+                        text = "⚠ Лъжлив приятел · ${word.bgContrastNote}",
+                        isWarning = true,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -1098,29 +1151,31 @@ private fun WordInspectorSheet(
                 OutlinedButton(
                     onClick = onToggleMastered,
                     shape = TileShape,
-                    border = BorderStroke(1.dp, if (isMastered) RusSuccessLight else MaterialTheme.colorScheme.outline),
+                    border = BorderStroke(1.dp, if (isMastered) RusColors.success else MaterialTheme.colorScheme.outline),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(
                         imageVector = if (isMastered) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
                         contentDescription = null,
-                        tint = if (isMastered) RusSuccessLight else MaterialTheme.colorScheme.primary,
+                        tint = if (isMastered) RusColors.success else MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(17.dp)
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(if (isMastered) "Known ✓" else "Mark Known")
                 }
+                val alreadyInSrs = queuedJustNow || inSrsQueue
                 FilledTonalButton(
                     onClick = {
                         onQueueSrs()
                         queuedJustNow = true
                     },
+                    enabled = !alreadyInSrs,
                     shape = TileShape,
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Filled.AutoAwesome, contentDescription = null, modifier = Modifier.size(17.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(if (queuedJustNow || inSrsQueue) "In SRS Queue" else "Add to SRS")
+                    Text(if (alreadyInSrs) "In SRS Queue" else "Add to SRS")
                 }
             }
 
@@ -1286,6 +1341,38 @@ private fun WordInspectorSheet(
                 }
             }
 
+            val relatedWords = remember(word.semanticNeighbors, wordLookupMap) {
+                word.semanticNeighbors.mapNotNull { t -> wordLookupMap[DictionaryMorphology.normalizeSearch(t)] }
+            }
+            if (relatedWords.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "RELATED WORDS",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        relatedWords.forEach { rel ->
+                            Surface(
+                                onClick = { onInspectOther(rel.target) },
+                                shape = TileShape,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurface
+                            ) {
+                                Text(
+                                    text = "${RussianText.display(rel.target, rel.stressed, showStressMarks)} · ${RussianText.primaryTranslation(rel.en, rel.definitionBg, nativeLanguageMode)}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             Spacer(Modifier.height(16.dp))
         }
     }
@@ -1393,6 +1480,12 @@ private fun DialogueBubbleCard(
                                     text = "БГ: $secondaryBg",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (phrase.bgContrast.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                BgContrastBanner(
+                                    text = phrase.bgContrast,
+                                    modifier = Modifier.padding(top = 6.dp)
                                 )
                             }
                         }

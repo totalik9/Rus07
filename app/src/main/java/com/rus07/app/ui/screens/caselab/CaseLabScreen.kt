@@ -57,11 +57,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.rus07.app.audio.AudioEngine
+import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.UserProgressRepository
+import com.rus07.app.ui.components.BgContrastBanner
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.RussianText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
@@ -345,6 +346,7 @@ fun CaseLabScreen(
                 0 -> CasesTab(
                     selectedIdx = selectedNounIdx,
                     showStress = progress.showStressMarks,
+                    nativeLanguageMode = progress.nativeLanguageMode,
                     playingText = playingText,
                     onSelectNoun = { selectedNounIdx = it },
                     onSpeak = vm::speak
@@ -365,10 +367,21 @@ fun CaseLabScreen(
     }
 }
 
+private fun bulgarianCaseBridge(caseName: String): String = when {
+    caseName.startsWith("Nominative") -> "БГ: основна форма (подлог — кой/какво)"
+    caseName.startsWith("Genitive") -> "БГ: «на / от / без» + име (RU падеж без «на»)"
+    caseName.startsWith("Dative") -> "БГ: «на / към» + име или «ми, ти, му…»"
+    caseName.startsWith("Accusative") -> "БГ: пряко допълнение / «в, на» (посока)"
+    caseName.startsWith("Instrumental") -> "БГ: «с / със» + име (инструмент/компания)"
+    caseName.startsWith("Prepositional") -> "БГ: «в / на / за / при» (място/тема)"
+    else -> ""
+}
+
 @Composable
 private fun CasesTab(
     selectedIdx: Int,
     showStress: Boolean,
+    nativeLanguageMode: NativeLanguageMode,
     playingText: String?,
     onSelectNoun: (Int) -> Unit,
     onSpeak: (String) -> Unit
@@ -413,6 +426,16 @@ private fun CasesTab(
                             text = "${noun.en} · БГ: ${noun.bg} · ${noun.tag}",
                             style = MaterialTheme.typography.bodySmall
                         )
+                        if (nativeLanguageMode != NativeLanguageMode.ENGLISH &&
+                            RussianText.stripStress(noun.lemma).equals("стол", ignoreCase = true)
+                        ) {
+                            Text(
+                                text = "⚠ RU «стол» = маса · БГ «стол» = RU «стул»",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = RusColors.error,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
                     }
                     IconButton(onClick = { onSpeak(noun.lemma) }) {
                         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Hear noun")
@@ -452,6 +475,15 @@ private fun CasesTab(
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                    if (nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                        val bridge = bulgarianCaseBridge(row.caseName)
+                        if (bridge.isNotBlank()) {
+                            BgContrastBanner(
+                                text = bridge,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
                     }
                     Spacer(Modifier.height(6.dp))
                     Row(
@@ -704,8 +736,8 @@ private fun CaseAspectDrillTab(
             val isPicked = opt == picked
             val (bg, fg) = when {
                 picked == null -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                isCorrect -> RusSuccessLight to Color.White
-                isPicked -> RusErrorLight to Color.White
+                isCorrect -> RusColors.success to RusColors.onSuccess
+                isPicked -> RusColors.error to RusColors.onError
                 else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
             }
             Surface(

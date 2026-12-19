@@ -82,8 +82,7 @@ import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.PillShape
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.RussianText
 import kotlin.random.Random
 
@@ -362,7 +361,7 @@ private fun GrammarCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(
             width = 1.dp,
-            color = if (isRead) RusSuccessLight.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
+            color = if (isRead) RusColors.success.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
         ),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -394,7 +393,7 @@ private fun GrammarCard(
                             Icon(
                                 Icons.Filled.CheckCircle,
                                 contentDescription = "Read",
-                                tint = RusSuccessLight,
+                                tint = RusColors.success,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -595,8 +594,8 @@ private fun GrammarCard(
                         Surface(
                             onClick = onToggleRead,
                             shape = PillShape,
-                            color = if (isRead) RusSuccessLight.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = if (isRead) RusSuccessLight else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (isRead) RusColors.success.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = if (isRead) RusColors.success else MaterialTheme.colorScheme.onSurfaceVariant
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -724,8 +723,8 @@ private fun InlineQuickCheckBox(
             width = 1.dp,
             color = when {
                 !answered -> MaterialTheme.colorScheme.outlineVariant
-                isCorrect -> RusSuccessLight
-                else -> RusErrorLight
+                isCorrect -> RusColors.success
+                else -> RusColors.error
             }
         ),
         shape = TileShape,
@@ -761,14 +760,14 @@ private fun InlineQuickCheckBox(
                     val rightOption = option == quickCheck.correctOption
                     val bg = when {
                         !answered -> MaterialTheme.colorScheme.surface
-                        rightOption -> RusSuccessLight.copy(alpha = 0.16f)
-                        chosen -> RusErrorLight.copy(alpha = 0.16f)
+                        rightOption -> RusColors.success.copy(alpha = 0.16f)
+                        chosen -> RusColors.error.copy(alpha = 0.16f)
                         else -> MaterialTheme.colorScheme.surface
                     }
                     val border = when {
                         !answered -> MaterialTheme.colorScheme.outlineVariant
-                        rightOption -> RusSuccessLight
-                        chosen -> RusErrorLight
+                        rightOption -> RusColors.success
+                        chosen -> RusColors.error
                         else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                     }
                     Surface(
@@ -798,9 +797,9 @@ private fun InlineQuickCheckBox(
                                 modifier = Modifier.weight(1f)
                             )
                             if (answered && rightOption) {
-                                Icon(Icons.Filled.CheckCircle, contentDescription = "Correct", tint = RusSuccessLight, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Filled.CheckCircle, contentDescription = "Correct", tint = RusColors.success, modifier = Modifier.size(18.dp))
                             } else if (answered && chosen) {
-                                Icon(Icons.Filled.Close, contentDescription = "Incorrect", tint = RusErrorLight, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Filled.Close, contentDescription = "Incorrect", tint = RusColors.error, modifier = Modifier.size(18.dp))
                             }
                         }
                     }
@@ -816,7 +815,7 @@ private fun InlineQuickCheckBox(
                     Text(
                         text = if (isCorrect) "✓ Correct · Rule mastered" else "✗ Not quite — review the rule",
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = if (isCorrect) RusSuccessLight else RusErrorLight,
+                        color = if (isCorrect) RusColors.success else RusColors.error,
                         modifier = Modifier.weight(1f)
                     )
                     if (quickCheck.audioText.isNotBlank()) {

@@ -54,8 +54,7 @@ import androidx.core.content.ContextCompat
 import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.PillShape
 import com.rus07.app.ui.components.TileShape
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.LangType
 import com.rus07.app.ui.util.RussianText
 
@@ -327,7 +326,10 @@ fun SpeakingPracticeSheet(
                 },
                 shape = TileShape,
                 colors = if (isListening) {
-                    ButtonDefaults.buttonColors(containerColor = RusErrorLight)
+                    ButtonDefaults.buttonColors(
+                        containerColor = RusColors.error,
+                        contentColor = RusColors.onError
+                    )
                 } else {
                     ButtonDefaults.buttonColors()
                 },
@@ -372,9 +374,11 @@ fun SpeakingPracticeSheet(
             result?.let { res ->
                 Spacer(Modifier.height(14.dp))
                 val good = res.scorePercent >= 75
+                val successColor = RusColors.success
+                val errorColor = RusColors.error
                 Surface(
-                    color = if (good) RusSuccessLight.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant,
-                    border = BorderStroke(1.dp, if (good) RusSuccessLight else MaterialTheme.colorScheme.outlineVariant),
+                    color = if (good) successColor.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, if (good) successColor else MaterialTheme.colorScheme.outlineVariant),
                     shape = TileShape,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -389,7 +393,7 @@ fun SpeakingPracticeSheet(
                                     Icon(
                                         Icons.Filled.CheckCircle,
                                         contentDescription = null,
-                                        tint = RusSuccessLight,
+                                        tint = successColor,
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(Modifier.width(6.dp))
@@ -397,7 +401,7 @@ fun SpeakingPracticeSheet(
                                 Text(
                                     text = if (good) "Отлично! ${res.scorePercent}% match" else "${res.scorePercent}% match — try again",
                                     style = MaterialTheme.typography.titleSmall,
-                                    color = if (good) RusSuccessLight else MaterialTheme.colorScheme.onSurface
+                                    color = if (good) successColor else MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -415,8 +419,8 @@ fun SpeakingPracticeSheet(
                             ) {
                                 res.words.forEach { wm ->
                                     Surface(
-                                        color = if (wm.matched) RusSuccessLight.copy(alpha = 0.18f) else RusErrorLight.copy(alpha = 0.16f),
-                                        contentColor = if (wm.matched) RusSuccessLight else RusErrorLight,
+                                        color = if (wm.matched) successColor.copy(alpha = 0.18f) else errorColor.copy(alpha = 0.16f),
+                                        contentColor = if (wm.matched) successColor else errorColor,
                                         shape = PillShape
                                     ) {
                                         Text(

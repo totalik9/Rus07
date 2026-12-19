@@ -29,8 +29,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SettingsVoice
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
@@ -46,6 +48,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -57,6 +62,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,13 +84,16 @@ import com.rus07.app.data.UserProgress
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.notifications.StudyReminderScheduler
 import com.rus07.app.ui.components.TileShape
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 import javax.inject.Inject
 
 data class SettingsUiState(
@@ -146,17 +155,69 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
     var showImportDialog by rememberSaveable { mutableStateOf(false) }
     var importInput by remember { mutableStateOf("") }
-    var statusMessage by remember { mutableStateOf<String?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    fun showFeedback(message: String) {
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
+        }
+    }
+
+    val exportFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val payload = vm.exportProgressJson()
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(payload.toByteArray(Charsets.UTF_8))
+                    } ?: error("Cannot open destination file")
+                }
+            }
+            if (result.isSuccess) {
+                showFeedback("Progress backup saved to JSON file.")
+            } else {
+                showFeedback("Could not write backup file.")
+            }
+        }
+    }
+
+    val importFileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val rawResult = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use {
+                        it.readText()
+                    } ?: error("Cannot open selected file")
+                }
+            }
+            val parsed = rawResult.mapCatching { raw ->
+                vm.importProgressJson(raw).getOrThrow()
+            }
+            if (parsed.isSuccess) {
+                showFeedback("Progress restored from backup file.")
+            } else {
+                showFeedback("Invalid backup file — select a Rus07 JSON backup.")
+            }
+        }
+    }
 
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
             vm.setReminder(context, enabled = true, hour = progress.reminderHour)
-            statusMessage = "Daily study reminder scheduled for ${"%02d:00".format(progress.reminderHour)}."
+            showFeedback("Daily study reminder scheduled for ${"%02d:00".format(progress.reminderHour)}.")
         } else {
             vm.setReminder(context, enabled = false, hour = progress.reminderHour)
-            statusMessage = "Notification permission denied — reminder stays off."
+            showFeedback("Notification permission denied — reminder stays off.")
         }
     }
 
@@ -172,9 +233,9 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                     onClick = {
                         vm.resetProgress()
                         showResetDialog = false
-                        statusMessage = "Learning progress cleared."
+                        showFeedback("Learning progress cleared.")
                     },
-                    colors = ButtonDefaults.textButtonColors(contentColor = RusErrorLight)
+                    colors = ButtonDefaults.textButtonColors(contentColor = RusColors.error)
                 ) {
                     Text("Reset")
                 }
@@ -202,7 +263,7 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                         onValueChange = { importInput = it },
                         minLines = 4,
                         maxLines = 8,
-                        placeholder = { Text("{\"version\": 2, ...}") },
+                        placeholder = { Text("{\"version\": 3, ...}") },
                         shape = TileShape,
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -215,9 +276,9 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                         if (res.isSuccess) {
                             showImportDialog = false
                             importInput = ""
-                            statusMessage = "Progress restored successfully."
+                            showFeedback("Progress restored successfully.")
                         } else {
-                            statusMessage = "Invalid backup JSON — check the pasted text."
+                            showFeedback("Invalid backup JSON — check the pasted text.")
                         }
                     }
                 ) {
@@ -234,6 +295,7 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("Settings & About") },
@@ -250,22 +312,6 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
             contentPadding = PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            statusMessage?.let { msg ->
-                item(key = "status_banner") {
-                    Surface(
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        shape = TileShape,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = msg,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(12.dp)
-                        )
-                    }
-                }
-            }
 
             item(key = "section_audio") {
                 SettingsSectionCard(title = "Russian speech (TTS)") {
@@ -282,7 +328,7 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                             Icon(
                                 imageVector = if (ready) Icons.Filled.CheckCircle else Icons.Filled.WarningAmber,
                                 contentDescription = null,
-                                tint = if (ready) RusSuccessLight else MaterialTheme.colorScheme.error,
+                                tint = if (ready) RusColors.success else MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.width(8.dp))
@@ -466,13 +512,13 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                                     ) == PackageManager.PERMISSION_GRANTED
                                     if (granted) {
                                         vm.setReminder(context, true, progress.reminderHour)
-                                        statusMessage = "Daily reminder scheduled for ${"%02d:00".format(progress.reminderHour)}."
+                                        showFeedback("Daily reminder scheduled for ${"%02d:00".format(progress.reminderHour)}.")
                                     } else {
                                         notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     }
                                 } else {
                                     vm.setReminder(context, false, progress.reminderHour)
-                                    statusMessage = "Daily reminder turned off."
+                                    showFeedback("Daily reminder turned off.")
                                 }
                             }
                         )
@@ -486,7 +532,7 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                                     selected = progress.reminderHour == hr,
                                     onClick = {
                                         vm.setReminder(context, true, hr)
-                                        statusMessage = "Reminder updated to ${"%02d:00".format(hr)}."
+                                        showFeedback("Reminder updated to ${"%02d:00".format(hr)}.")
                                     },
                                     label = { Text("%02d:00".format(hr)) },
                                     shape = TileShape
@@ -526,10 +572,38 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                     ) {
                         FilledTonalButton(
                             onClick = {
+                                exportFileLauncher.launch("rus07-backup-${LocalDate.now()}.json")
+                            },
+                            shape = TileShape,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Filled.Save, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Export file")
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                importFileLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+                            },
+                            shape = TileShape,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Filled.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Restore file")
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = {
                                 val json = vm.exportProgressJson()
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                                 clipboard?.setPrimaryClip(ClipData.newPlainText("Rus07 Progress Backup", json))
-                                statusMessage = "Progress backup JSON copied to clipboard."
+                                showFeedback("Progress backup JSON copied to clipboard.")
                             },
                             shape = TileShape,
                             modifier = Modifier.weight(1f)
@@ -545,15 +619,15 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                         ) {
                             Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Restore")
+                            Text("Paste JSON")
                         }
                     }
                     Spacer(Modifier.height(8.dp))
                     OutlinedButton(
                         onClick = { showResetDialog = true },
                         shape = TileShape,
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RusErrorLight),
-                        border = BorderStroke(1.dp, RusErrorLight.copy(alpha = 0.5f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RusColors.error),
+                        border = BorderStroke(1.dp, RusColors.error.copy(alpha = 0.5f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Filled.DeleteOutline, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -583,8 +657,8 @@ fun SettingsScreen(vm: SettingsViewModel = hiltViewModel()) {
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         ListItem(
-                            headlineContent = { Text("Offline design") },
-                            supportingContent = { Text("30 lessons (300 phrases), 5 mandatory Crossroads gates (60 essential checks), 3,000 CEFR-graded dictionary words (OpenRussian CC BY-SA 4.0), 26 GIFs, 60 dialogue lines, 10 graded stories, 5 CEFR exams, and 36 bilingual grammar guides.") }
+                            headlineContent = { Text("Offline design & linguistic data") },
+                            supportingContent = { Text("30 lessons (300 phrases), 5 mandatory Crossroads gates (60 checks), 3,000 CEFR-graded Russian–Bulgarian dictionary words (OpenRussian CC BY-SA 4.0), 26 GIFs, 60 dialogues, 10 graded stories, 5 CEFR exams, and 36 bilingual grammar guides. Bulgarian morphology, contrast hints, false-friend traps, and semantic relations built offline using BulTreeBank / CLASSLA (ИИКТ-БАН / IICT-BAS, non-commercial) and BTB-WN (CC BY 3.0).") }
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         ListItem(

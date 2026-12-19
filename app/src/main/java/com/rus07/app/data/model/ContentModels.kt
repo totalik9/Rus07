@@ -31,6 +31,7 @@ data class Phrase(
     val mp3: String = "",
     val audio: String = "",
     val bg: String = "",
+    @SerialName("bg_contrast") val bgContrast: String = "",
     val register: String = "",
     val gif: String = ""
 )
@@ -82,9 +83,17 @@ data class WordEntry(
     @SerialName("grammar_note") val grammarNote: String = "",
     @SerialName("root_family") val rootFamily: String = "",
     @SerialName("definition_bg") val definitionBg: String = "",
-    val example: String = ""
+    val example: String = "",
+    @SerialName("bg_lemmas") val bgLemmas: List<String> = emptyList(),
+    @SerialName("cognate_kind") val cognateKind: String = "",
+    @SerialName("bg_trap_en") val bgTrapEn: String = "",
+    @SerialName("bg_trap_bg") val bgTrapBg: String = "",
+    @SerialName("bg_contrast_note") val bgContrastNote: String = "",
+    @SerialName("semantic_neighbors") val semanticNeighbors: List<String> = emptyList()
 ) {
     val cefrLevel: CefrLevel get() = CefrLevel.fromCode(cefr)
+    val isFalseFriend: Boolean get() = cognateKind == "false_friend"
+    val isCognate: Boolean get() = cognateKind == "cognate"
 }
 
 /**
@@ -97,6 +106,7 @@ data class PhraseEntry(
     val stressed: String = "",
     val transliteration: String = "",
     val bg: String = "",
+    @SerialName("bg_contrast") val bgContrast: String = "",
     val speaker: String = "",
     val level: String = "A1",
     val lesson: Int = 0
@@ -160,7 +170,8 @@ data class ReadingSentence(
     val ru: String,
     val stressed: String = "",
     val en: String,
-    val bg: String = ""
+    val bg: String = "",
+    @SerialName("bg_contrast") val bgContrast: String = ""
 )
 
 @Serializable

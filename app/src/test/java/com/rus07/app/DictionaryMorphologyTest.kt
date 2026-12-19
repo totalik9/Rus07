@@ -71,6 +71,42 @@ class DictionaryMorphologyTest {
     }
 
     @Test
+    fun handlesAnimateMasculineAccusativeAndSibilantInstrumentalRules() {
+        val drug = WordEntry(en = "friend", target = "друг", pos = "noun", grammarNote = "m · gen. дру́га")
+        val drugCases = DictionaryMorphology.nounDeclensionPreview(drug).toMap()
+        assertEquals("друга", drugCases["Acc (вижу)"])
+        assertEquals("другом", drugCases["Ins (с кем/чем)"])
+
+        val vrach = WordEntry(en = "doctor", target = "врач", pos = "noun", grammarNote = "m · gen. врача́")
+        val vrachCases = DictionaryMorphology.nounDeclensionPreview(vrach).toMap()
+        assertEquals("врача", vrachCases["Acc (вижу)"])
+        assertEquals("врачом", vrachCases["Ins (с кем/чем)"])
+
+        val nozh = WordEntry(en = "knife", target = "нож", pos = "noun", grammarNote = "m · gen. ножа́")
+        val nozhCases = DictionaryMorphology.nounDeclensionPreview(nozh).toMap()
+        assertEquals("нож", nozhCases["Acc (вижу)"])
+        assertEquals("ножом", nozhCases["Ins (с кем/чем)"])
+
+        val mesyats = WordEntry(en = "month", target = "месяц", pos = "noun", grammarNote = "m · gen. ме́сяца")
+        val mesyatsCases = DictionaryMorphology.nounDeclensionPreview(mesyats).toMap()
+        assertEquals("месяцем", mesyatsCases["Ins (с кем/чем)"])
+
+        val dusha = WordEntry(en = "soul", target = "душа", stressed = "душа́", pos = "noun", grammarNote = "f · gen. души́")
+        assertEquals("душой", DictionaryMorphology.nounDeclensionPreview(dusha).toMap()["Ins (с кем/чем)"])
+
+        val ulitsa = WordEntry(en = "street", target = "улица", stressed = "у́лица", pos = "noun", grammarNote = "f · gen. у́лицы")
+        assertEquals("улицей", DictionaryMorphology.nounDeclensionPreview(ulitsa).toMap()["Ins (с кем/чем)"])
+
+        val muzhchina = WordEntry(en = "man", target = "мужчина", stressed = "мужчи́на", pos = "noun", grammarNote = "m · gen. мужчи́ны")
+        val muzhchinaCases = DictionaryMorphology.nounDeclensionPreview(muzhchina).toMap()
+        assertEquals("мужчину", muzhchinaCases["Acc (вижу)"])
+        assertEquals("мужчиной", muzhchinaCases["Ins (с кем/чем)"])
+
+        val uchenyy = WordEntry(en = "scientist", target = "учёный", pos = "noun", grammarNote = "m · gen. учёного")
+        assertTrue(DictionaryMorphology.nounDeclensionPreview(uchenyy).isEmpty())
+    }
+
+    @Test
     fun findsContextualSentencesAcrossLessonsDialoguesAndStories() {
         val word = WordEntry(en = "book", target = "книга", pos = "noun", cefr = "A1")
         val lessons = listOf(
@@ -103,5 +139,24 @@ class DictionaryMorphologyTest {
         assertTrue(found.any { it.sourceLabel.contains("Lesson") })
         assertTrue(found.any { it.sourceLabel.contains("Dialogue") })
         assertTrue(found.any { it.sourceLabel.contains("Story") })
+    }
+
+    @Test
+    fun matchesInflectedBulgarianQueriesAgainstBulTreeBankLemmas() {
+        val kniga = WordEntry(en = "book", target = "книга", definitionBg = "книга", bgLemmas = listOf("книга"))
+        val stol = WordEntry(en = "table", target = "стол", definitionBg = "маса", bgLemmas = listOf("маса"))
+        val chitat = WordEntry(en = "to read", target = "читать", definitionBg = "чета", bgLemmas = listOf("чета"))
+        val gorod = WordEntry(en = "city", target = "город", definitionBg = "град", bgLemmas = listOf("град"))
+        val krasny = WordEntry(en = "red", target = "красный", definitionBg = "червен", bgLemmas = listOf("червен"))
+        val chelovek = WordEntry(en = "person", target = "человек", definitionBg = "човек", bgLemmas = listOf("човек"))
+
+        assertTrue(DictionaryMorphology.matchesQuery(kniga, DictionaryMorphology.normalizeSearch("книгите")))
+        assertTrue(DictionaryMorphology.matchesQuery(stol, DictionaryMorphology.normalizeSearch("масата")))
+        assertTrue(DictionaryMorphology.matchesQuery(chitat, DictionaryMorphology.normalizeSearch("четат")))
+        assertTrue(DictionaryMorphology.matchesQuery(chitat, DictionaryMorphology.normalizeSearch("четеш")))
+        assertTrue(DictionaryMorphology.matchesQuery(gorod, DictionaryMorphology.normalizeSearch("градовете")))
+        assertTrue(DictionaryMorphology.matchesQuery(krasny, DictionaryMorphology.normalizeSearch("червената")))
+        assertTrue(DictionaryMorphology.matchesQuery(chelovek, DictionaryMorphology.normalizeSearch("човекът")))
+        assertFalse(DictionaryMorphology.matchesQuery(kniga, DictionaryMorphology.normalizeSearch("водата")))
     }
 }

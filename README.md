@@ -9,7 +9,7 @@
 
 **Rus07** is a 100% offline-first Russian language mastery app for Android 13+ built with **Jetpack Compose**, **Material 3**, **Hilt**, on-device **Russian TTS (`ru-RU`)**, on-device **SpeechRecognizer**, and native **`ImageDecoder` animated GIFs**. No accounts, no subscriptions, no tracking, and zero network requirement.
 
-> **[Download the latest APK (v2.2) from GitHub Releases →](https://github.com/totalik9/Rus07/releases/latest)**
+> **[Download the latest APK (v2.3) from GitHub Releases →](https://github.com/totalik9/Rus07/releases/latest)**
 
 ---
 
@@ -47,8 +47,9 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 ## Core Features
 
 - **30 Core Topics (300 Stress-Marked Phrases, A1–C1):** Stress marks (`ударе́ние`), Latin transliteration, bilingual **EN + БГ** glosses (switchable to English-only, Bulgarian-only, or Both), register tags (`Colloquial`, `Formal`, `Idiom`, `Literary`, `Proverb`), and **26 custom native GIF89a illustrations**.
-- **3,000-Word CEFR Dictionary (`A1: 500 · A2: 500 · B1: 600 · B2: 700 · C1: 700`):**
-  - `ё/е`-tolerant and stress-insensitive search (`еще` matches `ещё`).
+- **3,000-Word CEFR Dictionary (`A1: 500 · A2: 500 · B1: 600 · B2: 700 · C1: 700`, 100% EN + БГ):**
+  - `ё/е`-tolerant Russian search + **inflection-aware Bulgarian search** (`книгите → книга`, `четат → чета`, `масата → маса`) backed by BulTreeBank/CLASSLA lemmas.
+  - **54 Russian↔Bulgarian False-Friend Traps (`⚠ Traps`)** and **1,058 Slavic Cognates** with contrast callouts, trap quiz distractors, and clickable WordNet **Related Words**.
   - CEFR vocabulary mastery progress bar, **To Learn / Known / Saved / Root Families** filters, and **Freq # / А–Я** sorting.
   - **377 clickable verb aspect partners (`impf ↔ pf`)** and **689 root-family linked words**.
   - **Word Inspector Sheet** with frequency rank, normal + `0.65×` slow audio, 1-tap **Known / Add to SRS**, 6-case singular noun declension preview, root-family siblings, and live contextual sentences from Rus07's lessons, dialogues & stories.
@@ -63,7 +64,7 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 ## Installation (Android 13+)
 
 1. Open the **[Latest Release](https://github.com/totalik9/Rus07/releases/latest)**.
-2. Download **`rus07-2.2-release.apk`** (signed with APK Signature Schemes v2 + v3, ready to install directly on Android 13+ / API 33+).
+2. Download **`rus07-2.3-release.apk`** (signed with APK Signature Schemes v2 + v3, ready to install directly on Android 13+ / API 33+).
 3. Allow installation from your browser or file manager if prompted.
 4. For the best Russian pronunciation, verify a Russian (`ru-RU`) offline voice is installed under **Settings → Russian speech → TTS settings**.
 
@@ -86,16 +87,16 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 
 ### Commands
 ```bash
-# Run all 28 unit tests (asset integrity, Crossroads progression, morphology, SRS, quizzes)
+# Run all 43 unit tests (asset integrity, Crossroads progression, morphology, SRS, quizzes, Bulgarian NLP)
 ./gradlew testDebugUnitTest
 
 # Run release vital lint
 ./gradlew lintVitalRelease
 
-# Build Debug APK -> app/build/outputs/apk/debug/rus07-2.2-debug.apk
+# Build Debug APK -> app/build/outputs/apk/debug/rus07-2.3-debug.apk
 ./gradlew assembleDebug
 
-# Build Release APK -> app/build/outputs/apk/release/rus07-2.2-release.apk
+# Build Release APK -> app/build/outputs/apk/release/rus07-2.3-release.apk
 ./gradlew assembleRelease
 ```
 
@@ -114,3 +115,4 @@ Rus07 solves the two biggest flaws in self-study language apps — beginners ski
 
 - Application source code is licensed under the **[MIT License](LICENSE)**.
 - The 3,000-word CEFR-graded dictionary (`app/src/main/assets/content/expansion/words.json`) incorporates frequency, stress, and grammatical data derived from **[OpenRussian](https://openrussian.org)** under **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**.
+- Bulgarian definitions, lemmatized search metadata, Russian↔Bulgarian false-friend/cognate annotations, BG→RU grammar contrast hints, and WordNet semantic relations were compiled offline using **[BulTreeBank](https://bultreebank.org/)** / **[CLASSLA](https://github.com/clarinsi/classla)** (Institute of Information and Communication Technologies, Bulgarian Academy of Sciences — **non-commercial license**) and **BulTreeBank WordNet (BTB-WN)** (**CC BY 3.0**). Commercial redistribution of BulTreeBank-derived linguistic data requires a separate license from IICT-BAS / ИИКТ-БАН.

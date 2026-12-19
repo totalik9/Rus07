@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.lesson
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -93,7 +94,7 @@ import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.components.TtsWarningBanner
 import com.rus07.app.ui.components.WordLookupSheet
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.RussianText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -260,6 +261,11 @@ fun LessonPlayerScreen(
     var lookupPhrase by remember { mutableStateOf<Phrase?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
+
+    BackHandler(enabled = flashcardMode) {
+        vm.stopAudio()
+        flashcardMode = false
+    }
 
     LaunchedEffect(lessonId) {
         vm.stopAudio()
@@ -470,7 +476,7 @@ fun LessonPlayerScreen(
                                             Text(
                                                 text = "${(progress * 100).toInt()}%",
                                                 style = MaterialTheme.typography.labelLarge,
-                                                color = if (progress >= 1f) RusSuccessLight else MaterialTheme.colorScheme.primary
+                                                color = if (progress >= 1f) RusColors.success else MaterialTheme.colorScheme.primary
                                             )
                                         }
                                         if (lesson.descriptionEn.isNotBlank()) {
@@ -487,7 +493,7 @@ fun LessonPlayerScreen(
                                 Spacer(Modifier.height(10.dp))
                                 LinearProgressIndicator(
                                     progress = { progress },
-                                    color = if (progress >= 1f) RusSuccessLight else MaterialTheme.colorScheme.primary,
+                                    color = if (progress >= 1f) RusColors.success else MaterialTheme.colorScheme.primary,
                                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                                     strokeCap = StrokeCap.Butt,
                                     modifier = Modifier
@@ -650,9 +656,9 @@ private fun LessonCompleteBanner(
     when (nextStep) {
         is NextLessonStep.NextLesson -> {
             Surface(
-                color = RusSuccessLight.copy(alpha = 0.13f),
+                color = RusColors.success.copy(alpha = 0.13f),
                 contentColor = MaterialTheme.colorScheme.onSurface,
-                border = BorderStroke(1.5.dp, RusSuccessLight),
+                border = BorderStroke(1.5.dp, RusColors.success),
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -664,14 +670,14 @@ private fun LessonCompleteBanner(
                     Icon(
                         Icons.Filled.CheckCircle,
                         contentDescription = null,
-                        tint = RusSuccessLight,
+                        tint = RusColors.success,
                         modifier = Modifier.size(24.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "LESSON COMPLETE!",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = RusSuccessLight
+                            color = RusColors.success
                         )
                         Text(
                             text = "Next: ${nextStep.lesson.title}",
@@ -753,9 +759,9 @@ private fun LessonCompleteBanner(
 
         NextLessonStep.CourseComplete -> {
             Surface(
-                color = RusSuccessLight.copy(alpha = 0.13f),
+                color = RusColors.success.copy(alpha = 0.13f),
                 contentColor = MaterialTheme.colorScheme.onSurface,
-                border = BorderStroke(1.5.dp, RusSuccessLight),
+                border = BorderStroke(1.5.dp, RusColors.success),
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -767,7 +773,7 @@ private fun LessonCompleteBanner(
                     Icon(
                         Icons.Filled.CheckCircle,
                         contentDescription = null,
-                        tint = RusSuccessLight,
+                        tint = RusColors.success,
                         modifier = Modifier.size(24.dp)
                     )
                     Text(
@@ -955,9 +961,9 @@ private fun LessonNextFooter(
 
             NextLessonStep.CourseComplete -> {
                 Surface(
-                    color = RusSuccessLight.copy(alpha = 0.13f),
+                    color = RusColors.success.copy(alpha = 0.13f),
                     contentColor = MaterialTheme.colorScheme.onSurface,
-                    border = BorderStroke(1.5.dp, RusSuccessLight),
+                    border = BorderStroke(1.5.dp, RusColors.success),
                     shape = TileShape,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -966,14 +972,14 @@ private fun LessonNextFooter(
                             Icon(
                                 Icons.Filled.CheckCircle,
                                 contentDescription = null,
-                                tint = RusSuccessLight,
+                                tint = RusColors.success,
                                 modifier = Modifier.size(22.dp)
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 text = "FINAL LESSON · A1–C1 COMPLETE",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = RusSuccessLight
+                                color = RusColors.success
                             )
                         }
                         Text(

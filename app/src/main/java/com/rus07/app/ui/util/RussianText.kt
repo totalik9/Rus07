@@ -32,6 +32,8 @@ object RussianText {
     }
 
     private val wordTokenRegex = Regex("[А-Яа-яЁё\\-\\u0301]+")
+    private val nonMatchCharsRegex = Regex("[^а-яa-z0-9\\s\\-]")
+    private val multiSpaceRegex = Regex("\\s+")
 
     fun extractCyrillicWords(sentence: String): List<String> {
         return wordTokenRegex.findAll(sentence)
@@ -45,8 +47,8 @@ object RussianText {
         return stripStress(raw)
             .lowercase()
             .replace('ё', 'е')
-            .replace(Regex("[^а-яa-z0-9\\s\\-]"), "")
-            .replace(Regex("\\s+"), " ")
+            .replace(nonMatchCharsRegex, "")
+            .replace(multiSpaceRegex, " ")
             .trim()
     }
 }
@@ -55,12 +57,32 @@ object RussianText {
  * Matches a Russian word token (including common inflected forms) against the bundled dictionary.
  */
 object WordLookupHelper {
+    private val indexLock = Any()
+    private var cachedSource: List<WordEntry>? = null
+    private var cachedEntries: List<Pair<String, WordEntry>> = emptyList()
+    private var cachedExactMap: Map<String, List<WordEntry>> = emptyMap()
+
+    private fun getIndex(dictionary: List<WordEntry>): Pair<Map<String, List<WordEntry>>, List<Pair<String, WordEntry>>> {
+        synchronized(indexLock) {
+            if (cachedSource === dictionary) {
+                return cachedExactMap to cachedEntries
+            }
+            val pairs = dictionary.map { RussianText.normalizeForMatch(it.target) to it }
+            val exactMap = pairs.groupBy({ it.first }, { it.second })
+            cachedSource = dictionary
+            cachedEntries = pairs
+            cachedExactMap = exactMap
+            return exactMap to pairs
+        }
+    }
+
     fun lookup(token: String, dictionary: List<WordEntry>): List<WordEntry> {
         val clean = RussianText.normalizeForMatch(token)
         if (clean.isEmpty()) return emptyList()
 
-        val exact = dictionary.filter { RussianText.normalizeForMatch(it.target) == clean }
-        if (exact.isNotEmpty()) return exact
+        val (exactMap, normalizedPairs) = getIndex(dictionary)
+        val exact = exactMap[clean]
+        if (!exact.isNullOrEmpty()) return exact
 
         // Prefix/stem heuristic for Russian case/verb inflections (e.g., книгу -> книга, дома -> дом)
         val stemLen = when {
@@ -71,12 +93,14 @@ object WordLookupHelper {
         val stem = clean.take(stemLen)
         if (stem.length < 3) return emptyList()
 
-        return dictionary
-            .filter { entry ->
-                val norm = RussianText.normalizeForMatch(entry.target)
+        return normalizedPairs
+            .asSequence()
+            .filter { (norm, _) ->
                 norm.startsWith(stem) || (norm.length >= 3 && clean.startsWith(norm))
             }
+            .map { it.second }
             .sortedBy { kotlin.math.abs(it.target.length - clean.length) }
             .take(5)
+            .toList()
     }
 }

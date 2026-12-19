@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.exam
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,9 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -42,6 +45,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -50,6 +54,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -67,6 +72,7 @@ import com.rus07.app.audio.AudioEngine
 import com.rus07.app.data.ContentRepository
 import com.rus07.app.data.CrossroadProgression
 import com.rus07.app.data.ExpansionRepository
+import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.SpeechSpeed
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.data.model.CefrLevel
@@ -76,9 +82,8 @@ import com.rus07.app.data.model.WordEntry
 import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
-import com.rus07.app.ui.theme.RusErrorLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.theme.RusRoyalGold
-import com.rus07.app.ui.theme.RusSuccessLight
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.theme.RusViolet
 import com.rus07.app.ui.util.LangType
@@ -165,33 +170,77 @@ object ExamGenerator {
         lessons: List<Lesson>,
         words: List<WordEntry>,
         readings: List<GradedReading>,
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        nativeLanguageMode: NativeLanguageMode = NativeLanguageMode.BOTH
     ): List<ExamQuestion> {
         val result = mutableListOf<ExamQuestion>()
+        fun wordGloss(w: WordEntry): String =
+            RussianText.primaryTranslation(w.en, w.definitionBg, nativeLanguageMode)
+        fun phraseGloss(en: String, bg: String): String =
+            RussianText.primaryTranslation(en, bg, nativeLanguageMode)
 
         // 1. Vocabulary (4 questions from the same CEFR tier of the 3,000-word dictionary)
-        val levelWords = words.filter { it.cefrLevel == level && it.en.isNotBlank() && it.target.isNotBlank() }
+        val levelWords = words.filter { wordGloss(it).isNotBlank() && it.target.isNotBlank() && it.cefrLevel == level }
+        val wordsByTarget = words.associateBy { it.target.lowercase() }
         val vocabSource = levelWords.ifEmpty { words }.shuffled(random).take(4)
         vocabSource.forEachIndexed { idx, w ->
-            val samePosPool = levelWords.filter { it.pos == w.pos && it.target != w.target }
-            val fallbackPool = levelWords.filter { it.target != w.target }
-            val distractors = (samePosPool.shuffled(random) + fallbackPool.shuffled(random))
-                .map { it.en }
-                .distinct()
-                .filter { it != w.en }
-                .take(3)
-            val opts = (distractors + w.en).shuffled(random)
+            val useBgForWord = nativeLanguageMode == NativeLanguageMode.BULGARIAN && w.definitionBg.isNotBlank()
+            val effectiveMode = if (useBgForWord) NativeLanguageMode.BULGARIAN else NativeLanguageMode.ENGLISH
+            fun optionGloss(entry: WordEntry): String =
+                RussianText.primaryTranslation(entry.en, entry.definitionBg, effectiveMode)
+
+            val correctGloss = optionGloss(w)
+            val trapGloss: String? = if (nativeLanguageMode != NativeLanguageMode.ENGLISH && w.isFalseFriend) {
+                val raw = if (useBgForWord) w.bgTrapBg.ifBlank { w.bgTrapEn } else w.bgTrapEn.ifBlank { w.bgTrapBg }
+                raw.takeIf { it.isNotBlank() && !it.equals(correctGloss, ignoreCase = true) }
+            } else {
+                null
+            }
+            val bgCompatiblePool = if (useBgForWord) {
+                levelWords.filter { it.definitionBg.isNotBlank() && it.target != w.target }
+            } else {
+                levelWords.filter { it.target != w.target }
+            }
+            val semanticPool = w.semanticNeighbors
+                .mapNotNull { nb -> wordsByTarget[nb.lowercase()] }
+                .filter { (!useBgForWord || it.definitionBg.isNotBlank()) && it.target != w.target }
+                .shuffled(random)
+            val samePosPool = bgCompatiblePool.filter { it.pos == w.pos }
+            val fallbackPool = if (useBgForWord) {
+                words.filter { it.definitionBg.isNotBlank() && it.target != w.target }
+            } else {
+                bgCompatiblePool
+            }
+            val distractors = buildList {
+                if (trapGloss != null) add(trapGloss)
+                val candidates = semanticPool + samePosPool.shuffled(random) + bgCompatiblePool.shuffled(random) + fallbackPool.shuffled(random)
+                for (cand in candidates) {
+                    if (size >= 3) break
+                    val g = optionGloss(cand)
+                    if (g != correctGloss && none { it.equals(g, ignoreCase = true) }) {
+                        add(g)
+                    }
+                }
+            }
+            val opts = (distractors + correctGloss).shuffled(random)
+            val langName = if (useBgForWord) "Bulgarian" else "English"
+            val contrastSuffix = if (nativeLanguageMode != NativeLanguageMode.ENGLISH && w.bgContrastNote.isNotBlank()) {
+                " · ⚠ ${w.bgContrastNote}"
+            } else {
+                ""
+            }
             result.add(
                 ExamQuestion(
                     id = "v_${level.code}_$idx",
                     section = ExamSection.VOCABULARY,
                     prompt = w.stressed.ifBlank { w.target },
-                    subtitle = "${level.code} Vocabulary · ${w.pos.ifBlank { "word" }} · Pick the English meaning",
+                    subtitle = "${level.code} Vocabulary · ${w.pos.ifBlank { "word" }} · Pick the $langName meaning",
                     audioText = w.target,
                     options = opts,
-                    correctOption = w.en,
-                    explanation = "${w.stressed.ifBlank { w.target }} = ${w.en}" +
-                        if (w.grammarNote.isNotBlank()) " (${w.grammarNote})" else ""
+                    correctOption = correctGloss,
+                    explanation = "${w.stressed.ifBlank { w.target }} = $correctGloss" +
+                        (if (w.grammarNote.isNotBlank()) " (${w.grammarNote})" else "") +
+                        contrastSuffix
                 )
             )
         }
@@ -200,23 +249,28 @@ object ExamGenerator {
         val levelPhrases = lessons.filter { it.cefr == level }.flatMap { it.phrases }
         val listeningSource = levelPhrases.shuffled(random).take(4)
         listeningSource.forEachIndexed { idx, p ->
+            val correctGloss = phraseGloss(p.en, p.bg)
             val distractors = levelPhrases
-                .filter { it.target != p.target && it.en != p.en }
-                .map { it.en }
+                .filter { it.target != p.target && phraseGloss(it.en, it.bg) != correctGloss }
+                .map { phraseGloss(it.en, it.bg) }
                 .distinct()
                 .shuffled(random)
                 .take(3)
-            val opts = (distractors + p.en).shuffled(random)
+            val opts = (distractors + correctGloss).shuffled(random)
             result.add(
                 ExamQuestion(
                     id = "l_${level.code}_$idx",
                     section = ExamSection.LISTENING,
-                    prompt = "Listen to the Russian audio and pick the matching meaning",
+                    prompt = if (nativeLanguageMode == NativeLanguageMode.BULGARIAN && p.bg.isNotBlank()) {
+                        "Чуйте руското аудио и изберете верния превод"
+                    } else {
+                        "Listen to the Russian audio and pick the matching meaning"
+                    },
                     subtitle = "${level.code} Listening comprehension",
                     audioText = p.target,
                     options = opts,
-                    correctOption = p.en,
-                    explanation = "${p.stressed.ifBlank { p.target }} — ${p.en}"
+                    correctOption = correctGloss,
+                    explanation = "${p.stressed.ifBlank { p.target }} — $correctGloss"
                 )
             )
         }
@@ -322,7 +376,8 @@ class ExamViewModel @Inject constructor(
             level = level,
             lessons = cachedLessons,
             words = cachedWords,
-            readings = cachedReadings
+            readings = cachedReadings,
+            nativeLanguageMode = progressRepo.progress.value.nativeLanguageMode
         )
         val totals = qs.groupingBy { it.section }.eachCount()
         internal.value = ExamUiState(
@@ -393,6 +448,44 @@ fun ExamScreen(
 ) {
     val state by vm.state.collectAsState()
     var elapsedSeconds by remember(state.activeLevel, state.questions) { mutableIntStateOf(0) }
+    var showExitConfirm by remember { mutableStateOf(false) }
+    val inActiveExam = state.activeLevel != null && !state.finished
+
+    fun handleBackAction() {
+        when {
+            inActiveExam -> showExitConfirm = true
+            state.activeLevel != null -> vm.exitExam()
+            else -> onBack()
+        }
+    }
+
+    BackHandler(enabled = state.activeLevel != null) {
+        handleBackAction()
+    }
+
+    if (showExitConfirm && state.activeLevel != null) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("Leave ${state.activeLevel!!.code} exam?") },
+            text = { Text("Your current answers and timer will be lost.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showExitConfirm = false
+                        vm.exitExam()
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = RusColors.error)
+                ) {
+                    Text("Leave exam")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitConfirm = false }) {
+                    Text("Keep going")
+                }
+            }
+        )
+    }
 
     LaunchedEffect(state.activeLevel, state.finished) {
         if (state.activeLevel != null && !state.finished) {
@@ -415,9 +508,7 @@ fun ExamScreen(
                     Text(if (lvl != null) "${lvl.code} Mastery Exam" else "CEFR Mastery Exams")
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        if (state.activeLevel != null) vm.exitExam() else onBack()
-                    }) {
+                    IconButton(onClick = ::handleBackAction) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
@@ -539,7 +630,7 @@ private fun ExamHubView(
                 ),
                 border = BorderStroke(
                     1.dp,
-                    if (unlocked && bestPct != null) RusSuccessLight else MaterialTheme.colorScheme.outlineVariant
+                    if (unlocked && bestPct != null) RusColors.success else MaterialTheme.colorScheme.outlineVariant
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -566,7 +657,7 @@ private fun ExamHubView(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("${lvl.code} · ${lvl.displayName}", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                             if (unlocked && bestPct != null) {
-                                Icon(Icons.Filled.CheckCircle, contentDescription = "Passed", tint = RusSuccessLight, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Filled.CheckCircle, contentDescription = "Passed", tint = RusColors.success, modifier = Modifier.size(18.dp))
                             }
                         }
                         Text(
@@ -576,7 +667,7 @@ private fun ExamHubView(
                                 else -> "16 questions · 75% to earn ${lvl.code} badge"
                             },
                             style = MaterialTheme.typography.bodySmall,
-                            color = if (unlocked && bestPct != null) RusSuccessLight else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (unlocked && bestPct != null) RusColors.success else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     if (unlocked) {
@@ -750,8 +841,8 @@ private fun ExamQuestionView(
             val isPicked = option == selected
             val (bg, fg, border) = when {
                 selected == null -> Triple(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.outlineVariant)
-                isCorrect -> Triple(RusSuccessLight, Color.White, RusSuccessLight)
-                isPicked -> Triple(RusErrorLight, Color.White, RusErrorLight)
+                isCorrect -> Triple(RusColors.success, RusColors.onSuccess, RusColors.success)
+                isPicked -> Triple(RusColors.error, RusColors.onError, RusColors.error)
                 else -> Triple(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.outlineVariant)
             }
             Surface(
@@ -803,9 +894,11 @@ private fun ExamResultView(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "exam_verdict") {
+            val verdictBg = if (state.didPass) RusColors.success else MaterialTheme.colorScheme.primary
+            val verdictFg = if (state.didPass) RusColors.onSuccess else MaterialTheme.colorScheme.onPrimary
             Surface(
-                color = if (state.didPass) RusSuccessLight else MaterialTheme.colorScheme.primary,
-                contentColor = Color.White,
+                color = verdictBg,
+                contentColor = verdictFg,
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -827,7 +920,7 @@ private fun ExamResultView(
                     Text(
                         text = "Time: %02d:%02d · Pass threshold: ${ExamGenerator.PASS_THRESHOLD_PERCENT}%%".format(mins, secs),
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.9f),
+                        color = verdictFg.copy(alpha = 0.9f),
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 4.dp)
                     )
@@ -873,15 +966,15 @@ private fun ExamResultView(
                 Card(
                     shape = TileShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, RusErrorLight.copy(alpha = 0.4f)),
+                    border = BorderStroke(1.dp, RusColors.error.copy(alpha = 0.4f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(modifier = Modifier.weight(1f)) {
                             LevelBadge(text = m.question.section.label)
                             Text(m.question.prompt, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-                            Text("Correct: ${m.question.correctOption}", style = MaterialTheme.typography.bodySmall, color = RusSuccessLight)
-                            Text("Your answer: ${m.chosen}", style = MaterialTheme.typography.bodySmall, color = RusErrorLight)
+                            Text("Correct: ${m.question.correctOption}", style = MaterialTheme.typography.bodySmall, color = RusColors.success)
+                            Text("Your answer: ${m.chosen}", style = MaterialTheme.typography.bodySmall, color = RusColors.error)
                             if (m.question.explanation.isNotBlank()) {
                                 Text(m.question.explanation, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
                             }

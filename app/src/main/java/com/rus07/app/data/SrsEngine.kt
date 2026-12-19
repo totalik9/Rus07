@@ -49,6 +49,16 @@ object SrsEngine {
         }
     }
 
+    fun enqueue(
+        current: SrsCardState?,
+        todayEpochDay: Long
+    ): SrsCardState = current ?: SrsCardState(
+        box = 0,
+        dueEpochDay = todayEpochDay,
+        reviews = 0,
+        lapses = 0
+    )
+
     fun isDue(state: SrsCardState, todayEpochDay: Long): Boolean =
         state.dueEpochDay <= todayEpochDay
 

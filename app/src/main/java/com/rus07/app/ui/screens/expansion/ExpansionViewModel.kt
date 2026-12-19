@@ -13,18 +13,33 @@ import com.rus07.app.data.model.GradedReading
 import com.rus07.app.data.model.Lesson
 import com.rus07.app.data.model.PhraseEntry
 import com.rus07.app.data.model.WordEntry
+import com.rus07.app.ui.util.DictionaryMorphology
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
+
+data class IndexedWord(
+    val word: WordEntry,
+    val rank: Int,
+    val normTarget: String,
+    val searchBlob: String,
+    val bgLemmaSet: Set<String>,
+    val aspectPartner: String?
+)
 
 data class ExpansionState(
     val isLoading: Boolean = true,
     val words: List<WordEntry> = emptyList(),
+    val indexedWords: List<IndexedWord> = emptyList(),
+    val indexedWordsAlpha: List<IndexedWord> = emptyList(),
+    val wordLookupMap: Map<String, WordEntry> = emptyMap(),
     val phrases: List<PhraseEntry> = emptyList(),
     val lessons: List<Lesson> = emptyList(),
     val stories: List<GradedReading> = emptyList(),
@@ -42,6 +57,9 @@ data class ExpansionState(
 private data class LoadedExpansion(
     val loaded: Boolean = false,
     val words: List<WordEntry> = emptyList(),
+    val indexedWords: List<IndexedWord> = emptyList(),
+    val indexedWordsAlpha: List<IndexedWord> = emptyList(),
+    val wordLookupMap: Map<String, WordEntry> = emptyMap(),
     val phrases: List<PhraseEntry> = emptyList(),
     val lessons: List<Lesson> = emptyList(),
     val stories: List<GradedReading> = emptyList()
@@ -66,6 +84,9 @@ class ExpansionViewModel @Inject constructor(
         ExpansionState(
             isLoading = !content.loaded,
             words = content.words,
+            indexedWords = content.indexedWords,
+            indexedWordsAlpha = content.indexedWordsAlpha,
+            wordLookupMap = content.wordLookupMap,
             phrases = content.phrases,
             lessons = content.lessons,
             stories = content.stories,
@@ -91,9 +112,51 @@ class ExpansionViewModel @Inject constructor(
             val phrases = runCatching { repo.phrasesAsync() }.getOrDefault(emptyList())
             val lessons = runCatching { contentRepo.packAsync().lessons }.getOrDefault(emptyList())
             val stories = runCatching { repo.readingsAsync() }.getOrDefault(emptyList())
+            val (lookupMap, indexed, indexedAlpha) = withContext(Dispatchers.Default) {
+                val map = words.associateBy { DictionaryMorphology.normalizeSearch(it.target) }
+                val idxList = words.mapIndexed { i, w ->
+                    val normTarget = DictionaryMorphology.normalizeSearch(w.target)
+                    val partner = DictionaryMorphology.extractAspectPartner(w.grammarNote)
+                        ?.takeIf { p -> DictionaryMorphology.normalizeSearch(p) in map }
+                    val bgLemmasNorm = w.bgLemmas.mapTo(HashSet()) { DictionaryMorphology.normalizeSearch(it) }
+                    val blob = buildString {
+                        append(normTarget)
+                        append('\u0000')
+                        append(DictionaryMorphology.normalizeSearch(w.en))
+                        append('\u0000')
+                        append(DictionaryMorphology.normalizeSearch(w.transliteration))
+                        append('\u0000')
+                        append(DictionaryMorphology.normalizeSearch(w.definitionBg))
+                        if (bgLemmasNorm.isNotEmpty()) {
+                            append('\u0000')
+                            append(bgLemmasNorm.joinToString(" "))
+                        }
+                        if (w.bgTrapBg.isNotBlank()) {
+                            append('\u0000')
+                            append(DictionaryMorphology.normalizeSearch(w.bgTrapBg))
+                        }
+                        append('\u0000')
+                        append(DictionaryMorphology.normalizeSearch(w.rootFamily))
+                        append('\u0000')
+                        append(DictionaryMorphology.normalizeSearch(w.grammarNote))
+                    }
+                    IndexedWord(
+                        word = w,
+                        rank = i + 1,
+                        normTarget = normTarget,
+                        searchBlob = blob,
+                        bgLemmaSet = bgLemmasNorm,
+                        aspectPartner = partner
+                    )
+                }
+                Triple(map, idxList, idxList.sortedBy { it.normTarget })
+            }
             loaded.value = LoadedExpansion(
                 loaded = true,
                 words = words,
+                indexedWords = indexed,
+                indexedWordsAlpha = indexedAlpha,
+                wordLookupMap = lookupMap,
                 phrases = phrases,
                 lessons = lessons,
                 stories = stories
@@ -113,6 +176,6 @@ class ExpansionViewModel @Inject constructor(
     fun stopAudio() = audio.stop()
     fun toggleBookmark(target: String) = progressRepo.toggleBookmark(target)
     fun toggleMastered(target: String) = progressRepo.toggleMastered(target)
-    fun queueForSrs(target: String) = progressRepo.recordReview(target, remembered = false)
+    fun queueForSrs(target: String) = progressRepo.enqueueForSrs(target)
     fun recordReview(target: String, remembered: Boolean) = progressRepo.recordReview(target, remembered)
 }

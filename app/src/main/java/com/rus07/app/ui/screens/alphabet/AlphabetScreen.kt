@@ -64,8 +64,7 @@ import com.rus07.app.ui.components.AnimatedGifView
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
@@ -481,8 +480,8 @@ private fun AlphabetSoundDrill(
             val isPicked = opt.upper == selectedUpper
             val (bg, fg) = when {
                 selectedUpper == null -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                isCorrect -> RusSuccessLight to Color.White
-                isPicked -> RusErrorLight to Color.White
+                isCorrect -> RusColors.success to RusColors.onSuccess
+                isPicked -> RusColors.error to RusColors.onError
                 else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
             }
             Surface(

@@ -1,7 +1,11 @@
 package com.rus07.app
 
+import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.model.CefrLevel
 import com.rus07.app.data.model.Phrase
+import com.rus07.app.data.model.WordEntry
+import com.rus07.app.ui.screens.exam.ExamGenerator
+import com.rus07.app.ui.screens.exam.ExamSection
 import com.rus07.app.ui.screens.quiz.QuizGenerator
 import com.rus07.app.ui.screens.quiz.QuizMode
 import com.rus07.app.ui.screens.quiz.TaggedQuizItem
@@ -127,5 +131,161 @@ class QuizGeneratorTest {
             mode = QuizMode.RU_TO_EN
         )
         assertTrue(questions.isEmpty())
+    }
+
+    @Test
+    fun honorsBulgarianNativeLanguageModeInQuizGeneration() {
+        val bilingual = listOf(
+            Phrase(en = "Hello", bg = "Здравей", target = "Привет"),
+            Phrase(en = "Thank you", bg = "Благодаря", target = "Спасибо"),
+            Phrase(en = "Water", bg = "Вода", target = "Вода"),
+            Phrase(en = "Tea", bg = "Чай", target = "Чай"),
+            Phrase(en = "Bread", bg = "Хляб", target = "Хлеб")
+        )
+        val ruToBg = QuizGenerator.generate(
+            sourcePhrases = bilingual,
+            distractorPool = bilingual,
+            mode = QuizMode.RU_TO_EN,
+            count = 4,
+            random = Random(11),
+            nativeLanguageMode = NativeLanguageMode.BULGARIAN
+        )
+        val bgValues = bilingual.map { it.bg }.toSet()
+        ruToBg.forEach { q ->
+            assertEquals(q.phrase.bg, q.correctOption)
+            assertTrue(q.options.all { it in bgValues })
+        }
+
+        val bgToRu = QuizGenerator.generate(
+            sourcePhrases = bilingual,
+            distractorPool = bilingual,
+            mode = QuizMode.EN_TO_RU,
+            count = 4,
+            random = Random(11),
+            nativeLanguageMode = NativeLanguageMode.BULGARIAN
+        )
+        bgToRu.forEach { q ->
+            assertEquals(q.phrase.bg, q.prompt)
+            assertEquals(q.phrase.target, q.correctOption)
+        }
+    }
+
+    @Test
+    fun usesExampleSentenceForSingleWordDictionaryCloze() {
+        val dictItems = listOf(
+            TaggedQuizItem(Phrase(en = "book", target = "книга"), CefrLevel.A1, "noun", exampleSentence = "Я читаю книгу."),
+            TaggedQuizItem(Phrase(en = "water", target = "вода"), CefrLevel.A1, "noun", exampleSentence = "Дай мне воду."),
+            TaggedQuizItem(Phrase(en = "house", target = "дом"), CefrLevel.A1, "noun", exampleSentence = "Это мой дом."),
+            TaggedQuizItem(Phrase(en = "coffee", target = "кофе"), CefrLevel.A1, "noun", exampleSentence = "Я пью кофе.")
+        )
+        val qs = QuizGenerator.generateTagged(
+            sourceItems = listOf(dictItems.first()),
+            distractorPool = dictItems,
+            mode = QuizMode.CLOZE,
+            count = 1,
+            random = Random(3)
+        )
+        assertEquals(1, qs.size)
+        val q = qs.first()
+        assertEquals("Я читаю _____.", q.prompt)
+        assertEquals("книгу", q.correctOption)
+        assertEquals("книга", q.phrase.target)
+        assertEquals("Я читаю книгу.", q.audioTarget)
+    }
+
+    @Test
+    fun injectsFalseFriendTrapAndSemanticNeighborsInQuiz() {
+        val gora = TaggedQuizItem(
+            phrase = Phrase(en = "mountain", bg = "планина", target = "гора"),
+            level = CefrLevel.A1,
+            pos = "noun",
+            bgTrapEn = "forest",
+            bgTrapBg = "гора (лес)",
+            bgContrastNote = "RU «гора» = планина · БГ «гора» = RU «лес»",
+            semanticNeighbors = listOf("скала", "река")
+        )
+        val pool = listOf(
+            gora,
+            TaggedQuizItem(Phrase(en = "cliff", bg = "скала", target = "скала"), CefrLevel.A1, "noun"),
+            TaggedQuizItem(Phrase(en = "river", bg = "река", target = "река"), CefrLevel.A1, "noun"),
+            TaggedQuizItem(Phrase(en = "shoe", bg = "обувка", target = "обувь"), CefrLevel.A1, "noun"),
+            TaggedQuizItem(Phrase(en = "lamp", bg = "лампа", target = "лампа"), CefrLevel.A1, "noun")
+        )
+
+        val qBoth = QuizGenerator.generateTagged(
+            sourceItems = listOf(gora),
+            distractorPool = pool,
+            mode = QuizMode.RU_TO_EN,
+            count = 1,
+            random = Random(1),
+            nativeLanguageMode = NativeLanguageMode.BOTH
+        ).single()
+        assertEquals("forest", qBoth.trapOption)
+        assertTrue("Expected trap distractor 'forest' in ${qBoth.options}", "forest" in qBoth.options)
+        assertTrue("Expected semantic neighbor 'cliff' in ${qBoth.options}", "cliff" in qBoth.options)
+        assertTrue("Expected semantic neighbor 'river' in ${qBoth.options}", "river" in qBoth.options)
+        assertTrue(qBoth.trapExplanation.contains("планина"))
+
+        val qBg = QuizGenerator.generateTagged(
+            sourceItems = listOf(gora),
+            distractorPool = pool,
+            mode = QuizMode.RU_TO_EN,
+            count = 1,
+            random = Random(1),
+            nativeLanguageMode = NativeLanguageMode.BULGARIAN
+        ).single()
+        assertEquals("гора (лес)", qBg.trapOption)
+        assertTrue("Expected BG trap distractor in ${qBg.options}", "гора (лес)" in qBg.options)
+        assertEquals("планина", qBg.correctOption)
+
+        val qEnOnly = QuizGenerator.generateTagged(
+            sourceItems = listOf(gora),
+            distractorPool = pool,
+            mode = QuizMode.RU_TO_EN,
+            count = 1,
+            random = Random(1),
+            nativeLanguageMode = NativeLanguageMode.ENGLISH
+        ).single()
+        assertEquals(null, qEnOnly.trapOption)
+        assertEquals("", qEnOnly.trapExplanation)
+    }
+
+    @Test
+    fun examGeneratorIncludesFalseFriendTrapAndSemanticNeighbors() {
+        val gora = WordEntry(
+            en = "mountain",
+            target = "гора",
+            stressed = "гора́",
+            pos = "noun",
+            cefr = "B2",
+            definitionBg = "планина",
+            cognateKind = "false_friend",
+            bgTrapEn = "forest",
+            bgTrapBg = "гора (лес)",
+            bgContrastNote = "RU «гора» = планина · БГ «гора» = RU «лес»",
+            semanticNeighbors = listOf("скала", "река")
+        )
+        val words = listOf(
+            gora,
+            WordEntry(en = "cliff", target = "скала", pos = "noun", cefr = "B2", definitionBg = "скала"),
+            WordEntry(en = "river", target = "река", pos = "noun", cefr = "B2", definitionBg = "река"),
+            WordEntry(en = "shoe", target = "обувь", pos = "noun", cefr = "B2", definitionBg = "обувки"),
+            WordEntry(en = "lamp", target = "лампа", pos = "noun", cefr = "B2", definitionBg = "лампа")
+        )
+        val examQs = ExamGenerator.generate(
+            level = CefrLevel.B2,
+            lessons = emptyList(),
+            words = words,
+            readings = emptyList(),
+            random = Random(5),
+            nativeLanguageMode = NativeLanguageMode.BULGARIAN
+        ).filter { it.section == ExamSection.VOCABULARY }
+
+        val goraQ = examQs.firstOrNull { it.audioText == "гора" }
+            ?: error("Expected гора in B2 vocabulary exam questions")
+        assertEquals("планина", goraQ.correctOption)
+        assertTrue("Expected BG trap option in ${goraQ.options}", "гора (лес)" in goraQ.options)
+        assertTrue("Expected semantic neighbor 'скала' in ${goraQ.options}", "скала" in goraQ.options)
+        assertTrue("Expected contrast note in explanation: ${goraQ.explanation}", goraQ.explanation.contains("БГ «гора»"))
     }
 }

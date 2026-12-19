@@ -71,14 +71,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.rus07.app.data.CrossroadProgression
+import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.NextLessonStep
 import com.rus07.app.ui.components.AnimatedGifView
+import com.rus07.app.ui.components.BgContrastBanner
 import com.rus07.app.ui.components.EmptyStateView
 import com.rus07.app.ui.components.PillShape
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.LangType
 import com.rus07.app.ui.util.RussianText
 
@@ -156,6 +157,7 @@ fun QuizScreen(
                     QuizControlsBar(
                         mode = state.mode,
                         scope = state.scope,
+                        nativeLanguageMode = state.nativeLanguageMode,
                         showScope = state.lessonTitle == null,
                         onSelectMode = vm::selectMode,
                         onSelectScope = vm::selectScope
@@ -192,10 +194,20 @@ fun QuizScreen(
     }
 }
 
+private fun quizModeLabel(mode: QuizMode, langMode: NativeLanguageMode): String {
+    if (langMode != NativeLanguageMode.BULGARIAN) return mode.label
+    return when (mode) {
+        QuizMode.RU_TO_EN -> "RU → БГ"
+        QuizMode.EN_TO_RU -> "БГ → RU"
+        else -> mode.label
+    }
+}
+
 @Composable
 private fun QuizControlsBar(
     mode: QuizMode,
     scope: QuizScope,
+    nativeLanguageMode: NativeLanguageMode,
     showScope: Boolean,
     onSelectMode: (QuizMode) -> Unit,
     onSelectScope: (QuizScope) -> Unit
@@ -212,7 +224,7 @@ private fun QuizControlsBar(
                 FilterChip(
                     selected = mode == m,
                     onClick = { onSelectMode(m) },
-                    label = { Text(m.label) },
+                    label = { Text(quizModeLabel(m, nativeLanguageMode)) },
                     shape = TileShape
                 )
             }
@@ -276,6 +288,7 @@ private fun QuestionView(
             QuizControlsBar(
                 mode = state.mode,
                 scope = state.scope,
+                nativeLanguageMode = state.nativeLanguageMode,
                 showScope = state.lessonTitle == null,
                 onSelectMode = onSelectMode,
                 onSelectScope = onSelectScope
@@ -331,8 +344,13 @@ private fun QuestionView(
                                     animate = isPlaying,
                                     modifier = Modifier.size(44.dp)
                                 )
+                                val meaningLangLabel = if (state.nativeLanguageMode == NativeLanguageMode.BULGARIAN && question.phrase.bg.isNotBlank()) {
+                                    "Bulgarian"
+                                } else {
+                                    "English"
+                                }
                                 Text(
-                                    text = "Listen carefully and pick the English meaning",
+                                    text = "Listen carefully and pick the $meaningLangLabel meaning",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f)
@@ -413,8 +431,13 @@ private fun QuestionView(
                                             modifier = Modifier.padding(top = 4.dp)
                                         )
                                     }
+                                    val meaningLangLabel = if (state.nativeLanguageMode == NativeLanguageMode.BULGARIAN && question.phrase.bg.isNotBlank()) {
+                                        "Bulgarian"
+                                    } else {
+                                        "English"
+                                    }
                                     Text(
-                                        text = "Pick the English meaning",
+                                        text = "Pick the $meaningLangLabel meaning",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.padding(top = 6.dp)
@@ -452,7 +475,7 @@ private fun QuestionView(
                             if (selected != null) {
                                 Spacer(Modifier.height(10.dp))
                                 FilledTonalButton(
-                                    onClick = { onSpeak(question.phrase.target) },
+                                    onClick = { onSpeak(question.audioTarget) },
                                     shape = TileShape
                                 ) {
                                     Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -500,7 +523,7 @@ private fun QuestionView(
                                         Text(
                                             text = displayRussian,
                                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = RusSuccessLight
+                                            color = RusColors.success
                                         )
                                         if (state.showTransliteration && question.phrase.transliteration.isNotBlank()) {
                                             Text(
@@ -535,15 +558,15 @@ private fun QuestionView(
                         // Answer tray
                         Surface(
                             color = when (isCorrect) {
-                                true -> RusSuccessLight.copy(alpha = 0.14f)
-                                false -> RusErrorLight.copy(alpha = 0.14f)
+                                true -> RusColors.success.copy(alpha = 0.14f)
+                                false -> RusColors.error.copy(alpha = 0.14f)
                                 null -> MaterialTheme.colorScheme.surface
                             },
                             border = BorderStroke(
                                 1.5.dp,
                                 when (isCorrect) {
-                                    true -> RusSuccessLight
-                                    false -> RusErrorLight
+                                    true -> RusColors.success
+                                    false -> RusColors.error
                                     null -> MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
                                 }
                             ),
@@ -702,8 +725,8 @@ private fun QuestionView(
                             }
                         } else {
                             Surface(
-                                color = if (isCorrect == true) RusSuccessLight else RusErrorLight,
-                                contentColor = Color.White,
+                                color = if (isCorrect == true) RusColors.success else RusColors.error,
+                                contentColor = if (isCorrect == true) RusColors.onSuccess else RusColors.onError,
                                 shape = TileShape,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -744,8 +767,8 @@ private fun QuestionView(
                             MaterialTheme.colorScheme.onSurface,
                             MaterialTheme.colorScheme.outlineVariant
                         )
-                        correct -> Triple(RusSuccessLight, Color.White, RusSuccessLight)
-                        isSelected -> Triple(RusErrorLight, Color.White, RusErrorLight)
+                        correct -> Triple(RusColors.success, RusColors.onSuccess, RusColors.success)
+                        isSelected -> Triple(RusColors.error, RusColors.onError, RusColors.error)
                         else -> Triple(
                             MaterialTheme.colorScheme.surfaceVariant,
                             MaterialTheme.colorScheme.onSurfaceVariant,
@@ -785,6 +808,20 @@ private fun QuestionView(
         }
 
         if (selected != null) {
+            if (question.trapExplanation.isNotBlank() && state.nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                item(key = "quiz_trap_feedback") {
+                    val hitTrap = question.trapOption != null && selected == question.trapOption
+                    val bannerText = when {
+                        hitTrap -> "⚠ False-friend trap! ${question.trapExplanation}"
+                        question.trapOption != null -> "⚠ Лъжлив приятел · ${question.trapExplanation}"
+                        else -> question.trapExplanation
+                    }
+                    BgContrastBanner(
+                        text = bannerText,
+                        isWarning = hitTrap || question.trapOption != null || question.trapExplanation.startsWith("⚠")
+                    )
+                }
+            }
             item(key = "quiz_next") {
                 Spacer(Modifier.height(4.dp))
                 Button(
@@ -872,7 +909,7 @@ private fun ResultView(
                 Card(
                     shape = TileShape,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, RusErrorLight.copy(alpha = 0.35f)),
+                    border = BorderStroke(1.dp, RusColors.error.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -895,13 +932,13 @@ private fun ResultView(
                             Text(
                                 text = "Answer: ${mistake.expected}",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = RusSuccessLight,
+                                color = RusColors.success,
                                 modifier = Modifier.padding(top = 4.dp)
                             )
                             Text(
                                 text = "Your answer: ${mistake.chosen}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = RusErrorLight
+                                color = RusColors.error
                             )
                         }
                         IconButton(onClick = { onSpeak(mistake.phrase.target) }) {

@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.rus07.app.audio.AudioEngine
 import com.rus07.app.data.UserProgressRepository
 import com.rus07.app.ui.Rus07App
 import com.rus07.app.ui.theme.Rus07Theme
@@ -21,6 +22,14 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var progressRepo: UserProgressRepository
+
+    @Inject
+    lateinit var audioEngine: AudioEngine
+
+    override fun onResume() {
+        super.onResume()
+        audioEngine.refreshVoiceStatus()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

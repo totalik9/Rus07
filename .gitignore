@@ -32,6 +32,7 @@ google-services.json
 __pycache__/
 *.pyc
 *.pyo
+tools/**/.cache/
 
 # OS clutter
 .DS_Store

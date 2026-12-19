@@ -96,6 +96,7 @@ class ContentAssetsIntegrityTest {
                 assertValidGifAsset(p.gif)
             }
         }
+        assertTrue("Expected at least 120 lesson phrases with BG->RU contrast hints", allPhrases.count { it.bgContrast.isNotBlank() } >= 120)
     }
 
     @Test
@@ -123,7 +124,25 @@ class ContentAssetsIntegrityTest {
             assertTrue("Invalid cefr ${w.cefr} for ${w.target}", w.cefr in validLevels)
             assertEquals("Stressed mismatch for ${w.target}", w.target, RussianText.stripStress(w.stressed))
         }
-        assertTrue("Expected at least 340 core words with BG definitions", words.count { it.definitionBg.isNotBlank() } >= 340)
+        assertEquals("Expected 100% Bulgarian definitions across all 3,000 words", 3000, words.count { it.definitionBg.isNotBlank() })
+        val allTargets = words.map { it.target }.toSet()
+        val ruOnlyChars = setOf('ы', 'э', 'ё', 'Ы', 'Э', 'Ё')
+        words.forEach { w ->
+            assertFalse("Russian-only letter in definitionBg of ${w.target}: ${w.definitionBg}", w.definitionBg.any { it in ruOnlyChars })
+            assertFalse("Unstripped BulTreeBank -(се) marker in ${w.target}: ${w.definitionBg}", w.definitionBg.contains("-("))
+            if (w.isFalseFriend) {
+                assertTrue("Missing bgTrapEn on false friend ${w.target}", w.bgTrapEn.isNotBlank())
+                assertTrue("Missing bgTrapBg on false friend ${w.target}", w.bgTrapBg.isNotBlank())
+                assertTrue("Missing bgContrastNote on false friend ${w.target}", w.bgContrastNote.isNotBlank())
+            }
+            w.semanticNeighbors.forEach { nb ->
+                assertTrue("Unknown semantic neighbor '$nb' on ${w.target}", nb in allTargets)
+            }
+        }
+        assertTrue("Expected at least 50 RU<->BG false friends", words.count { it.isFalseFriend } >= 50)
+        assertTrue("Expected at least 800 RU<->BG cognates", words.count { it.isCognate } >= 800)
+        assertTrue("Expected at least 2,900 words with BulTreeBank bgLemmas", words.count { it.bgLemmas.isNotEmpty() } >= 2900)
+        assertTrue("Expected at least 2,400 words with WordNet/BulTreeBank semantic neighbors", words.count { it.semanticNeighbors.isNotEmpty() } >= 2400)
         assertTrue("Expected at least 500 root-family linked words", words.count { it.rootFamily.isNotBlank() } >= 500)
     }
 
@@ -145,6 +164,7 @@ class ContentAssetsIntegrityTest {
             assertTrue(p.transliteration.isNotBlank())
             assertEquals(p.target, RussianText.stripStress(p.stressed))
         }
+        assertTrue("Expected at least 30 dialogues with BG->RU contrast hints", phrases.count { it.bgContrast.isNotBlank() } >= 30)
     }
 
     @Test
@@ -171,6 +191,7 @@ class ContentAssetsIntegrityTest {
                 assertTrue(q.correctIndex in q.options.indices)
             }
         }
+        assertTrue("Expected at least 30 reading sentences with BG->RU contrast hints", readings.flatMap { it.sentences }.count { it.bgContrast.isNotBlank() } >= 30)
     }
 
     @Test

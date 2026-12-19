@@ -2,6 +2,9 @@ package com.rus07.app.audio
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.rus07.app.data.UserProgressRepository
@@ -67,7 +70,23 @@ class AudioEngine @Inject constructor(
     private val ttsLock = Any()
     private val utteranceCounter = AtomicLong(0L)
     private val utteranceTexts = ConcurrentHashMap<String, String>()
+    private val audioManager: AudioManager? =
+        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    private val speechAudioAttributes: AudioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+    private val audioFocusRequest: AudioFocusRequest =
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(speechAudioAttributes)
+            .setOnAudioFocusChangeListener { change ->
+                if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+                    stop()
+                }
+            }
+            .build()
 
+    @Volatile private var hasAudioFocus = false
     @Volatile private var tts: TextToSpeech? = null
     @Volatile private var initialized = false
     @Volatile private var lastUtteranceId: String? = null
@@ -116,21 +135,34 @@ class AudioEngine @Inject constructor(
         }
         utteranceTexts.clear()
         engine.stop()
+        requestAudioFocus()
         _isPlayingSequence.value = true
         val rate = progressRepo.progress.value.speechSpeed.rate
         engine.setSpeechRate(rate)
         engine.setPitch(1.0f)
 
-        valid.forEachIndexed { index, displayText ->
+        var queuedAny = false
+        val sanitized = valid.mapNotNull { displayText ->
             val spoken = TtsTextSanitizer.sanitize(displayText)
-            if (spoken.isBlank()) return@forEachIndexed
+            if (spoken.isBlank()) null else displayText to spoken
+        }
+        if (sanitized.isEmpty()) {
+            _isPlayingSequence.value = false
+            abandonAudioFocus()
+            return
+        }
+
+        sanitized.forEachIndexed { index, (displayText, spoken) ->
             val id = nextUtteranceId()
             utteranceTexts[id] = displayText
             lastUtteranceId = id
-            val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            if (index == 0) _playingText.value = displayText
+            val mode = if (!queuedAny) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            if (!queuedAny) {
+                _playingText.value = displayText
+                queuedAny = true
+            }
             engine.speak(spoken, mode, null, id)
-            if (index < valid.lastIndex) {
+            if (index < sanitized.lastIndex) {
                 engine.playSilentUtterance(pauseMs.coerceAtLeast(150L), TextToSpeech.QUEUE_ADD, nextUtteranceId())
             }
         }
@@ -141,16 +173,24 @@ class AudioEngine @Inject constructor(
         utteranceTexts.clear()
         lastUtteranceId = null
         tts?.stop()
+        abandonAudioFocus()
         _playingText.value = null
         _isPlayingSequence.value = false
     }
 
     fun refreshVoiceStatus() {
         val engine = tts
-        if (engine != null && initialized) {
-            applyLocale(engine, cachedLocale)
-        } else {
-            ensureTts()
+        when {
+            engine != null && initialized -> applyLocale(engine, cachedLocale)
+            _ttsStatus.value == TtsStatus.UNAVAILABLE -> {
+                synchronized(ttsLock) {
+                    tts?.shutdown()
+                    tts = null
+                    initialized = false
+                }
+                ensureTts()
+            }
+            engine == null -> ensureTts()
         }
     }
 
@@ -189,6 +229,7 @@ class AudioEngine @Inject constructor(
                 if (status == TextToSpeech.SUCCESS) {
                     val engine = tts ?: return@TextToSpeech
                     initialized = true
+                    engine.setAudioAttributes(speechAudioAttributes)
                     registerListener(engine)
                     applyLocale(engine, cachedLocale)
                     val pending = pendingSpeech
@@ -221,6 +262,7 @@ class AudioEngine @Inject constructor(
                 if (utteranceId != null) {
                     utteranceTexts.remove(utteranceId)
                     if (utteranceId == lastUtteranceId) {
+                        abandonAudioFocus()
                         _playingText.value = null
                         _isPlayingSequence.value = false
                     }
@@ -240,6 +282,7 @@ class AudioEngine @Inject constructor(
                 if (utteranceId != null) {
                     utteranceTexts.remove(utteranceId)
                     if (utteranceId == lastUtteranceId && !interrupted) {
+                        abandonAudioFocus()
                         _playingText.value = null
                         _isPlayingSequence.value = false
                     }
@@ -253,9 +296,24 @@ class AudioEngine @Inject constructor(
             utteranceTexts.remove(utteranceId)
         }
         if (utteranceId == null || utteranceId == lastUtteranceId) {
+            abandonAudioFocus()
             _playingText.value = null
             _isPlayingSequence.value = false
         }
+    }
+
+    private fun requestAudioFocus() {
+        val am = audioManager ?: return
+        val res = runCatching { am.requestAudioFocus(audioFocusRequest) }.getOrDefault(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
+        if (res == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            hasAudioFocus = true
+        }
+    }
+
+    private fun abandonAudioFocus() {
+        if (!hasAudioFocus) return
+        hasAudioFocus = false
+        runCatching { audioManager?.abandonAudioFocusRequest(audioFocusRequest) }
     }
 
     private fun applyLocale(engine: TextToSpeech, locale: Locale) {
@@ -275,6 +333,7 @@ class AudioEngine @Inject constructor(
         if (_ttsStatus.value != TtsStatus.READY) {
             applyLocale(engine, cachedLocale)
         }
+        requestAudioFocus()
         val rate = rateOverride ?: progressRepo.progress.value.speechSpeed.rate
         engine.setSpeechRate(rate)
         engine.setPitch(1.0f)

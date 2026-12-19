@@ -62,8 +62,8 @@ import com.rus07.app.ui.components.EmptyStateView
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.theme.RusAmber
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.theme.RusRoyalGold
-import com.rus07.app.ui.theme.RusSuccessLight
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.theme.RusViolet
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -356,17 +356,17 @@ private fun CrossroadPitStopCard(
         CefrLevel.C1 -> "earn the C1 Mastery Seal"
     }
     val containerColor = when {
-        passed -> RusSuccessLight.copy(alpha = 0.12f)
+        passed -> RusColors.success.copy(alpha = 0.12f)
         attemptable -> RusAmber.copy(alpha = 0.15f)
         else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     }
     val borderColor = when {
-        passed -> RusSuccessLight
+        passed -> RusColors.success
         attemptable -> RusAmber
         else -> MaterialTheme.colorScheme.outlineVariant
     }
     val accent = when {
-        passed -> RusSuccessLight
+        passed -> RusColors.success
         attemptable -> RusAmber
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
@@ -457,7 +457,7 @@ private fun LessonRowCard(
             width = if (isNextUp) 1.5.dp else 1.dp,
             color = when {
                 isNextUp -> MaterialTheme.colorScheme.primary
-                completed -> RusSuccessLight.copy(alpha = 0.5f)
+                completed -> RusColors.success.copy(alpha = 0.5f)
                 else -> MaterialTheme.colorScheme.outlineVariant
             }
         ),
@@ -498,7 +498,7 @@ private fun LessonRowCard(
                             Icon(
                                 Icons.Filled.CheckCircle,
                                 contentDescription = "Completed",
-                                tint = RusSuccessLight,
+                                tint = RusColors.success,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
@@ -527,7 +527,7 @@ private fun LessonRowCard(
             ) {
                 LinearProgressIndicator(
                     progress = { progress },
-                    color = if (completed) RusSuccessLight else MaterialTheme.colorScheme.primary,
+                    color = if (completed) RusColors.success else MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeCap = StrokeCap.Butt,
                     modifier = Modifier
@@ -539,7 +539,7 @@ private fun LessonRowCard(
                 Text(
                     text = if (unlocked) "$masteredCount/$total" else "Locked",
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (completed) RusSuccessLight else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (completed) RusColors.success else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

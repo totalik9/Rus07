@@ -6,6 +6,9 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -151,6 +154,37 @@ val Rus07Typography = Typography(
     )
 )
 
+@Immutable
+data class RusSemanticColors(
+    val success: Color,
+    val onSuccess: Color,
+    val error: Color,
+    val onError: Color
+)
+
+private val LightSemanticColors = RusSemanticColors(
+    success = RusSuccessLight,
+    onSuccess = Color.White,
+    error = RusErrorLight,
+    onError = Color.White
+)
+
+private val DarkSemanticColors = RusSemanticColors(
+    success = RusSuccessDark,
+    onSuccess = Color(0xFF042207),
+    error = RusErrorDark,
+    onError = Color(0xFF2C0606)
+)
+
+val LocalRusColors = staticCompositionLocalOf { LightSemanticColors }
+
+object RusColors {
+    val success: Color @Composable get() = LocalRusColors.current.success
+    val onSuccess: Color @Composable get() = LocalRusColors.current.onSuccess
+    val error: Color @Composable get() = LocalRusColors.current.error
+    val onError: Color @Composable get() = LocalRusColors.current.onError
+}
+
 @Composable
 fun shouldUseDarkTheme(themeMode: ThemeMode): Boolean = when (themeMode) {
     ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -163,9 +197,12 @@ fun Rus07Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = Rus07Typography,
-        content = content
-    )
+    val semanticColors = if (darkTheme) DarkSemanticColors else LightSemanticColors
+    CompositionLocalProvider(LocalRusColors provides semanticColors) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColors else LightColors,
+            typography = Rus07Typography,
+            content = content
+        )
+    }
 }

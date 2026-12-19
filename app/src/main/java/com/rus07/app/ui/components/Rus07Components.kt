@@ -84,8 +84,8 @@ import com.rus07.app.data.NativeLanguageMode
 import com.rus07.app.data.model.Phrase
 import com.rus07.app.data.model.WordEntry
 import com.rus07.app.ui.theme.RusAmber
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
+import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.util.LangType
 import com.rus07.app.ui.util.RussianText
 import com.rus07.app.ui.util.WordLookupHelper
@@ -93,6 +93,50 @@ import kotlin.math.roundToInt
 
 val TileShape = RoundedCornerShape(3.dp)
 val PillShape = RoundedCornerShape(4.dp)
+
+@Composable
+fun BgContrastBanner(
+    text: String,
+    modifier: Modifier = Modifier,
+    isWarning: Boolean = text.startsWith("⚠")
+) {
+    if (text.isBlank()) return
+    val accent = if (isWarning) RusColors.error else MaterialTheme.colorScheme.secondary
+    Surface(
+        color = accent.copy(alpha = if (isWarning) 0.11f else 0.10f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.30f)),
+        shape = PillShape,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+            color = if (isWarning) RusColors.error else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+        )
+    }
+}
+
+@Composable
+fun CognateStatusBadge(
+    word: WordEntry,
+    modifier: Modifier = Modifier
+) {
+    when {
+        word.isFalseFriend -> LevelBadge(
+            text = "⚠ False Friend",
+            containerColor = RusColors.error.copy(alpha = 0.14f),
+            contentColor = RusColors.error,
+            modifier = modifier
+        )
+        word.isCognate -> LevelBadge(
+            text = "Близка дума",
+            containerColor = RusTealAccent.copy(alpha = 0.14f),
+            contentColor = RusTealAccent,
+            modifier = modifier
+        )
+    }
+}
 
 @Composable
 fun PhraseStudyCard(
@@ -123,7 +167,7 @@ fun PhraseStudyCard(
     val borderColor by animateColorAsState(
         targetValue = when {
             isPlaying -> MaterialTheme.colorScheme.primary
-            isMastered -> RusSuccessLight.copy(alpha = 0.5f)
+            isMastered -> RusColors.success.copy(alpha = 0.5f)
             else -> MaterialTheme.colorScheme.outlineVariant
         },
         label = "phraseCardBorder"
@@ -202,6 +246,12 @@ fun PhraseStudyCard(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp)
+                        )
+                    }
+                    if (phrase.bgContrast.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                        BgContrastBanner(
+                            text = phrase.bgContrast,
+                            modifier = Modifier.padding(top = 6.dp)
                         )
                     }
                 }
@@ -312,12 +362,12 @@ fun PhraseStudyCard(
                         onClick = onToggleMastered,
                         shape = PillShape,
                         color = if (isMastered) {
-                            RusSuccessLight.copy(alpha = 0.14f)
+                            RusColors.success.copy(alpha = 0.14f)
                         } else {
                             Color.Transparent
                         },
                         contentColor = if (isMastered) {
-                            RusSuccessLight
+                            RusColors.success
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         }
@@ -526,6 +576,12 @@ fun WordLookupSheet(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 2.dp)
             )
+            if (phrase.bgContrast.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                BgContrastBanner(
+                    text = phrase.bgContrast,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            }
 
             Spacer(Modifier.height(10.dp))
             FlowRow(
@@ -603,6 +659,9 @@ fun WordLookupSheet(
                                         if (entry.pos.isNotBlank()) {
                                             LevelBadge(text = entry.pos)
                                         }
+                                        if (nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                            CognateStatusBadge(word = entry)
+                                        }
                                         if (entry.ipa.isNotBlank()) {
                                             Text(
                                                 text = "/${entry.ipa}/",
@@ -621,6 +680,13 @@ fun WordLookupSheet(
                                             text = "БГ: $bg",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    if (entry.bgContrastNote.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                        BgContrastBanner(
+                                            text = "⚠ ${entry.bgContrastNote}",
+                                            isWarning = true,
+                                            modifier = Modifier.padding(top = 4.dp)
                                         )
                                     }
                                     if (entry.example.isNotBlank()) {
@@ -896,8 +962,8 @@ fun FlashcardDeck(
         }
 
         val swipeBorderColor = when {
-            dragOffsetX > 80f -> RusSuccessLight
-            dragOffsetX < -80f -> RusErrorLight
+            dragOffsetX > 80f -> RusColors.success
+            dragOffsetX < -80f -> RusColors.error
             playingText == current.target -> MaterialTheme.colorScheme.primary
             else -> MaterialTheme.colorScheme.outlineVariant
         }
@@ -1014,6 +1080,10 @@ fun FlashcardDeck(
                                     }
                                 }
                             }
+                            if (current.bgContrast.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                Spacer(Modifier.height(10.dp))
+                                BgContrastBanner(text = current.bgContrast)
+                            }
                         } else {
                             TapHintRow("Tap to flip · Swipe right = Got it")
                         }
@@ -1070,6 +1140,10 @@ fun FlashcardDeck(
                                 onPlaySlow = { onPlaySlow(current.target) },
                                 onSpeakPractice = onSpeakPractice?.let { cb -> { cb(current) } }
                             )
+                            if (current.bgContrast.isNotBlank() && nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                Spacer(Modifier.height(10.dp))
+                                BgContrastBanner(text = current.bgContrast)
+                            }
                         } else {
                             TapHintRow("Recall in Russian · Tap to flip")
                         }
@@ -1095,7 +1169,10 @@ fun FlashcardDeck(
                 Button(
                     onClick = { markGotIt() },
                     shape = TileShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = RusSuccessLight),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = RusColors.success,
+                        contentColor = RusColors.onSuccess
+                    ),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)

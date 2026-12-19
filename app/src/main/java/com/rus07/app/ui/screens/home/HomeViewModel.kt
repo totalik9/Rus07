@@ -126,9 +126,13 @@ class HomeViewModel @Inject constructor(
             val continueMastered = (nextStep as? NextLessonStep.NextLesson)?.masteredCount ?: 0
 
             val today = LocalDate.now()
-            val dailyPhrase = if (allPhrases.isNotEmpty()) {
-                val idx = today.dayOfYear % allPhrases.size
-                allPhrases[idx]
+            val unlockedPhrases = content.lessons
+                .filter { CrossroadProgression.isLevelUnlocked(it.cefr, progress.passedCrossroads) }
+                .flatMap { it.phrases }
+                .ifEmpty { allPhrases }
+            val dailyPhrase = if (unlockedPhrases.isNotEmpty()) {
+                val idx = today.dayOfYear % unlockedPhrases.size
+                unlockedPhrases[idx]
             } else {
                 null
             }

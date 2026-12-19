@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rus07.app.audio.AudioEngine
 import com.rus07.app.data.ContentRepository
+import com.rus07.app.data.CrossroadProgression
 import com.rus07.app.data.ExpansionRepository
 import com.rus07.app.data.LessonProgression
 import com.rus07.app.data.NativeLanguageMode
@@ -47,7 +48,12 @@ enum class QuizScope(val label: String) {
 data class TaggedQuizItem(
     val phrase: Phrase,
     val level: CefrLevel,
-    val pos: String = ""
+    val pos: String = "",
+    val exampleSentence: String = "",
+    val bgTrapEn: String = "",
+    val bgTrapBg: String = "",
+    val bgContrastNote: String = "",
+    val semanticNeighbors: List<String> = emptyList()
 )
 
 data class QuizQuestion(
@@ -57,7 +63,10 @@ data class QuizQuestion(
     val options: List<String>,
     val mode: QuizMode,
     val expectedTiles: List<String> = emptyList(),
-    val scrambledTiles: List<String> = emptyList()
+    val scrambledTiles: List<String> = emptyList(),
+    val audioTarget: String = phrase.target,
+    val trapOption: String? = null,
+    val trapExplanation: String = ""
 )
 
 data class QuizMistake(
@@ -158,11 +167,12 @@ object QuizGenerator {
         distractorPool: List<Phrase>,
         mode: QuizMode,
         count: Int = 10,
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        nativeLanguageMode: NativeLanguageMode = NativeLanguageMode.BOTH
     ): List<QuizQuestion> {
         val taggedSource = sourcePhrases.map { TaggedQuizItem(it, CefrLevel.A1) }
         val taggedPool = distractorPool.map { TaggedQuizItem(it, CefrLevel.A1) }
-        return generateTagged(taggedSource, taggedPool, mode, count, random)
+        return generateTagged(taggedSource, taggedPool, mode, count, random, nativeLanguageMode)
     }
 
     /**
@@ -174,15 +184,20 @@ object QuizGenerator {
         distractorPool: List<TaggedQuizItem>,
         mode: QuizMode,
         count: Int = 10,
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        nativeLanguageMode: NativeLanguageMode = NativeLanguageMode.BOTH
     ): List<QuizQuestion> {
+        fun meaningOf(p: Phrase): String =
+            RussianText.primaryTranslation(p.en, p.bg, nativeLanguageMode)
+
         val validSource = sourceItems
-            .filter { it.phrase.en.isNotBlank() && it.phrase.target.isNotBlank() }
+            .filter { meaningOf(it.phrase).isNotBlank() && it.phrase.target.isNotBlank() }
             .distinctBy { it.phrase.target }
         if (validSource.isEmpty()) return emptyList()
 
         val validPool = (distractorPool + validSource)
-            .filter { it.phrase.en.isNotBlank() && it.phrase.target.isNotBlank() }
+            .filter { meaningOf(it.phrase).isNotBlank() && it.phrase.target.isNotBlank() }
+        val poolByTarget = validPool.associateBy { it.phrase.target.lowercase() }
 
         val chosen = validSource.shuffled(random).take(count)
         return chosen.map { item ->
@@ -195,16 +210,31 @@ object QuizGenerator {
                 validPool.filter { abs(it.level.ordinal - item.level.ordinal) > 1 }.shuffled(random)
 
             if (mode == QuizMode.CLOZE) {
-                val words = RussianText.extractCyrillicWords(phrase.target)
-                val targetWord = words.maxByOrNull { it.length } ?: phrase.target
+                val targetTokens = RussianText.extractCyrillicWords(phrase.target)
+                val exampleTokens = RussianText.extractCyrillicWords(item.exampleSentence)
+                val useExample = targetTokens.size < 2 && exampleTokens.size >= 2
+                val clozeSource = if (useExample) item.exampleSentence else phrase.target
+                val words = if (useExample) exampleTokens else targetTokens
+                val targetWord = if (useExample) {
+                    val normLemma = RussianText.normalizeForMatch(phrase.target)
+                    val stem = if (normLemma.length >= 4) normLemma.dropLast(1) else normLemma
+                    words.firstOrNull { RussianText.normalizeForMatch(it).startsWith(stem) }
+                        ?: words.maxByOrNull { it.length }
+                        ?: clozeSource
+                } else {
+                    words.maxByOrNull { it.length } ?: phrase.target
+                }
                 val targetLow = targetWord.lowercase()
                 val suffix2 = targetLow.takeLast(2)
-                val blanked = phrase.target.replaceFirst(targetWord, "_____")
+                val blanked = RussianText.stripStress(clozeSource).replaceFirst(targetWord, "_____")
 
                 // Rank same-level candidate words by Russian morphological ending & length match
                 fun extractCandidates(pool: List<TaggedQuizItem>): List<String> {
                     return pool
-                        .flatMap { RussianText.extractCyrillicWords(it.phrase.target) }
+                        .flatMap { cand ->
+                            val text = if (cand.exampleSentence.isNotBlank()) cand.exampleSentence else cand.phrase.target
+                            RussianText.extractCyrillicWords(text)
+                        }
                         .filter { w ->
                             w.length >= 3 && !w.equals(targetWord, ignoreCase = true)
                         }
@@ -238,35 +268,60 @@ object QuizGenerator {
                     prompt = blanked,
                     correctOption = targetWord,
                     options = opts,
-                    mode = mode
+                    mode = mode,
+                    audioTarget = clozeSource,
+                    trapExplanation = if (nativeLanguageMode != NativeLanguageMode.ENGLISH) item.bgContrastNote else ""
                 )
             } else {
+                val meaning = meaningOf(phrase)
                 val correct = when (mode) {
-                    QuizMode.RU_TO_EN, QuizMode.LISTENING -> phrase.en
+                    QuizMode.RU_TO_EN, QuizMode.LISTENING -> meaning
                     QuizMode.EN_TO_RU, QuizMode.WORD_BUILDER, QuizMode.TYPING, QuizMode.CLOZE -> phrase.target
                 }
                 val prompt = when (mode) {
                     QuizMode.RU_TO_EN, QuizMode.LISTENING -> phrase.target
-                    QuizMode.EN_TO_RU, QuizMode.WORD_BUILDER, QuizMode.TYPING, QuizMode.CLOZE -> phrase.en
+                    QuizMode.EN_TO_RU, QuizMode.WORD_BUILDER, QuizMode.TYPING, QuizMode.CLOZE -> meaning
                 }
 
-                // Prefer same POS + same CEFR level first, then same CEFR level, then adjacent CEFR
-                val posFirstPool = if (item.pos.isNotBlank()) {
-                    sameLevelPool.filter { it.pos == item.pos }.shuffled(random) + prioritizedItems
+                // 1. False-friend trap distractor (deliberately tests RU<->BG lookalike traps)
+                val trapCandidate: String? = if (
+                    nativeLanguageMode != NativeLanguageMode.ENGLISH &&
+                    item.bgContrastNote.isNotBlank() &&
+                    (mode == QuizMode.RU_TO_EN || mode == QuizMode.LISTENING)
+                ) {
+                    val rawTrap = if (nativeLanguageMode == NativeLanguageMode.BULGARIAN) {
+                        item.bgTrapBg.ifBlank { item.bgTrapEn }
+                    } else {
+                        item.bgTrapEn.ifBlank { item.bgTrapBg }
+                    }
+                    rawTrap.takeIf { it.isNotBlank() && !it.equals(correct, ignoreCase = true) }
                 } else {
-                    prioritizedItems
+                    null
                 }
 
-                val distractors = posFirstPool
-                    .map { candidate ->
-                        when (mode) {
-                            QuizMode.RU_TO_EN, QuizMode.LISTENING -> candidate.phrase.en
+                // 2. BulTreeBank / WordNet 3.0 semantic neighbors first, then same POS + CEFR, then fallback
+                val semanticItems = item.semanticNeighbors
+                    .mapNotNull { nb -> poolByTarget[nb.lowercase()] }
+                    .shuffled(random)
+                val posFirstPool = if (item.pos.isNotBlank()) {
+                    semanticItems + sameLevelPool.filter { it.pos == item.pos }.shuffled(random) + prioritizedItems
+                } else {
+                    semanticItems + prioritizedItems
+                }
+
+                val distractors = buildList {
+                    if (trapCandidate != null) add(trapCandidate)
+                    for (candidate in posFirstPool) {
+                        if (size >= 3) break
+                        val value = when (mode) {
+                            QuizMode.RU_TO_EN, QuizMode.LISTENING -> meaningOf(candidate.phrase)
                             QuizMode.EN_TO_RU, QuizMode.WORD_BUILDER, QuizMode.TYPING, QuizMode.CLOZE -> candidate.phrase.target
                         }
+                        if (value != correct && none { it.equals(value, ignoreCase = true) }) {
+                            add(value)
+                        }
                     }
-                    .distinct()
-                    .filter { it != correct }
-                    .take(3)
+                }
 
                 val options = (distractors + correct).shuffled(random)
                 val (expectedTiles, scrambledTiles) = if (mode == QuizMode.WORD_BUILDER) {
@@ -283,7 +338,13 @@ object QuizGenerator {
                     options = options,
                     mode = mode,
                     expectedTiles = expectedTiles,
-                    scrambledTiles = scrambledTiles
+                    scrambledTiles = scrambledTiles,
+                    trapOption = trapCandidate,
+                    trapExplanation = if (nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                        item.bgContrastNote.ifBlank { phrase.bgContrast }
+                    } else {
+                        ""
+                    }
                 )
             }
         }
@@ -377,21 +438,35 @@ class QuizViewModel @Inject constructor(
                 l.phrases.map { p -> TaggedQuizItem(phrase = p, level = l.cefr) }
             }
             val lesson = lessonId?.let { id -> pack.lessons.firstOrNull { it.id == id } }
-            val bookmarks = progressRepo.progress.value.bookmarkedItems
+            val progress = progressRepo.progress.value
+            val bookmarks = progress.bookmarkedItems
+            val needsDictionary = customItems != null ||
+                dictLevel != null ||
+                (scope == QuizScope.SAVED && lesson == null)
 
-            val dictTagged = runCatching { expansionRepo.wordsAsync() }.getOrDefault(emptyList()).map { w ->
-                TaggedQuizItem(
-                    phrase = Phrase(
-                        en = w.en,
-                        target = w.target,
-                        stressed = w.stressed,
-                        transliteration = w.transliteration,
-                        bg = w.definitionBg,
-                        register = w.cefr
-                    ),
-                    level = w.cefrLevel,
-                    pos = w.pos
-                )
+            val dictTagged = if (needsDictionary) {
+                runCatching { expansionRepo.wordsAsync() }.getOrDefault(emptyList()).map { w ->
+                    TaggedQuizItem(
+                        phrase = Phrase(
+                            en = w.en,
+                            target = w.target,
+                            stressed = w.stressed,
+                            transliteration = w.transliteration,
+                            bg = w.definitionBg,
+                            bgContrast = w.bgContrastNote,
+                            register = w.cefr
+                        ),
+                        level = w.cefrLevel,
+                        pos = w.pos,
+                        exampleSentence = w.example,
+                        bgTrapEn = w.bgTrapEn,
+                        bgTrapBg = w.bgTrapBg,
+                        bgContrastNote = w.bgContrastNote,
+                        semanticNeighbors = w.semanticNeighbors
+                    )
+                }
+            } else {
+                emptyList()
             }
 
             val savedExpandedPool = if (scope == QuizScope.SAVED && customItems == null && lesson == null && dictLevel == null) {
@@ -417,6 +492,10 @@ class QuizViewModel @Inject constructor(
                 emptyList()
             }
 
+            val unlockedLessonTagged = allLessonTagged
+                .filter { CrossroadProgression.isLevelUnlocked(it.level, progress.passedCrossroads) }
+                .ifEmpty { allLessonTagged }
+
             val (source, distractorPool, title) = when {
                 customItems != null -> Triple(customItems, allLessonTagged + dictTagged, customTitle)
                 dictLevel != null -> {
@@ -425,9 +504,29 @@ class QuizViewModel @Inject constructor(
                     } else {
                         dictTagged.filter { it.level.code.equals(dictLevel, ignoreCase = true) }
                     }
+                    // For Cloze mode on single-word dictionary items, prefer entries with real example
+                    // sentences (or fall back to same-level curriculum phrases) so prompts have context.
+                    val clozeSource = if (mode == QuizMode.CLOZE) {
+                        val withExamples = filteredDict.filter {
+                            RussianText.extractCyrillicWords(it.exampleSentence).size >= 2
+                        }
+                        when {
+                            withExamples.isNotEmpty() -> withExamples
+                            dictLevel.equals("ALL", ignoreCase = true) -> unlockedLessonTagged
+                            else -> allLessonTagged.filter { it.level.code.equals(dictLevel, ignoreCase = true) }
+                                .ifEmpty { filteredDict }
+                        }
+                    } else {
+                        filteredDict
+                    }
+                    val pool = if (mode == QuizMode.CLOZE && clozeSource !== filteredDict) {
+                        allLessonTagged + filteredDict
+                    } else {
+                        filteredDict.ifEmpty { dictTagged }
+                    }
                     Triple(
-                        filteredDict,
-                        filteredDict.ifEmpty { dictTagged },
+                        clozeSource,
+                        pool,
                         "Dictionary · ${if (dictLevel.equals("ALL", true)) "A1–C1" else dictLevel}"
                     )
                 }
@@ -442,14 +541,15 @@ class QuizViewModel @Inject constructor(
                 scope == QuizScope.B2 -> Triple(allLessonTagged.filter { it.level == CefrLevel.B2 }, allLessonTagged, null)
                 scope == QuizScope.C1 -> Triple(allLessonTagged.filter { it.level == CefrLevel.C1 }, allLessonTagged, null)
                 scope == QuizScope.SAVED -> Triple(savedExpandedPool, allLessonTagged + savedExpandedPool, null)
-                else -> Triple(allLessonTagged, allLessonTagged, null)
+                else -> Triple(unlockedLessonTagged, allLessonTagged, null)
             }
 
             val questions = QuizGenerator.generateTagged(
                 sourceItems = source,
                 distractorPool = distractorPool,
                 mode = mode,
-                count = if (customItems != null) customItems.size else 10
+                count = if (customItems != null) customItems.size else 10,
+                nativeLanguageMode = progress.nativeLanguageMode
             )
             internalState.value = QuizState(
                 isLoading = false,

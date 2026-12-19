@@ -2,6 +2,26 @@
 
 All notable changes to **Rus07** are documented in this file.
 
+## [2.3] — 2026-12-19
+
+### Added
+- **BulTreeBank / CLASSLA Offline Bulgarian Intelligence (100% offline):**
+  - **100% Bulgarian Dictionary Coverage (`3,000 / 3,000` words):** Backfilled all 2,651 missing A1–C1 Bulgarian definitions using BulTreeBank WordNet (`BTB-WN`, CC BY 3.0), Princeton WordNet 3.0, POS-filtered Russian Wiktionary, and `BTB-FreqList100000`, verified and auto-repaired via CLASSLA BulTreeBank POS + lemmatizer (94.9% POS agreement).
+  - **Russian↔Bulgarian False-Friend & Cognate Engine:** Annotated **54 false friends** (`стол`, `гора`, `живот`, `майка`, `неделя`, `направо`, `друг`, `искать`, `врач`, `думать`, `банка`, `закуска`, `тормоз`, `рейс`, `портфель`, …) and **1,058 Slavic cognates** with `⚠ Traps` / `Cognates` dictionary filters, warning badges, contrast cards, and deliberate false-friend trap distractors + instant feedback in Quizzes and Exams.
+  - **Automated BG→RU Grammar Contrast Hints:** Parsed all lessons, dialogues, and graded stories through CLASSLA's BulTreeBank dependency + morphology parser to attach **234 token-anchored structural hints** (`да`-clauses → infinitive/`чтобы`, `на + NOUN` → Gen/Dat, postposed definite articles `-ът/-та/-то/-те`, future `ще`, reflexive `се` → `-ся/-сь`, `с` → Instrumental) across Lessons, Dialogues, Graded Reading, Flashcards, and Word Lookup — plus Bulgarian analytic preposition bridges in Case Lab.
+  - **Inflection-Aware Bulgarian Search & WordNet Semantic Distractors:** Stored BulTreeBank lemmas on 2,994 words and added Bulgarian definite-article/plural/verb stemming (`книгите → книга`, `четат → чета`, `масата → маса`), plus **2,552** QTLeap/WordNet 3.0 `semantic_neighbors` lists powering sharper same-POS MCQ distractors and clickable Related Words in the Word Inspector.
+  - **Build-Time Enrichment Scripts:** Added reproducible offline pipeline under `tools/bulgarian_nlp/` with BulTreeBank / BTB-WN / CLASSLA attribution in Settings and README.
+- **Settings SAF Backup & Feedback:** Added native Android Storage Access Framework `.json` file export/restore and Snackbar feedback alongside clipboard backup.
+- **Reboot-Safe Smart Reminders:** Added `StudyReminderBootReceiver` (`RECEIVE_BOOT_COMPLETED`), monochrome notification icon `ic_stat_rus07`, daily-goal suppression, and due-card counts.
+- **Back Navigation Guards:** Added `BackHandler` across Exam, Crossroad, Reader, Lesson, Vocab, and Dictionary screens with confirmation dialogs on active Exam/Crossroad sessions.
+- **Unit Tests:** Expanded test suite to **43 passing unit tests** covering BulTreeBank asset integrity, Bulgarian inflected search, false-friend traps, WordNet semantic distractors, ExamGenerator Bulgarian mode, Russian noun morphology, SRS enqueue, and audio/streak helpers.
+
+### Changed
+- **91% Smaller Release APK (`42.28 MB → 3.69 MB`):** Enabled R8 minification (`isMinifyEnabled = true`) and resource shrinking (`isShrinkResources = true`) with kotlinx.serialization & enum ProGuard rules.
+- **Performance & Responsiveness:** Precomputed dictionary search indexes + 120 ms debounced background filtering, cached GIF bytes with off-UI `ImageDecoder` decoding respecting `ANIMATOR_DURATION_SCALE`, lazy `words.json` loading, compact diffed `SharedPreferences` writes, and hoisted regex/lookup caches.
+- **Curriculum & Quiz Polish:** Fixed `Add to SRS` enqueue + disabled "In SRS Queue" state, CEFR unlocked-level gating in Review/Home/Quiz, example-sentence Cloze for single-word dictionary quizzes, full `NativeLanguageMode.BULGARIAN` support across Quizzes & Exams, accurate animate-masculine Accusative & sibilant Instrumental noun declensions, dark-mode semantic color contrast (`RusColors`), transient-duck Audio Focus, and TTS voice status refresh on `onResume()`.
+- Bumped Android version to `versionCode = 5`, `versionName = "2.3"`.
+
 ## [2.2] — 2026-12-09
 
 ### Added

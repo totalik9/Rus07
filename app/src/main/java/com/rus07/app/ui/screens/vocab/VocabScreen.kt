@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.vocab
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -169,6 +170,11 @@ fun VocabScreen(vm: VocabViewModel = hiltViewModel()) {
     var flashcardMode by rememberSaveable { mutableStateOf(false) }
     var speakingPhrase by remember { mutableStateOf<Phrase?>(null) }
     var lookupPhrase by remember { mutableStateOf<Phrase?>(null) }
+
+    BackHandler(enabled = flashcardMode) {
+        vm.stopAudio()
+        flashcardMode = false
+    }
 
     DisposableEffect(Unit) {
         onDispose { vm.stopAudio() }

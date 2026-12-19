@@ -74,8 +74,8 @@ import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.components.TtsWarningBanner
 import com.rus07.app.ui.theme.RusAmber
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.theme.RusRoyalGold
-import com.rus07.app.ui.theme.RusSuccessLight
 import com.rus07.app.ui.theme.RusTealAccent
 import com.rus07.app.ui.theme.RusViolet
 import com.rus07.app.ui.util.LangType
@@ -654,9 +654,9 @@ private fun NextLessonHeroTile(
 
         NextLessonStep.CourseComplete -> {
             Surface(
-                color = RusSuccessLight.copy(alpha = 0.14f),
+                color = RusColors.success.copy(alpha = 0.14f),
                 contentColor = MaterialTheme.colorScheme.onSurface,
-                border = BorderStroke(1.5.dp, RusSuccessLight),
+                border = BorderStroke(1.5.dp, RusColors.success),
                 shape = TileShape,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -667,7 +667,7 @@ private fun NextLessonHeroTile(
                     Icon(
                         Icons.Filled.CheckCircle,
                         contentDescription = null,
-                        tint = RusSuccessLight,
+                        tint = RusColors.success,
                         modifier = Modifier.size(28.dp)
                     )
                     Spacer(Modifier.width(12.dp))
@@ -675,7 +675,7 @@ private fun NextLessonHeroTile(
                         Text(
                             text = "ALL A1–C1 LESSONS MASTERED",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = RusSuccessLight
+                            color = RusColors.success
                         )
                         Text(
                             text = "Keep your Russian sharp with spaced review & mastery exams.",

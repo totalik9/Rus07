@@ -1,5 +1,6 @@
 package com.rus07.app.ui.screens.reader
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -73,12 +74,12 @@ import com.rus07.app.data.model.GradedReading
 import com.rus07.app.data.model.Phrase
 import com.rus07.app.data.model.WordEntry
 import com.rus07.app.ui.components.AnimatedGifView
+import com.rus07.app.ui.components.BgContrastBanner
 import com.rus07.app.ui.components.LevelBadge
 import com.rus07.app.ui.components.PillShape
 import com.rus07.app.ui.components.TileShape
 import com.rus07.app.ui.components.WordLookupSheet
-import com.rus07.app.ui.theme.RusErrorLight
-import com.rus07.app.ui.theme.RusSuccessLight
+import com.rus07.app.ui.theme.RusColors
 import com.rus07.app.ui.util.RussianText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -176,6 +177,12 @@ fun ReaderScreen(
     val listState = rememberLazyListState()
 
     val activeStory = state.stories.firstOrNull { it.id == activeStoryId }
+
+    BackHandler(enabled = activeStory != null) {
+        vm.stopAudio()
+        activeStoryId = null
+        peekedSentences.clear()
+    }
 
     DisposableEffect(Unit) {
         onDispose { vm.stopAudio() }
@@ -303,7 +310,7 @@ fun ReaderScreen(
                         ),
                         border = BorderStroke(
                             1.dp,
-                            if (isRead) RusSuccessLight.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
+                            if (isRead) RusColors.success.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
                         ),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -347,7 +354,7 @@ fun ReaderScreen(
                                         Icon(
                                             Icons.Filled.CheckCircle,
                                             contentDescription = "Read",
-                                            tint = RusSuccessLight,
+                                            tint = RusColors.success,
                                             modifier = Modifier.size(16.dp)
                                         )
                                     }
@@ -498,6 +505,12 @@ fun ReaderScreen(
                                         modifier = Modifier.padding(top = 2.dp)
                                     )
                                 }
+                                if (sentence.bgContrast.isNotBlank() && state.nativeLanguageMode != NativeLanguageMode.ENGLISH) {
+                                    BgContrastBanner(
+                                        text = sentence.bgContrast,
+                                        modifier = Modifier.padding(top = 6.dp)
+                                    )
+                                }
                             } else {
                                 Text(
                                     text = "Tap sentence to hear & peek translation",
@@ -533,7 +546,8 @@ fun ReaderScreen(
                                             en = sentence.en,
                                             target = sentence.ru,
                                             stressed = sentence.stressed,
-                                            bg = sentence.bg
+                                            bg = sentence.bg,
+                                            bgContrast = sentence.bgContrast
                                         )
                                     },
                                     shape = PillShape,
@@ -588,8 +602,8 @@ fun ReaderScreen(
                                     val isChosen = optIdx == chosenIdx
                                     val (bg, fg) = when {
                                         chosenIdx == null -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f) to MaterialTheme.colorScheme.onSurface
-                                        isCorrect -> RusSuccessLight to Color.White
-                                        isChosen -> RusErrorLight to Color.White
+                                        isCorrect -> RusColors.success to RusColors.onSuccess
+                                        isChosen -> RusColors.error to RusColors.onError
                                         else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f) to MaterialTheme.colorScheme.onSurfaceVariant
                                     }
                                     Surface(

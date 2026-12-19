@@ -123,10 +123,16 @@ class UserProgressRepository @Inject constructor(
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    private val json = Json {
+    private val prettyJson = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
         encodeDefaults = true
+    }
+
+    private val compactJson = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = false
+        encodeDefaults = false
     }
 
     private val srsMapSerializer = MapSerializer(String.serializer(), SrsCardState.serializer())
@@ -215,6 +221,19 @@ class UserProgressRepository @Inject constructor(
                 todayReviewCount = current.effectiveTodayReviews(today) + 1,
                 todayReviewDate = today.toString()
             )
+        }
+    }
+
+    /**
+     * Adds an item to the SRS queue as due today without logging a fake review, lapse,
+     * daily-goal increment, or un-mastering it.
+     */
+    fun enqueueForSrs(target: String) {
+        update { current ->
+            if (target in current.srsCards) return@update current
+            val today = LocalDate.now().toEpochDay()
+            val queued = SrsEngine.enqueue(null, todayEpochDay = today)
+            current.copy(srsCards = current.srsCards + (target to queued))
         }
     }
 
@@ -412,12 +431,12 @@ class UserProgressRepository @Inject constructor(
             todayReviewCount = state.todayReviewCount,
             todayReviewDate = state.todayReviewDate
         )
-        return json.encodeToString(ProgressBackupPayload.serializer(), payload)
+        return prettyJson.encodeToString(ProgressBackupPayload.serializer(), payload)
     }
 
     fun importProgressJson(raw: String): Result<Unit> {
         return runCatching {
-            val payload = json.decodeFromString(ProgressBackupPayload.serializer(), raw.trim())
+            val payload = prettyJson.decodeFromString(ProgressBackupPayload.serializer(), raw.trim())
             update { current ->
                 current.copy(
                     masteredPhrases = payload.masteredPhrases.toSet(),
@@ -463,8 +482,10 @@ class UserProgressRepository @Inject constructor(
 
     private fun update(transform: (UserProgress) -> UserProgress) {
         synchronized(this) {
-            val next = transform(_progress.value)
-            persist(next)
+            val prev = _progress.value
+            val next = transform(prev)
+            if (next === prev || next == prev) return
+            persistDiff(prev, next)
             _progress.value = next
         }
     }
@@ -476,19 +497,19 @@ class UserProgressRepository @Inject constructor(
         val srsMap = if (srsRaw.isNullOrBlank()) {
             emptyMap()
         } else {
-            runCatching { json.decodeFromString(srsMapSerializer, srsRaw) }.getOrDefault(emptyMap())
+            runCatching { compactJson.decodeFromString(srsMapSerializer, srsRaw) }.getOrDefault(emptyMap())
         }
         val examRaw = prefs.getString(KEY_PASSED_EXAMS, null)
         val examMap = if (examRaw.isNullOrBlank()) {
             emptyMap()
         } else {
-            runCatching { json.decodeFromString(examMapSerializer, examRaw) }.getOrDefault(emptyMap())
+            runCatching { compactJson.decodeFromString(examMapSerializer, examRaw) }.getOrDefault(emptyMap())
         }
         val crossroadRaw = prefs.getString(KEY_PASSED_CROSSROADS, null)
         val crossroadMap = if (crossroadRaw.isNullOrBlank()) {
             emptyMap()
         } else {
-            runCatching { json.decodeFromString(examMapSerializer, crossroadRaw) }.getOrDefault(emptyMap())
+            runCatching { compactJson.decodeFromString(examMapSerializer, crossroadRaw) }.getOrDefault(emptyMap())
         }
 
         val savedLangMode = prefs.getString(KEY_NATIVE_LANG_MODE, null)
@@ -529,36 +550,108 @@ class UserProgressRepository @Inject constructor(
         )
     }
 
-    private fun persist(state: UserProgress) {
-        val srsJson = runCatching { json.encodeToString(srsMapSerializer, state.srsCards) }.getOrDefault("{}")
-        val examJson = runCatching { json.encodeToString(examMapSerializer, state.passedExams) }.getOrDefault("{}")
-        val crossroadJson = runCatching { json.encodeToString(examMapSerializer, state.passedCrossroads) }.getOrDefault("{}")
-        prefs.edit()
-            .putStringSet(KEY_MASTERED, state.masteredPhrases)
-            .putStringSet(KEY_BOOKMARKS, state.bookmarkedItems)
-            .putStringSet(KEY_GRAMMAR_READ, state.readGrammarIds)
-            .putStringSet(KEY_STORIES_READ, state.readStoryIds)
-            .putString(KEY_PASSED_EXAMS, examJson)
-            .putString(KEY_PASSED_CROSSROADS, crossroadJson)
-            .putString(KEY_SRS_CARDS, srsJson)
-            .putString(KEY_LAST_LESSON, state.lastLessonId)
-            .putInt(KEY_QUIZ_SESSIONS, state.quizSessionsCompleted)
-            .putInt(KEY_BEST_QUIZ_PCT, state.bestQuizPercent)
-            .putInt(KEY_STREAK_DAYS, state.streakDays)
-            .putString(KEY_LAST_STUDY_DATE, state.lastStudyDate)
-            .putInt(KEY_DAILY_GOAL, state.dailyGoal)
-            .putInt(KEY_TODAY_REVIEWS, state.todayReviewCount)
-            .putString(KEY_TODAY_REVIEWS_DATE, state.todayReviewDate)
-            .putString(KEY_THEME_MODE, state.themeMode.name)
-            .putString(KEY_SPEECH_SPEED, state.speechSpeed.name)
-            .putBoolean(KEY_SHOW_TRANSLIT, state.showTransliteration)
-            .putBoolean(KEY_SHOW_STRESS, state.showStressMarks)
-            .putString(KEY_NATIVE_LANG_MODE, state.nativeLanguageMode.name)
-            .putBoolean(KEY_SHOW_BG, state.showBulgarianHints)
-            .putBoolean(KEY_REMINDER_ENABLED, state.reminderEnabled)
-            .putInt(KEY_REMINDER_HOUR, state.reminderHour)
-            .putInt(KEY_REMINDER_MINUTE, state.reminderMinute)
-            .apply()
+    private fun persistDiff(prev: UserProgress, next: UserProgress) {
+        val editor = prefs.edit()
+        var dirty = false
+
+        if (next.masteredPhrases != prev.masteredPhrases) {
+            editor.putStringSet(KEY_MASTERED, next.masteredPhrases)
+            dirty = true
+        }
+        if (next.bookmarkedItems != prev.bookmarkedItems) {
+            editor.putStringSet(KEY_BOOKMARKS, next.bookmarkedItems)
+            dirty = true
+        }
+        if (next.readGrammarIds != prev.readGrammarIds) {
+            editor.putStringSet(KEY_GRAMMAR_READ, next.readGrammarIds)
+            dirty = true
+        }
+        if (next.readStoryIds != prev.readStoryIds) {
+            editor.putStringSet(KEY_STORIES_READ, next.readStoryIds)
+            dirty = true
+        }
+        if (next.passedExams != prev.passedExams) {
+            val examJson = runCatching { compactJson.encodeToString(examMapSerializer, next.passedExams) }.getOrDefault("{}")
+            editor.putString(KEY_PASSED_EXAMS, examJson)
+            dirty = true
+        }
+        if (next.passedCrossroads != prev.passedCrossroads) {
+            val crossroadJson = runCatching { compactJson.encodeToString(examMapSerializer, next.passedCrossroads) }.getOrDefault("{}")
+            editor.putString(KEY_PASSED_CROSSROADS, crossroadJson)
+            dirty = true
+        }
+        if (next.srsCards != prev.srsCards) {
+            val srsJson = runCatching { compactJson.encodeToString(srsMapSerializer, next.srsCards) }.getOrDefault("{}")
+            editor.putString(KEY_SRS_CARDS, srsJson)
+            dirty = true
+        }
+        if (next.lastLessonId != prev.lastLessonId) {
+            editor.putString(KEY_LAST_LESSON, next.lastLessonId)
+            dirty = true
+        }
+        if (next.quizSessionsCompleted != prev.quizSessionsCompleted) {
+            editor.putInt(KEY_QUIZ_SESSIONS, next.quizSessionsCompleted)
+            dirty = true
+        }
+        if (next.bestQuizPercent != prev.bestQuizPercent) {
+            editor.putInt(KEY_BEST_QUIZ_PCT, next.bestQuizPercent)
+            dirty = true
+        }
+        if (next.streakDays != prev.streakDays) {
+            editor.putInt(KEY_STREAK_DAYS, next.streakDays)
+            dirty = true
+        }
+        if (next.lastStudyDate != prev.lastStudyDate) {
+            editor.putString(KEY_LAST_STUDY_DATE, next.lastStudyDate)
+            dirty = true
+        }
+        if (next.dailyGoal != prev.dailyGoal) {
+            editor.putInt(KEY_DAILY_GOAL, next.dailyGoal)
+            dirty = true
+        }
+        if (next.todayReviewCount != prev.todayReviewCount) {
+            editor.putInt(KEY_TODAY_REVIEWS, next.todayReviewCount)
+            dirty = true
+        }
+        if (next.todayReviewDate != prev.todayReviewDate) {
+            editor.putString(KEY_TODAY_REVIEWS_DATE, next.todayReviewDate)
+            dirty = true
+        }
+        if (next.themeMode != prev.themeMode) {
+            editor.putString(KEY_THEME_MODE, next.themeMode.name)
+            dirty = true
+        }
+        if (next.speechSpeed != prev.speechSpeed) {
+            editor.putString(KEY_SPEECH_SPEED, next.speechSpeed.name)
+            dirty = true
+        }
+        if (next.showTransliteration != prev.showTransliteration) {
+            editor.putBoolean(KEY_SHOW_TRANSLIT, next.showTransliteration)
+            dirty = true
+        }
+        if (next.showStressMarks != prev.showStressMarks) {
+            editor.putBoolean(KEY_SHOW_STRESS, next.showStressMarks)
+            dirty = true
+        }
+        if (next.nativeLanguageMode != prev.nativeLanguageMode) {
+            editor.putString(KEY_NATIVE_LANG_MODE, next.nativeLanguageMode.name)
+            editor.putBoolean(KEY_SHOW_BG, next.showBulgarianHints)
+            dirty = true
+        }
+        if (next.reminderEnabled != prev.reminderEnabled) {
+            editor.putBoolean(KEY_REMINDER_ENABLED, next.reminderEnabled)
+            dirty = true
+        }
+        if (next.reminderHour != prev.reminderHour) {
+            editor.putInt(KEY_REMINDER_HOUR, next.reminderHour)
+            dirty = true
+        }
+        if (next.reminderMinute != prev.reminderMinute) {
+            editor.putInt(KEY_REMINDER_MINUTE, next.reminderMinute)
+            dirty = true
+        }
+
+        if (dirty) editor.apply()
     }
 
     companion object {
@@ -587,5 +680,47 @@ class UserProgressRepository @Inject constructor(
         private const val KEY_REMINDER_ENABLED = "reminder_enabled"
         private const val KEY_REMINDER_HOUR = "reminder_hour"
         private const val KEY_REMINDER_MINUTE = "reminder_minute"
+
+        data class ReminderSnapshot(
+            val enabled: Boolean,
+            val hour: Int,
+            val minute: Int,
+            val dailyGoal: Int,
+            val todayReviews: Int,
+            val dueCount: Int
+        ) {
+            val goalAlreadyMet: Boolean get() = todayReviews >= dailyGoal
+        }
+
+        fun readReminderSnapshot(
+            context: Context,
+            today: LocalDate = LocalDate.now()
+        ): ReminderSnapshot {
+            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val enabled = prefs.getBoolean(KEY_REMINDER_ENABLED, false)
+            val hour = prefs.getInt(KEY_REMINDER_HOUR, 19)
+            val minute = prefs.getInt(KEY_REMINDER_MINUTE, 0)
+            val dailyGoal = prefs.getInt(KEY_DAILY_GOAL, 10)
+            val todayDate = prefs.getString(KEY_TODAY_REVIEWS_DATE, null)
+            val todayReviews = if (todayDate == today.toString()) prefs.getInt(KEY_TODAY_REVIEWS, 0) else 0
+            val srsRaw = prefs.getString(KEY_SRS_CARDS, null)
+            val dueCount = if (srsRaw.isNullOrBlank()) {
+                0
+            } else {
+                val parser = Json { ignoreUnknownKeys = true }
+                val serializer = MapSerializer(String.serializer(), SrsCardState.serializer())
+                runCatching {
+                    SrsEngine.dueTargets(parser.decodeFromString(serializer, srsRaw), today.toEpochDay()).size
+                }.getOrDefault(0)
+            }
+            return ReminderSnapshot(
+                enabled = enabled,
+                hour = hour,
+                minute = minute,
+                dailyGoal = dailyGoal,
+                todayReviews = todayReviews,
+                dueCount = dueCount
+            )
+        }
     }
 }
